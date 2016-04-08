@@ -29,7 +29,7 @@ General information:
 For asking questions:
 
 * The development [mailing list](http://www.haskell.org/mailman/listinfo/cabal-devel).
-* The `#hackage` IRC channel on Freenode.
+* The `#hackage` IRC channel on Freenode. Many Cabal developers also hang out in `#ghc`.
 
 ## This wiki
 
