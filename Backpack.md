@@ -57,6 +57,8 @@ There are a few expectations as to how this per-component configure interface is
 
 3. The ordering components are built should respect internal `build-tools` dependencies.
 
+**Interaction with Backpack.** A component id encodes all of the non-Backpack dependency configuration about a component; in the absence of Backpack, it uniquely identifies the unit of compilation that is, e.g., installed to a (now in-aptly named) installed package database.  With Backpack, we further qualify these identifiers with a *module substitution*, which specifies how we instantiate the various requirements (unfilled module implementations) of a component (using the `--instantiate-with` flag).
+
 cabal-install
 -------------
 
