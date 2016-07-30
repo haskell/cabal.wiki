@@ -1,41 +1,31 @@
-# Backpack in Cabal
+A package (e.g., `bytestring`) consists of multiple components (e.g., a library and its test suite). There are several motivations behind having multiple components in a package:
 
-This page describes the proposed modifications to Cabal and cabal-install in order to support Backpack, a new module system for Haskell.
+* It is convenient to not have to write a second package just to hold the test suite for a library. Part of this is historically motivated, as in the old days it was far more difficult to do development on a collection of packages than it was on a single package. But there is large amount of metadata, e.g., authorship, versioning, the package description, which would be needlessly duplicated if you needed to publish a separate package.
 
-It has a companion page on the GHC Trac: https://ghc.haskell.org/trac/ghc/wiki/Backpack
+* The package serves as an abstraction barrier: components internal to a package have access to APIs that package authors don't want to expose to the wider world. One common "trick" which is used to achieve this (e.g. as seen in cabal-install), is that a test library will literally recompile the library modules it depends on to get access to private APIs that are not otherwise available. Similarly, test suites and benchmarks are not externally useful, except as support code for a library; it makes little sense to put them into separate packages.
 
-## Motivation: Why does Backpack affect Cabal/cabal-install?
+* A test suite will usually have a different set of dependencies than the library proper. Assuming that you want both the library and the test suite in the same package, you need a way to specify distinct sets of dependencies for each of them, and the component is the logical distinction between the two.
 
-The bulk of the implementation of Backpack lives in GHC, which in principle allows us to write a specification for Backpack without any reference to Cabal.  However, there are a few important points by which Backpack interacts with Cabal:
+Unfortunately, components were not designed into Cabal at the beginning, and thus Cabal's support for components was not so much designed as evolved. But there is a basic guiding principle that components are an **internal implementation detail** of a package: the `Setup` interface configures and builds a package as a whole, and internally this may mean that several components get built. Over the years we have accumulated options which violate this principle (`--enable-tests`, explicit arguments to `build`, `ComponentDeps` in cabal-install) but the core architectural principle still holds.
 
-1. Cabal must be told where this Backpack file lives (a `backpack-file` field) and must call GHC differently (`--backpack`) to actually compile it.
+In this document, I propose a **component** oriented design for Cabal, where every essential operation is done on a per-component basis.  This design has multiple benefits:
 
-2. Backpack supports "private libraries", which are components that are not visible outside the package, but need to be installed and can be depended upon. Cabal packages can specify and build multiple components, but currently only one component can be installed: the (unique) library component. To support Backpack, we must lift this restriction and support installing all components. (This also means the InstalledPackageId identifier must be appropriately adjusted.)
+1. It makes it possible for package managers like cabal-install and Stack to organize builds on a per-component basis, improving parallelism (e.g., when a package contains many independent executables) and making it easier to avoid unnecessary rebuilds when a new component is built. In fact, this feature has been long requested by the community, see: https://github.com/haskell/cabal/issues/2802
 
-3. Backpack supports installing a partially compiled package, which is only fully compiled later, after its missing dependencies are filled.  First of all, these "indefinite" units must be installable (they have interface files, will be used for typechecking other indefinite units.) Secondly, if a unit is instantiated the same way twice, the resulting types and code should be shared; Cabal is responsible for ensuring that this sharing takes place (by installing each compiled unit in the database and taking the resulting object files and building a library for each unit built this way.)
+2. It solves the cyclic dependency problem where a test suite depends on a testing library that depends on the the library being tested. Now the test suite can be built independently from the library, after the testing library has been built.
 
-## Introduce ComponentInstanceId, replacing InstalledPackageId and PackageKey
+3. It allows for an architecturally sound implementation of Backpack, as the process of instantiating requirements of a Backpack only makes sense for libraries, rather than an entire package (an executable and test suite cannot be instantiated in any meaningful sense).
 
-PR https://github.com/haskell/cabal/pull/2846 replaces InstalledPackageId and PackageKey with a new identifier called ComponentInstanceId, which has the following properties:
+I have divided this proposal into two parts: first the changes necessary for the Cabal library (which is shared between cabal-install and Stack), and then a description of how cabal-install can take advantage of this new feature. I haven't written how Stack can use this feature, mostly because I am not too familiar with the internal architecture of Stack.
 
-- It is computed per-component, and consists of a package name, package version, hash of the ComponentInstanceIds of the dependencies it is built against, and the name of the component.  For example, "foo-0.1-abcdef" continues to identify the library of package foo-0.1, but "foo-0.1-123455-foo.exe" would identify the executable, and "foo-0.1-abcdef-bar" would identify a private sub-library named bar.
+Cabal
+-----
 
-- It is passed to GHC to be used for linker symbols and type equality (replacing PackageKey).  So as far as GHC is concerned (prior to Backpack), this is the end-all be-all identifier.
+Currently, the Cabal library defines an command line API via the `./Setup configure` command. A conventional invocation of this command from, e.g., `cabal-install`, might look like this:
 
-Prior to Backpack, ComponentInstanceId is the primary key in the installed package database.
+```
 
-## Make install paths determined per component
+```
 
-See https://github.com/haskell/cabal/issues/2836
-
-## Introduce indefinite/instantiated entries in the installed package database
-
-Backpack requires two new types of entry in the installed package database:
-
-1. An installed indefinite unit is the result of typechecking/desugaring a Backpack unit which has holes. There's no generated Haskell object code associated with such a package (however, if there were any C files, those would be compiled and stored with the indefinite unit.) A ComponentInstanceId uniquely identifies an installed indefinite unit.
-
-2. An instantiated unit is the result of taking an indefinite unit and filling in all of its holes, so that we can now generate object code for the unit. In general, there may be multiple instantiations of a single indefinite unit, so a ComponentInstanceId DOES NOT uniquely identify such instantiated units.  Instead, GHC's UnitKey (InstalledUnitId) is used to identify these.
-
-When Cabal does dependency resolution, it looks at a subset of the database including installed indefinite units and installed units (with no holes): instantiated units are ignored (it is covered by the indefinite unit.) Put differently, as far as Cabal is concerned, ComponentInstanceIds are the primary key of the database, InstalledUnitIds don't exist (except insofar as much as Cabal is a build tool and has to know how to register units.) For GHC's part, when it is compiling packages, it only cares about InstalledUnitIds; however, when it is typechecking it cares about ComponentInstanceIds.
-
-Instantiated units get special handling for install paths: their installation is rooted in the indefinite package's install dir, but with an extra directory hierarchy per InstalledUnitId.
+cabal-install
+-------------
