@@ -47,19 +47,33 @@ It is invalid to pass multiple arguments. Under this mode, the configure command
 
 4. If a library contains a `build-tools` dependency on an executable, if the library is being configured by itself, it is expected that the caller arrange for the executable to be present on the `PATH`, so that the build tool configuration process succeeds. (This currently happens automatically for internal executables.)
 
-5. As you might expect, subsequent `build`, `register`, etc commands operate only on the enabled component.
+5. While a user can still explicitly specify installation paths for various files the component may install, we will apply different defaults to these paths:
+
+```
+Variable    Current         New
+bindir      $prefix/bin     (same)
+libsubdir   $abi/$libname   $abi/$cid
+datasubdir  $abi/$pkgid     $abi/$cid
+docdir      $datadir/doc/$abi/$pkgid     $datadir/doc/$abi/$cid
+```
+
+6. As you might expect, subsequent `build`, `register`, etc commands operate only on the enabled component.
 
 There are a few expectations as to how this per-component configure interface is intended to be used by a client:
 
 1. If the client reuses the same source directory to build multiple components, it must assign a distinct build directory `--distdir` to each component build.
 
-2. A component must be copied and registered to a package database within the package database, before any of its (same-package) dependents can be built.
+2. The installation directories configured for each component are expected to be disjoint for each component. This is encouraged by the different default install directories. 
 
-3. The ordering components are built should respect internal `build-tools` dependencies.
+3. A component must be copied and registered to a package database within the package database, before any of its (same-package) dependents can be built.
+
+4. The ordering components are built should respect internal `build-tools` dependencies.
 
 **Interaction with hooks.** This proposal leaves the hooks API unchanged. Thus, just as before, hooks are responsible for determining what components are enabled before performing the operations they need. If they operate on the available `ComponentLocalBuildInfo`s hooks should automatically work properly with these changes (even better than manually specifying which components to build at `./Setup build` time)
 
-**Interaction with Haddock.** 
+**Interaction with Haddock.** Initially, `haddock` will be kept as it is today: a command which builds Haddock documentation for every enabled component (one in this case). However, eventually, it would be good to treat building Haddock documentation as a "component" in and of itself. A Haddock build target for a library has a single dependency on the actually built library, making it easy to retroactively build the Haddock documentation for a package after the fact.
+
+**Interaction with package common files.** Cabal packages can be bundled with package-common files (specified by the `data-files` field), which are installed to a location common over all components inside a package. Initially, our plan is that `./Setup copy` for a single enabled component will unconditionally copy 
 
 **Interaction with Backpack.** A component id encodes all of the non-Backpack dependency configuration about a component; in the absence of Backpack, it uniquely identifies the unit of compilation that is, e.g., installed to a (now in-aptly named) installed package database.  With Backpack, we further qualify these identifiers with a *module substitution*, which specifies how we instantiate the various requirements (unfilled module implementations) of a component (using the `--instantiate-with` flag).
 
