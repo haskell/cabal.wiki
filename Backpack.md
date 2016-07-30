@@ -24,8 +24,10 @@ Cabal
 Currently, the Cabal library defines an command line API via the `./Setup configure` command. A conventional invocation of this command from, e.g., `cabal-install`, might look like this:
 
 ```
-
+./Setup configure --ghc --prefix=$HOME/.cabal --user --ipid=package-name-1.0-abcdefg --dependency=array=array-0.5.1.0-abcdef1234567 --dependency=base=base-4.8.2.0-abcdef123456 --dependency=tasty=tasty-1.0-abcdef123456 --enable-tests --exact-configuration --disable-benchmarks
 ```
+
+There are a few important flags: `--ipid` specifies the *installed package identity* that the package will be built under: this is identifier is a unique identifier chosen by the package manager (for example, `cabal new-build` computes this identifier by hashing all of the possible inputs into the build, with the hope that the hash uniquely determines all of the build products of the package), and `--dependency=pkgname=ipid-1.0-abcdef` specifies a specific dependency to be used during the build of all the components.  Notice that this particular command has `--enable-tests` passed (thus enabling the building of the test suite) and specifies which version of `tasty` (a test library) should be used. This command configures both the library and the test suite of this package *simultaneously*.
 
 cabal-install
 -------------
