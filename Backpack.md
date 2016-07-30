@@ -48,7 +48,6 @@ It is invalid to pass multiple arguments. Under this mode, the configure command
 4. If a library contains a `build-tools` dependency on an executable, if the library is being configured by itself, it is expected that the caller arrange for the executable to be present on the `PATH`, so that the build tool configuration process succeeds. (This currently happens automatically for internal executables.)
 
 5. While a user can still explicitly specify installation paths for various files the component may install, we will apply different defaults to these paths:
-
 ```
 Variable    Current         New
 bindir      $prefix/bin     (same)
@@ -82,4 +81,4 @@ cabal-install
 
 We now describe how cabal-install can be engineered to make use of this feature. The primary complication is the relationship between dependency solving, which is necessarily a per-package affair, and building, which is a per-component affair.
 
-**Dependency solving status quo.** 
+**Dependency solving status quo.** At a first approximation, you might imagine that dependency resolution asks, "Given a set of possible packages, each with a set of dependency bounds for other packages", find a mapping from package name to version which 
