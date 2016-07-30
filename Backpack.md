@@ -21,13 +21,33 @@ I have divided this proposal into two parts: first the changes necessary for the
 Cabal
 -----
 
-Currently, the Cabal library defines an command line API via the `./Setup configure` command. A conventional invocation of this command from, e.g., `cabal-install`, might look like this:
+**The status quo.** Currently, the Cabal library defines an command line API via the `./Setup configure` command. A conventional invocation of this command from, e.g., `cabal-install`, might look like this:
 
 ```
 ./Setup configure --ghc --prefix=$HOME/.cabal --user --ipid=package-name-1.0-abcdefg --dependency=array=array-0.5.1.0-abcdef1234567 --dependency=base=base-4.8.2.0-abcdef123456 --dependency=tasty=tasty-1.0-abcdef123456 --enable-tests --exact-configuration --disable-benchmarks
 ```
 
-There are a few important flags: `--ipid` specifies the *installed package identity* that the package will be built under: this is identifier is a unique identifier chosen by the package manager (for example, `cabal new-build` computes this identifier by hashing all of the possible inputs into the build, with the hope that the hash uniquely determines all of the build products of the package), and `--dependency=pkgname=ipid-1.0-abcdef` specifies a specific dependency to be used during the build of all the components.  Notice that this particular command has `--enable-tests` passed (thus enabling the building of the test suite) and specifies which version of `tasty` (a test library) should be used. This command configures both the library and the test suite of this package *simultaneously*.
+There are a few important flags: `--ipid` specifies the *installed package identity* that the package will be built under: this is identifier is a unique identifier chosen by the package manager (for example, `cabal new-build` computes this identifier by hashing all of the possible inputs into the build, with the hope that the hash uniquely determines all of the build products of the package), and `--dependency=pkgname=ipid-1.0-abcdef` specifies a specific dependency to be used during the build of all the components. `--exact-configuration` requires ALL dependencies of all enabled components to be specified explicitly.  Notice that this particular command has `--enable-tests` passed (thus enabling the building of the test suite) and specifies which version of `tasty` (a test library) should be used. This command configures both the library and the test suite of this package *simultaneously*.
+
+Currently, the `configure` command takes no arguments.
+
+**The proposal.** We extend `configure` to take a single argument specifying which component is to be configured:
+
+```
+./Setup configure test-suite
+```
+
+It is invalid to pass multiple arguments. Under this mode, the configure command behaves differently in the following ways:
+
+1. Subsequent commands, e.g., build, *no longer* use an inplace package database (conventionally in `dist/package.conf.inplace`). It is expected that all dependencies live in the database stack specified by the user.
+
+2. The set of required `--dependency` flags for an `--exact-configuration` is changed to precisely the `build-depends` of the component being enabled. Dependencies from non-enabled components do not have to be specified (similar to how `--disable-tests` works today). However, an *internal* dependency, e.g., from a test suite to the library, must now be specified as `--dependency=packagename=pkgipid-1.0-abcdefg123`. In the presence of convenience libraries, there may be multiple such extra "internal" dependencies. These are disambiguated from ordinary dependencies by inspection of the package description.
+
+3. The `--ipid` flag retains its original meaning as an identifier for the package as a whole. `Cabal` will thus qualify the IPID with the name of the component, thus transforming it into a *component id*. For example, `--ipid foo-0.1` on the library will ascribe the component id `foo-0.1`, but on a test-suite named `tests` will ascribe the component id `foo-0.1-tests`. (Convenience libraries additionally get ascribed a mangled package name to ensure they are not confused for the package proper.) We may also add a `--cid` flag which permits the component identifier to be specified directly: it is expected that the client defines a separate component ID for each component of the package.
+
+4. If a library contains a `build-tools` dependency on an executable, if the library is being configured by itself, it is expected that the caller arrange for the executable to be present on the `PATH`, so that the build tool configuration process succeeds. (This currently happens automatically for internal executables.)
+
+5. As you might expect, subsequent `build`, `register`, etc commands operate only on the enabled component.
 
 cabal-install
 -------------
