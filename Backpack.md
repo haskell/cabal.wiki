@@ -59,3 +59,7 @@ There are a few expectations as to how this per-component configure interface is
 
 cabal-install
 -------------
+
+We now describe how cabal-install can be engineered to make use of this feature. The primary complication is the relationship between dependency solving, which is necessarily a per-package affair, and building, which is a per-component affair.
+
+**Dependency solving status quo.** 
