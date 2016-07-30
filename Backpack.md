@@ -49,5 +49,13 @@ It is invalid to pass multiple arguments. Under this mode, the configure command
 
 5. As you might expect, subsequent `build`, `register`, etc commands operate only on the enabled component.
 
+There are a few expectations as to how this per-component configure interface is intended to be used by a client:
+
+1. If the client reuses the same source directory to build multiple components, it must assign a distinct build directory `--distdir` to each component build.
+
+2. A component must be copied and registered to a package database within the package database, before any of its (same-package) dependents can be built.
+
+3. The ordering components are built should respect internal `build-tools` dependencies.
+
 cabal-install
 -------------
