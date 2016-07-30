@@ -48,8 +48,9 @@ It is invalid to pass multiple arguments. Under this mode, the configure command
 4. If a library contains a `build-tools` dependency on an executable, if the library is being configured by itself, it is expected that the caller arrange for the executable to be present on the `PATH`, so that the build tool configuration process succeeds. (This currently happens automatically for internal executables.)
 
 5. While a user can still explicitly specify installation paths for various files the component may install, we will apply different defaults to these paths:
-```
+   ```
 Variable    Current         New
+-----------------------------------------
 bindir      $prefix/bin     (same)
 libsubdir   $abi/$libname   $abi/$cid
 datasubdir  $abi/$pkgid     $abi/$cid
@@ -81,4 +82,10 @@ cabal-install
 
 We now describe how cabal-install can be engineered to make use of this feature. The primary complication is the relationship between dependency solving, which is necessarily a per-package affair, and building, which is a per-component affair.
 
-**Dependency solving status quo.** At a first approximation, you might imagine that dependency resolution asks, "Given a set of possible packages, each with a set of dependency bounds for other packages", find a mapping from package name to version which 
+**Dependency solving status quo.** The dependency solving process picks which versions of packages to use, and produces a *solver install plan*, which is a graph of *resolver packages*. Resolver packages are either pre-existing packages from the package database or planned packages that need to be built: planned packages are identified only by a package identifier, and also store other solver information such as the flag assignment that was picked. These solver plan is the converted into an install plan in a one-to-one correspondence (mapping package identifiers into installed package identifiers).
+
+When setup dependencies were added to cabal-install, cabal-install's dependency solver was also refined to keep track of dependencies on a per-component basis.  Thus, although the graph of resolver packages is determined by the full, combined dependencies of all components in a package, it's also possible to determine the dependencies for a specific component. At the moment, this is only used to build Setup scripts (which constitute a component of its own) with only the necessary packages.
+
+**The proposal.** Dependency solving naturally is a package-level affair, since versions are ascribed to packages, not components. However, we would like build components individually: thus, we need to expand a package-based solver plan into a component-based install plan. This is how it works:
+
+1. For each package, we resolve the conditionals (using the solver provided flag assignments) in order to produce a `PackageDescription`, which is essentially a Cabal file with all conditionals stripped off. Prior to this step, we don't even know what the components of the package necessarily will be (a component can be marked as un-buildable through the dependency solving process). At this point, 
