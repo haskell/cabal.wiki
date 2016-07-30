@@ -57,6 +57,10 @@ There are a few expectations as to how this per-component configure interface is
 
 3. The ordering components are built should respect internal `build-tools` dependencies.
 
+**Interaction with hooks.** This proposal leaves the hooks API unchanged. Thus, just as before, hooks are responsible for determining what components are enabled before performing the operations they need. If they operate on the available `ComponentLocalBuildInfo`s hooks should automatically work properly with these changes (even better than manually specifying which components to build at `./Setup build` time)
+
+**Interaction with Haddock.** 
+
 **Interaction with Backpack.** A component id encodes all of the non-Backpack dependency configuration about a component; in the absence of Backpack, it uniquely identifies the unit of compilation that is, e.g., installed to a (now in-aptly named) installed package database.  With Backpack, we further qualify these identifiers with a *module substitution*, which specifies how we instantiate the various requirements (unfilled module implementations) of a component (using the `--instantiate-with` flag).
 
 cabal-install
