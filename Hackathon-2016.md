@@ -55,7 +55,7 @@ Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%
     * 'cabal new-haddock' (link to relevant ticket)
     * A link to Galois meta tracking ticket https://github.com/haskell/cabal/issues/3577
     * UX design for user-wide environments ('cabal new-install') https://github.com/haskell/cabal/issues/3737
-    * UX design for 'cabal new-update' (index freezing by default, interaction with cabal.project.freeze)
+    * UX design for 'cabal new-update' (index freezing by default, interaction with cabal.project.freeze, talk with @ezyang and/or @hvr if they're onlone)
       https://github.com/haskell/cabal/issues/3832
     * 'cabal new-install' for binaries
     * Test Duncan's ghc-environments PR (use GHC 8.0.2 snapshot)
