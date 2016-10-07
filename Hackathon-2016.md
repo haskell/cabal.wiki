@@ -1,4 +1,4 @@
-This is a page to collect ideas for Cabal/Hackage hacking tasks/mini-projects for the [Haskell eXchange Hackathon 2016](https://skillsmatter.com/conferences/8379-haskell-exchange-hackathon-2016). It is an updated version of a similar page for the 2015 infrastructure hackathon.
+This is a page to collect ideas for Cabal/Hackage hacking tasks/mini-projects for the [Haskell eXchange Hackathon 2016](https://skillsmatter.com/conferences/8379-haskell-exchange-hackathon-2016). It is an updated version of [a similar page for the 2015 infrastructure hackathon](https://github.com/haskell/cabal/wiki/Hackathon-2015).
 
 **Please use the `#hackage` IRC channel on freenode for online discussions.**
 
