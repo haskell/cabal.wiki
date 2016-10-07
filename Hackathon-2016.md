@@ -9,7 +9,7 @@ hackathon](https://github.com/haskell/cabal/wiki/Hackathon-2015).
 Feel free to expand individual bullet points into full (linked) pages or tickets/issues.
 
 # Strategically important projects
-Mostly Cabal Hell and related.
+Mostly Cabal 2.0 and related.
 
 ----
 
