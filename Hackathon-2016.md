@@ -100,24 +100,3 @@ Mostly Cabal Hell and related.
 
 [prototype new parser]: https://github.com/haskell/cabal/tree/experiment-parser
 [experimental code]: https://github.com/haskell/cabal/tree/experiment-ast
-
-----
-
-* Add `candidate:`-prefix as [syntax sugar to expand to URL for package candidates](https://github.com/haskell/cabal/issues/2769#issuecomment-131734203). E.g.
-
-
-        cabal install candidate:girella-1.0.0
-
-  would expand to
-
-      cabal install http://hackage.haskell.org/package/girella-1.0.0/candidate/girella-1.0.0.tar.gz
-
-----
-
-* Improve the DWARF debugging experience
-
- Try enabling DWARF debugging in a `new-build` project, document your experience, suggest (and if possible, implement!) improvements. Ideally, something like `cabal new-build --enable-debugging` should do the trick.
-
-# Useful links
-
- * [Guide to the Cabal source code](https://github.com/haskell/cabal/wiki/Source-Guide)
