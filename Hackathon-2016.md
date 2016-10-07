@@ -75,11 +75,11 @@ Mostly Cabal Hell and related.
 
 * Improvements in the release process.
    
-  **TODO**
+ **TODO**
 ----
 * An updated Cabal spec.
 
-  **TODO***
+ **TODO**
 ----
 
 * Include-able Common Stanzas [`#2832`](https://github.com/haskell/cabal/issues/2832)
