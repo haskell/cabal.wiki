@@ -43,7 +43,7 @@ Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%
 * Improve `cabal new-build`
 
   See Edward's blog post:
-  http://blog.ezyang.com/2016/05/announcing-cabal-new-build-nix-style-local-builds/. 
+  http://blog.ezyang.com/2016/05/announcing-cabal-new-build-nix-style-local-builds/ 
   for an intro to `new-build` and explanation why it's important. 
 
   This is
@@ -53,20 +53,20 @@ Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%
   List of all open `new-build` issues: https://github.com/haskell/cabal/issues?q=is%3Aissue+is%3Aopen+label%3A%22cabal-install%3A+nix-local-build%22
 
     * Get the [new-clean PR](https://github.com/haskell/cabal/pull/3835) into shape.
-    * Building on top of the `cabal new-build` code to support `cabal {run,test,bench}` etc.
+    * Building on top of the `cabal new-build` code to support `cabal {run,test,bench}` etc. Relevant ticket: https://github.com/haskell/cabal/issues/3638
     * [`cabal new-haddock`](https://github.com/haskell/cabal/issues/3535)
-    * Go throuth the issues in the Galois meta tracking ticket: https://github.com/haskell/cabal/issues/3577
+    * Go through the issues in the Galois meta tracking ticket: https://github.com/haskell/cabal/issues/3577
     * UX design for user-wide environments ('cabal new-install'), relevant ticket: https://github.com/haskell/cabal/issues/3737
     * UX design for 'cabal new-update' (index freezing by default, interaction with cabal.project.freeze, talk with @ezyang and/or @hvr if they're online), relevant ticket: https://github.com/haskell/cabal/issues/3832
-    * 'cabal new-install' for binaries. No relevant ticket, but
+    * 'cabal new-install' for binaries. No relevant ticket, but should basically work just like `cabal install foo` does today for binaries modulo using the store for library dependencies. Should be easy to implement (`new-build foo` + `Setup.hs copy`). 
     * Test Duncan's ghc-environments PR (use GHC 8.0.2 snapshot). PR link: https://github.com/haskell/cabal/pull/3936
-    * ghc-options applies to all dependencies, not just local packages, https://github.com/haskell/cabal/issues/3883
-    * Locking the store for concurrent builds: https://github.com/haskell/cabal/issues/3741
+    * Fix this annoying bug: `ghc-options` applies to all dependencies, not just local packages, https://github.com/haskell/cabal/issues/3883
+    * Design and implementation of locking the store for concurrent builds: https://github.com/haskell/cabal/issues/3741
     * Allow "sandbox without project file" functionality in new Cabal. https://github.com/haskell/cabal/issues/3730 (related to  GHC environments, see extra-packages feature)
-    * Replace new-build's call to sdist with new command which lists sources of things that will be built, https://github.com/haskell/cabal/issues/3401 (deprecate sdist hooks, use stack code as reference, but use Cabal's file globs)
+    * Replace new-build's call to `sdist --list-sources` with new command which lists sources of things that will be built, https://github.com/haskell/cabal/issues/3401 (deprecate `sdist` hooks, use Stack code as reference, but use Cabal's file globs).
     * Integration tests for new-build (e.g.: new-build everything on Stackage) https://github.com/haskell/cabal/issues/3322
     * Go through the remaining issues in https://github.com/haskell/cabal/issues/3104 (difficulty: moderate)
-    * Add support for git/darcs/... dependencies, https://github.com/haskell/cabal/issues/2189 (makes sense to start with tarballs)
+    * Add support for `git`/`darcs`/... dependencies, https://github.com/haskell/cabal/issues/2189 (makes sense to start with tarball dependencies before tackling SCM ones -- tarballs are easier to test)
 
 * Cabal documentation.
 
@@ -88,12 +88,12 @@ Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%
 
 * Improvements in the release process.
 
-   This is mainly about automating the process of producing binaries for various platforms (Linux i386/x86-64, OS X, Windows x32/x64). We can either use Travis and AppVeyor or the haskell.org infrastructure. The latter requires extending the code of [GHC Builder](https://ghc.haskell.org/trac/ghc/wiki/Builder) to support arbitrary Haskell projects besides just GHC, because that's what they (haskell.org) want to use.
+   This is mainly about automating the process of producing binaries for various platforms (Linux i386/x86-64, OS X, Windows x32/x64). We can either use Travis and AppVeyor or the haskell.org infrastructure. The latter requires extending the code of [GHC Builder](https://ghc.haskell.org/trac/ghc/wiki/Builder) to support arbitrary Haskell projects besides just GHC, because that's what they (haskell.org) want to use for their build farm. Talk with Gershom (@gbaz/@sclv) if he's online about haskell.org integration. 
 
 * Rewrite of the `.cabal` file parser. [`#2865`](https://github.com/haskell/cabal/issues/2865)
 
   @phadej (Oleg Grenrus) is the person to talk to about this
-  issue. Help him with merging, experiment with using the new parser
+  issue. This is in a good shape already, and we want to merge the code into mainline soon (but not enable it by default!) to ease the transition. Help Oleg with merging, experiment with using the new parser
   instead of the old one, write tests.
 
 ----
