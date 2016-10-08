@@ -69,7 +69,22 @@ Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%
 
 * Cabal documentation.
 
-  Cabal's user guide [got quite a bit better
+    Cabal's user guide [got quite a bit better recently](http://cabal.readthedocs.io/en/latest/), but there's still a lot of room for improvement. In particular, we want to put more emphasis on the cabal-install tool at the expense of the Setup.hs interface and add a tutorial section. Ideally, the user guide would look like approximately this:
+        1. Intro
+        1. Tutorial, p.1 - how to use cabal-install to build and install existing packages
+        1. Tutorial, p.2 - how to develop programs using cabal-install and write .cabal files -- basically, an updated version of https://wiki.haskell.org/How_to_write_a_Haskell_program.
+        1. .cabal format reference
+        1. cabal-install command reference
+        1. cabal new-build chapter
+        1. Appendix: Cabal spec (i.e., the Setup.hs interface)
+
+    Anyone considering this should feel empowered to make decisions. You could decide to start from scratch with a new structure and just pinch material from the existing docs. You might want to fully split into tutorial and reference.
+
+* A new website for cabal-install/Cabal.
+
+    Our website hasn't been updated in ages, so a facelift is long due. It doesn't have to be super-advanced, a simple Hakyll-based static page with a blog/news feed would suffice. Start by looking at the https://github.com/haskell/cabal-website repo.
+
+    Improvements in the release process.
 
 * Rewrite of the `.cabal` file parser. [`#2865`](https://github.com/haskell/cabal/issues/2865)
 
