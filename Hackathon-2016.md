@@ -41,24 +41,22 @@ Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%
 ----
 
 * Improve `cabal new-build`
-  **TODO: Update this section**
-
-  This is the other major plank in the solution to cabal hell. This is
+  http://blog.ezyang.com/2016/05/announcing-cabal-new-build-nix-style-local-builds/. 
+ This is
   not a neat self-contained project. There are lots of parts to this
   project and it will require people to work together.
 
   TODO: better intro, link Edward's blog post
   Link to https://github.com/haskell/cabal/issues?q=is%3Aissue+is%3Aopen+label%3A%22cabal-install%3A+nix-local-build%22
 
-    * Get the new-clean PR into shape
+    * Get the [new-clean PR](https://github.com/haskell/cabal/pull/3835) into shape.
     * Building on top of the `cabal new-build` code to support `cabal {run,test,bench}` etc.
-    * 'cabal new-haddock' (link to relevant ticket)
-    * A link to Galois meta tracking ticket https://github.com/haskell/cabal/issues/3577
-    * UX design for user-wide environments ('cabal new-install') https://github.com/haskell/cabal/issues/3737
-    * UX design for 'cabal new-update' (index freezing by default, interaction with cabal.project.freeze, talk with @ezyang and/or @hvr if they're onlone)
-      https://github.com/haskell/cabal/issues/3832
-    * 'cabal new-install' for binaries
-    * Test Duncan's ghc-environments PR (use GHC 8.0.2 snapshot)
+    * [`cabal new-haddock`](https://github.com/haskell/cabal/issues/3535)
+    * Go throuth the issues in the Galois meta tracking ticket: https://github.com/haskell/cabal/issues/3577
+    * UX design for user-wide environments ('cabal new-install'), relevant ticket: https://github.com/haskell/cabal/issues/3737
+    * UX design for 'cabal new-update' (index freezing by default, interaction with cabal.project.freeze, talk with @ezyang and/or @hvr if they're online), relevant ticket: https://github.com/haskell/cabal/issues/3832
+    * 'cabal new-install' for binaries. No relevant ticket, but
+    * Test Duncan's ghc-environments PR (use GHC 8.0.2 snapshot). PR link: https://github.com/haskell/cabal/pull/3936
     * https://github.com/haskell/cabal/issues/3883
     * https://github.com/haskell/cabal/issues/3741
     * https://github.com/haskell/cabal/issues/3730 (related to  GHC environments, see extra-packages feature)
