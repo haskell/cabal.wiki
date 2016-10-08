@@ -41,13 +41,16 @@ Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%
 ----
 
 * Improve `cabal new-build`
+
+  See Edward's blog post:
   http://blog.ezyang.com/2016/05/announcing-cabal-new-build-nix-style-local-builds/. 
- This is
+  for an intro to `new-build` and explanation why it's important. 
+
+  This is
   not a neat self-contained project. There are lots of parts to this
   project and it will require people to work together.
 
-  TODO: better intro, link Edward's blog post
-  Link to https://github.com/haskell/cabal/issues?q=is%3Aissue+is%3Aopen+label%3A%22cabal-install%3A+nix-local-build%22
+  List of all open `new-build` issues: https://github.com/haskell/cabal/issues?q=is%3Aissue+is%3Aopen+label%3A%22cabal-install%3A+nix-local-build%22
 
     * Get the [new-clean PR](https://github.com/haskell/cabal/pull/3835) into shape.
     * Building on top of the `cabal new-build` code to support `cabal {run,test,bench}` etc.
@@ -57,25 +60,25 @@ Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%
     * UX design for 'cabal new-update' (index freezing by default, interaction with cabal.project.freeze, talk with @ezyang and/or @hvr if they're online), relevant ticket: https://github.com/haskell/cabal/issues/3832
     * 'cabal new-install' for binaries. No relevant ticket, but
     * Test Duncan's ghc-environments PR (use GHC 8.0.2 snapshot). PR link: https://github.com/haskell/cabal/pull/3936
-    * https://github.com/haskell/cabal/issues/3883
-    * https://github.com/haskell/cabal/issues/3741
-    * https://github.com/haskell/cabal/issues/3730 (related to  GHC environments, see extra-packages feature)
-    * https://github.com/haskell/cabal/issues/3401 (deprecate sdist hooks, use stack code as reference, but use Cabal's file globs)
+    * ghc-options applies to all dependencies, not just local packages, https://github.com/haskell/cabal/issues/3883
+    * Locking the store for concurrent builds: https://github.com/haskell/cabal/issues/3741
+    * Allow "sandbox without project file" functionality in new Cabal. https://github.com/haskell/cabal/issues/3730 (related to  GHC environments, see extra-packages feature)
+    * Replace new-build's call to sdist with new command which lists sources of things that will be built, https://github.com/haskell/cabal/issues/3401 (deprecate sdist hooks, use stack code as reference, but use Cabal's file globs)
     * Integration tests for new-build (e.g.: new-build everything on Stackage) https://github.com/haskell/cabal/issues/3322
     * Go through the remaining issues in https://github.com/haskell/cabal/issues/3104 (difficulty: moderate)
-    * Add support for git/darcs/... dependencies https://github.com/haskell/cabal/issues/2189 (makes sense to start with tarballs)
+    * Add support for git/darcs/... dependencies, https://github.com/haskell/cabal/issues/2189 (makes sense to start with tarballs)
 
 * Cabal documentation.
 
     Cabal's user guide [got quite a bit better recently](http://cabal.readthedocs.io/en/latest/), but there's still a lot of room for improvement. In particular, we want to put more emphasis on the cabal-install tool at the expense of the Setup.hs interface and add a tutorial section. Ideally, the user guide would look like approximately this:
 
-1. Intro
-1. Tutorial, p.1 - how to use cabal-install to build and install existing packages
-1. Tutorial, p.2 - how to develop programs using cabal-install and write .cabal files -- basically, an updated version of https://wiki.haskell.org/How_to_write_a_Haskell_program.
-1. .cabal format reference
-1. cabal-install command reference
-1. cabal new-build chapter
-1. Appendix: Cabal spec (i.e., the Setup.hs interface)
+  1. Intro
+  1. Tutorial, p.1 - how to use cabal-install to build and install existing packages
+  1. Tutorial, p.2 - how to develop programs using cabal-install and write .cabal files -- basically, an updated version of https://wiki.haskell.org/How_to_write_a_Haskell_program.
+  1. .cabal format reference
+  1. cabal-install command reference
+  1. cabal new-build chapter
+  1. Appendix: Cabal spec (i.e., the Setup.hs interface)
 
     Anyone considering this should feel empowered to make decisions. You could decide to start from scratch with a new structure and just pinch material from the existing docs. You might want to fully split into tutorial and reference.
 
@@ -83,7 +86,9 @@ Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%
 
     Our website hasn't been updated in ages, so a facelift is long due. It doesn't have to be super-advanced, a simple Hakyll-based static page with a blog/news feed would suffice. Start by looking at the https://github.com/haskell/cabal-website repo.
 
-    Improvements in the release process.
+* Improvements in the release process.
+
+   This is mainly about
 
 * Rewrite of the `.cabal` file parser. [`#2865`](https://github.com/haskell/cabal/issues/2865)
 
