@@ -84,11 +84,11 @@ Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%
 
 * A new website for cabal-install/Cabal.
 
-    Our website hasn't been updated in ages, so a facelift is long due. It doesn't have to be super-advanced, a simple Hakyll-based static page with a blog/news feed would suffice. Start by looking at the https://github.com/haskell/cabal-website repo.
+    [Our website](https://ghc.haskell.org/trac/ghc/wiki/Builder) hasn't been updated in ages, so a facelift is long due. It doesn't have to be super-advanced, a simple Hakyll-based static page with a blog/news feed would suffice. Start by looking at the https://github.com/haskell/cabal-website repo.
 
 * Improvements in the release process.
 
-   This is mainly about
+   This is mainly about automating the process of producing binaries for various platforms (Linux i386/x86-64, OS X, Windows x32/x64). We can either use Travis and AppVeyor or the haskell.org infrastructure. The latter requires extending the code of [GHC Builder](https://ghc.haskell.org/trac/ghc/wiki/Builder) to support arbitrary Haskell projects besides just GHC, because that's what they (haskell.org) want to use.
 
 * Rewrite of the `.cabal` file parser. [`#2865`](https://github.com/haskell/cabal/issues/2865)
 
