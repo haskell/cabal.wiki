@@ -72,15 +72,15 @@ If the above is not enough, you can pick a task from the list of all open `new-b
 
 * Cabal documentation.
 
-    Cabal's user guide [got quite a bit better recently](http://cabal.readthedocs.io/en/latest/), but there's still a lot of room for improvement. In particular, we want to put more emphasis on the cabal-install tool at the expense of the Setup.hs interface and add a tutorial section. Ideally, the user guide would look like approximately this:
+    Cabal's user guide [got quite a bit better recently](http://cabal.readthedocs.io/en/latest/), but there's still a lot of room for improvement. In particular, we want to put more emphasis on the `cabal-install` tool at the expense of the `Setup.hs` interface and add a tutorial section. The new user guide TOC should look like roughly this:
 
   1. Intro
   1. Tutorial, p.1 - how to use cabal-install to build and install existing packages
   1. Tutorial, p.2 - how to develop programs using cabal-install and write .cabal files -- basically, an updated version of https://wiki.haskell.org/How_to_write_a_Haskell_program.
-  1. .cabal format reference
-  1. cabal-install command reference
-  1. cabal new-build chapter
-  1. Appendix: Cabal spec (i.e., the Setup.hs interface)
+  1. `.cabal` format reference
+  1. `cabal-install` command reference
+  1. `cabal new-build` chapter
+  1. Appendix: Cabal spec (i.e., the `Setup.hs` interface)
 
     Anyone considering this should feel empowered to make decisions. You could decide to start from scratch with a new structure and just pinch material from the existing docs. You might want to fully split into tutorial and reference.
 
@@ -88,7 +88,7 @@ If the above is not enough, you can pick a task from the list of all open `new-b
 
 * A new website for cabal-install/Cabal.
 
-    [Our website](https://ghc.haskell.org/trac/ghc/wiki/Builder) hasn't been updated in ages, so a facelift is long due. It doesn't have to be super-advanced, a simple Hakyll-based static page with a blog/news feed would suffice. Start by looking at the https://github.com/haskell/cabal-website repo.
+    [Our website](https://ghc.haskell.org/trac/ghc/wiki/Builder) hasn't been updated in ages, so a facelift is long due. It doesn't have to be super advanced, a simple Hakyll-based static page with a blog/news feed would suffice. Start by looking at the https://github.com/haskell/cabal-website repo.
 
 ----
 
@@ -108,7 +108,7 @@ If the above is not enough, you can pick a task from the list of all open `new-b
 
 * New AST for .cabal files (not an easy one!).
 
-  Builds on the new parser.
+  Builds on the new parser work. This should make it possible to programmatically edit `.cabal` files while preserving comments and formatting.
 
   See http://code.haskell.org/~duncan/cabal-ast-experiment/
   
