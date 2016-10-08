@@ -70,6 +70,8 @@ If the above is not enough, you can pick a task from the list of all open `new-b
 
 ----
 
+# Not critically important, but good to have
+
 * Cabal documentation.
 
     Cabal's user guide [got quite a bit better recently](http://cabal.readthedocs.io/en/latest/), but there's still a lot of room for improvement. In particular, we want to put more emphasis on the `cabal-install` tool at the expense of the `Setup.hs` interface and add a tutorial section. The new user guide TOC should look like roughly this:
@@ -84,7 +86,7 @@ If the above is not enough, you can pick a task from the list of all open `new-b
 
     Anyone considering this should feel empowered to make decisions. You could decide to start from scratch with a new structure and just pinch material from the existing docs. You might want to fully split into tutorial and reference.
 
-# Not critically important, but good to have
+----
 
 * A new website for cabal-install/Cabal.
 
