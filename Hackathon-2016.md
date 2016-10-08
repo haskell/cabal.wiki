@@ -84,7 +84,7 @@ If the above is not enough, you can pick a task from the list of all open `new-b
 
     Anyone considering this should feel empowered to make decisions. You could decide to start from scratch with a new structure and just pinch material from the existing docs. You might want to fully split into tutorial and reference.
 
-----
+# Not critically important, but good to have
 
 * A new website for cabal-install/Cabal.
 
