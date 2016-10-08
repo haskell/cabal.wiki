@@ -8,6 +8,10 @@ hackathon](https://github.com/haskell/cabal/wiki/Hackathon-2015).
 
 Feel free to expand individual bullet points into full (linked) pages or tickets/issues.
 
+# Easy tickets suitable for beginners
+
+See https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%22meta%3A+easy%22 for a list of issues tagged "easy". New contributors to `cabal-install`/Cabal code base should be able to find something to cut their teeth on in that list.
+
 # Strategically important projects
 Mostly Cabal 2.0/3.0 and related.
 
@@ -35,8 +39,6 @@ Mostly Cabal 2.0/3.0 and related.
 
 [specification]: https://mail.haskell.org/pipermail/cabal-devel/2015-July/010214.html
 [prototype code]: https://github.com/haskell/cabal/tree/package-collections
-
-Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%22meta%3A+easy%22
 
 ----
 
@@ -68,6 +70,8 @@ Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%
     * Go through the remaining issues in https://github.com/haskell/cabal/issues/3104 (difficulty: moderate)
     * Add support for `git`/`darcs`/... dependencies, https://github.com/haskell/cabal/issues/2189 (makes sense to start with tarball dependencies before tackling SCM ones -- tarballs are easier to test)
 
+----
+
 * Cabal documentation.
 
     Cabal's user guide [got quite a bit better recently](http://cabal.readthedocs.io/en/latest/), but there's still a lot of room for improvement. In particular, we want to put more emphasis on the cabal-install tool at the expense of the Setup.hs interface and add a tutorial section. Ideally, the user guide would look like approximately this:
@@ -82,13 +86,19 @@ Link to https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%
 
     Anyone considering this should feel empowered to make decisions. You could decide to start from scratch with a new structure and just pinch material from the existing docs. You might want to fully split into tutorial and reference.
 
+----
+
 * A new website for cabal-install/Cabal.
 
     [Our website](https://ghc.haskell.org/trac/ghc/wiki/Builder) hasn't been updated in ages, so a facelift is long due. It doesn't have to be super-advanced, a simple Hakyll-based static page with a blog/news feed would suffice. Start by looking at the https://github.com/haskell/cabal-website repo.
 
+----
+
 * Improvements in the release process.
 
    This is mainly about automating the process of producing binaries for various platforms (Linux i386/x86-64, OS X, Windows x32/x64). We can either use Travis and AppVeyor or the haskell.org infrastructure. The latter requires extending the code of [GHC Builder](https://ghc.haskell.org/trac/ghc/wiki/Builder) to support arbitrary Haskell projects besides just GHC, because that's what they (haskell.org) want to use for their build farm. Talk with Gershom (@gbaz/@sclv) if he's online about haskell.org integration. 
+
+----
 
 * Rewrite of the `.cabal` file parser. [`#2865`](https://github.com/haskell/cabal/issues/2865)
 
