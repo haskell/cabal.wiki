@@ -55,13 +55,13 @@ Mostly Cabal 2.0/3.0 and related. 2.0 is the next release due sometime later thi
     * Integration tests for new-build (e.g.: new-build everything on Stackage) https://github.com/haskell/cabal/issues/3322
     * Replace new-build's call to `sdist --list-sources` with new command which lists sources of things that will be built, https://github.com/haskell/cabal/issues/3401 (deprecate `sdist` hooks, use Stack code as reference, but use Cabal's file globs).
     * Fix this annoying bug: `ghc-options` applies to all dependencies, not just local packages, https://github.com/haskell/cabal/issues/3883
-    * UX design for user-wide environments ('cabal new-install'), relevant ticket: https://github.com/haskell/cabal/issues/3737
-    * UX design for 'cabal new-update' (index freezing by default, interaction with cabal.project.freeze, talk with @ezyang and/or @hvr if they're online), relevant ticket: https://github.com/haskell/cabal/issues/3832
+    * UX design for user-wide environments (`cabal new-install`), relevant ticket: https://github.com/haskell/cabal/issues/3737
+    * UX design for `cabal new-update` (index freezing by default, interaction with `cabal.project.freeze`). Talk with @ezyang and/or @hvr if they're online. Relevant ticket: https://github.com/haskell/cabal/issues/3832
     * Go through the remaining issues in https://github.com/haskell/cabal/issues/3104 (difficulty: moderate)
     * Get the [new-clean PR](https://github.com/haskell/cabal/pull/3835) into shape.
-    * Allow "sandbox without project file" functionality in new Cabal. https://github.com/haskell/cabal/issues/3730 (related to  GHC environments, see extra-packages feature)
+    * Allow "sandbox without project file" functionality in new Cabal. https://github.com/haskell/cabal/issues/3730 (related to  GHC environments, see `extra-packages` feature).
     * Go through the issues in the Galois meta tracking ticket: https://github.com/haskell/cabal/issues/3577
-    * Building on top of the `cabal new-build` code to support `cabal {run,test,bench}` etc. Relevant ticket: https://github.com/haskell/cabal/issues/3638
+    * Build on top of the `cabal new-build` code to support `cabal {run,test,bench}` etc. Relevant ticket: https://github.com/haskell/cabal/issues/3638
     * Implement [`cabal new-haddock`](https://github.com/haskell/cabal/issues/3535).
     * Design and implementation of locking the store for concurrent builds: https://github.com/haskell/cabal/issues/3741
     * Add support for `git`/`darcs`/... dependencies, https://github.com/haskell/cabal/issues/2189 (makes sense to start with tarball dependencies before tackling SCM ones -- tarballs are easier to test)
