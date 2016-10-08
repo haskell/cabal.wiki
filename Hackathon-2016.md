@@ -13,7 +13,7 @@ Feel free to expand individual bullet points into full (linked) pages or tickets
 See https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%22meta%3A+easy%22 for a list of issues tagged "easy". New contributors to `cabal-install`/Cabal code base should be able to find something to cut their teeth on in that list.
 
 # Strategically important projects
-Mostly Cabal 2.0/3.0 and related. 2.0 is the next release due sometime later this year that will have hackage-security enabled by default and an updated version of `new-build` (see below). 3.0 is the future version in which `new-build` will replace old build commands and sandboxes.
+Mostly Cabal 2.0/3.0 and related. 2.0 is the next release due sometime later this year that will have [`hackage-security`](http://hackage.haskell.org/package/hackage-security) enabled by default and an updated preview version of `new-build` feature (see below). 3.0 is the more distant future version in which `new-build` will replace old build commands and sandboxes.
 
 ----
 
@@ -48,7 +48,7 @@ Mostly Cabal 2.0/3.0 and related. 2.0 is the next release due sometime later thi
   http://blog.ezyang.com/2016/05/announcing-cabal-new-build-nix-style-local-builds/ 
   for an intro to `new-build` and a more detailed explanation. 
 
-  There is a lot of work still to be done on `new-build`, and most of it can be done in parallel and in groups. We compiled the following list of tickets (roughly sorted by difficulty) that we feel are offering the most pay off right now and are suitable in scope for the hackathon:
+  There is a lot of work still to be done on `new-build`, and most of it can be done in parallel and in groups. We compiled the following list of tasks (roughly sorted by difficulty) that we feel are offering the most pay off right now and are suitable in scope for the hackathon:
 
     * Test Duncan's ghc-environments PR (use GHC 8.0.2 snapshot). PR link: https://github.com/haskell/cabal/pull/3936
     * 'cabal new-install' for binaries. No relevant ticket, but should basically work just like `cabal install foo` does today for binaries modulo using the store for library dependencies. Should be easy to implement (`new-build foo` + `Setup.hs copy`).
