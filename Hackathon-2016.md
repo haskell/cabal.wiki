@@ -13,7 +13,7 @@ Feel free to expand individual bullet points into full (linked) pages or tickets
 See https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%22meta%3A+easy%22 for a list of issues tagged "easy". New contributors to `cabal-install`/Cabal code base should be able to find something to cut their teeth on in that list.
 
 # Strategically important projects
-Mostly Cabal 2.0/3.0 and related.
+Mostly Cabal 2.0/3.0 and related. 2.0 is the next release due sometime later this year that will have hackage-security enabled by default and an updated version of `new-build` (see below). 3.0 is the future version in which `new-build` will replace old build commands and sandboxes.
 
 ----
 
@@ -44,31 +44,29 @@ Mostly Cabal 2.0/3.0 and related.
 
 * Improve `cabal new-build`
 
-  See Edward's blog post:
+  `new-build` is a major reworking of how Cabal/cabal-install works internally that unifies old build commands and sandboxes and is the main focus of our efforts right now. See Edward's blog post:
   http://blog.ezyang.com/2016/05/announcing-cabal-new-build-nix-style-local-builds/ 
-  for an intro to `new-build` and explanation why it's important. 
+  for an intro to `new-build` and a more detailed explanation. 
 
-  This is
-  not a neat self-contained project. There are lots of parts to this
-  project and it will require people to work together.
+  There is a lot of work still to be done on `new-build`, and most of it can be done in parallel and in groups. We compiled the following list of tickets (roughly sorted by difficulty) that we feel are offering the most pay off right now and are suitable in scope for the hackathon:
 
-  List of all open `new-build` issues: https://github.com/haskell/cabal/issues?q=is%3Aissue+is%3Aopen+label%3A%22cabal-install%3A+nix-local-build%22
-
-    * Get the [new-clean PR](https://github.com/haskell/cabal/pull/3835) into shape.
-    * Building on top of the `cabal new-build` code to support `cabal {run,test,bench}` etc. Relevant ticket: https://github.com/haskell/cabal/issues/3638
-    * [`cabal new-haddock`](https://github.com/haskell/cabal/issues/3535)
-    * Go through the issues in the Galois meta tracking ticket: https://github.com/haskell/cabal/issues/3577
+    * Test Duncan's ghc-environments PR (use GHC 8.0.2 snapshot). PR link: https://github.com/haskell/cabal/pull/3936
+    * 'cabal new-install' for binaries. No relevant ticket, but should basically work just like `cabal install foo` does today for binaries modulo using the store for library dependencies. Should be easy to implement (`new-build foo` + `Setup.hs copy`).
+    * Integration tests for new-build (e.g.: new-build everything on Stackage) https://github.com/haskell/cabal/issues/3322
+    * Replace new-build's call to `sdist --list-sources` with new command which lists sources of things that will be built, https://github.com/haskell/cabal/issues/3401 (deprecate `sdist` hooks, use Stack code as reference, but use Cabal's file globs).
+    * Fix this annoying bug: `ghc-options` applies to all dependencies, not just local packages, https://github.com/haskell/cabal/issues/3883
     * UX design for user-wide environments ('cabal new-install'), relevant ticket: https://github.com/haskell/cabal/issues/3737
     * UX design for 'cabal new-update' (index freezing by default, interaction with cabal.project.freeze, talk with @ezyang and/or @hvr if they're online), relevant ticket: https://github.com/haskell/cabal/issues/3832
-    * 'cabal new-install' for binaries. No relevant ticket, but should basically work just like `cabal install foo` does today for binaries modulo using the store for library dependencies. Should be easy to implement (`new-build foo` + `Setup.hs copy`). 
-    * Test Duncan's ghc-environments PR (use GHC 8.0.2 snapshot). PR link: https://github.com/haskell/cabal/pull/3936
-    * Fix this annoying bug: `ghc-options` applies to all dependencies, not just local packages, https://github.com/haskell/cabal/issues/3883
-    * Design and implementation of locking the store for concurrent builds: https://github.com/haskell/cabal/issues/3741
-    * Allow "sandbox without project file" functionality in new Cabal. https://github.com/haskell/cabal/issues/3730 (related to  GHC environments, see extra-packages feature)
-    * Replace new-build's call to `sdist --list-sources` with new command which lists sources of things that will be built, https://github.com/haskell/cabal/issues/3401 (deprecate `sdist` hooks, use Stack code as reference, but use Cabal's file globs).
-    * Integration tests for new-build (e.g.: new-build everything on Stackage) https://github.com/haskell/cabal/issues/3322
     * Go through the remaining issues in https://github.com/haskell/cabal/issues/3104 (difficulty: moderate)
+    * Get the [new-clean PR](https://github.com/haskell/cabal/pull/3835) into shape.
+    * Allow "sandbox without project file" functionality in new Cabal. https://github.com/haskell/cabal/issues/3730 (related to  GHC environments, see extra-packages feature)
+    * Go through the issues in the Galois meta tracking ticket: https://github.com/haskell/cabal/issues/3577
+    * Building on top of the `cabal new-build` code to support `cabal {run,test,bench}` etc. Relevant ticket: https://github.com/haskell/cabal/issues/3638
+    * Implement [`cabal new-haddock`](https://github.com/haskell/cabal/issues/3535).
+    * Design and implementation of locking the store for concurrent builds: https://github.com/haskell/cabal/issues/3741
     * Add support for `git`/`darcs`/... dependencies, https://github.com/haskell/cabal/issues/2189 (makes sense to start with tarball dependencies before tackling SCM ones -- tarballs are easier to test)
+
+If the above is not enough, you can pick a task from the list of all open `new-build` issues (https://github.com/haskell/cabal/issues?q=is%3Aissue+is%3Aopen+label%3A%22cabal-install%3A+nix-local-build%22).
 
 ----
 
