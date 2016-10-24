@@ -1,7 +1,7 @@
 ## Pre-work
 You will need to to
 
- * have SFTP access to wiki.haskell.org (ask admin@haskell.org),
+ * have SFTP access to www-origin.haskell.org (ask admin@haskell.org),
  * be in the cabal group on that server (ask admin@haskell.org), and
  * be listed as a maintainer of the Cabal and cabal-install packages on Hackage (ask one of the existing maintainers).
 
@@ -131,7 +131,7 @@ git tag -a -s -m "cabal-install ${VERSION}" cabal-install-v${VERSION}
 git push && git push --tags
 
 # Update the website. Change the links in download.html to point to the latest release.
-sftp cabal-site@wiki.haskell.org
+sftp cabal-site@www-origin.haskell.org
 cd cabal/release
 mkdir cabal-install-$(VERSION)
 cd cabal-install-$(VERSION)
