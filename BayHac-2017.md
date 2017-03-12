@@ -11,4 +11,4 @@ This is a list of ideas for projects at BayHac (https://wiki.haskell.org/BayHac2
 - [#3488](https://github.com/haskell/cabal/issues/3488) - Solver: Combine goal-ordering heuristics more effectively by assigning scores to goal choices. (@grayjay)
 
 #### Large
-- Add individual flags to conflict sets in the solver. (@grayjay)
+- [#4391](https://github.com/haskell/cabal/issues/4391) - Add individual flags to conflict sets in the solver. (@grayjay)
