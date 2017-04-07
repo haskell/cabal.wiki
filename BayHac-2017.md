@@ -5,6 +5,7 @@ This is a list of ideas for projects at BayHac (https://wiki.haskell.org/BayHac2
 
 #### Medium
 - [#941](https://github.com/haskell/cabal/issues/941) - Improve solver error messages by rerunning the solver with the top-level conflict set. (@grayjay)
+- [#4203](https://github.com/haskell/cabal/issues/4203) - Implement allow-newer/allow-older in the solver. (@grayjay)
 - [#3502](https://github.com/haskell/cabal/issues/3502) - Print qualified constraints in the freeze file. (@grayjay)
 - [#4251](https://github.com/haskell/cabal/issues/4251) - Print a better message when the solver rejects all versions of a package. (@grayjay)
 - [#3482](https://github.com/haskell/cabal/issues/3482) - Solver: Prefer flag and stanza goals that have only one choice. (@grayjay)
