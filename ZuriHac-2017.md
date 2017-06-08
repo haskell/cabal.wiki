@@ -49,7 +49,7 @@ Mostly Cabal 2.0/3.0 and related. 2.0 is the next release due Real Soon Now that
 
   There is a lot of work still to be done on `new-build`, and most of it can be done in parallel and in groups. We compiled the following list of tasks (roughly sorted by difficulty) that we feel are offering the most pay off right now and are suitable in scope for the hackathon:
 
-    * 'cabal new-install' for binaries. No relevant ticket, but should basically work just like `cabal install foo` does today for binaries modulo using the store for library dependencies. Should be easy to implement (`new-build foo` + `Setup.hs copy`).
+    * 'cabal new-install' for binaries. See https://github.com/haskell/cabal/issues/3332. Should basically work just like `cabal install foo` does today for binaries modulo using the store for library dependencies. Should be easy to implement (`new-build foo` + `Setup.hs copy`).
     * Integration tests for new-build (e.g.: new-build everything on Stackage) https://github.com/haskell/cabal/issues/3322
     * Fix this annoying bug: `ghc-options` applies to all dependencies, not just local packages, https://github.com/haskell/cabal/issues/3883
     * UX design for user-wide environments (`cabal new-install`), relevant ticket: https://github.com/haskell/cabal/issues/3737
