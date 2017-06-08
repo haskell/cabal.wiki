@@ -1,8 +1,7 @@
 This is a page to collect ideas for Cabal/Hackage hacking
-tasks/mini-projects for the [Haskell eXchange Hackathon
-2016](https://skillsmatter.com/conferences/8379-haskell-exchange-hackathon-2016). It
-is an updated version of [a similar page for the 2015 infrastructure
-hackathon](https://github.com/haskell/cabal/wiki/Hackathon-2015).
+tasks/mini-projects for the [ZuriHac 2017](https://zurihac.info/). It
+is an updated version of [a similar page for the 2016 HaskellX infrastructure
+hackathon](https://github.com/haskell/cabal/wiki/Hackathon-2016).
 
 **Please use the `#hackage` IRC channel on freenode for online discussions.**
 
@@ -10,10 +9,10 @@ Feel free to expand individual bullet points into full (linked) pages or tickets
 
 # Easy tickets suitable for beginners
 
-See https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%22meta%3A+easy%22 for a list of issues tagged "easy". New contributors to `cabal-install`/Cabal code base should be able to find something to cut their teeth on in that list.
+See https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%22meta%3A+easy%22 and https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3Anewcomer for a list of issues tagged "easy" and "newcomer". New contributors to `cabal-install`/Cabal code base should be able to find something to cut their teeth on in those lists.
 
 # Strategically important projects
-Mostly Cabal 2.0/3.0 and related. 2.0 is the next release due sometime later this year that will have [`hackage-security`](http://hackage.haskell.org/package/hackage-security) enabled by default and an updated preview version of `new-build` feature (see below). 3.0 is the more distant future version in which `new-build` will replace old build commands and sandboxes.
+Mostly Cabal 2.0/3.0 and related. 2.0 is the next release due Real Soon Now that will have [`hackage-security`](http://hackage.haskell.org/package/hackage-security) enabled by default and an updated preview version of `new-build` feature (see below). 3.0 is the more distant future version in which `new-build` will replace old build commands and sandboxes.
 
 ----
 
@@ -50,10 +49,8 @@ Mostly Cabal 2.0/3.0 and related. 2.0 is the next release due sometime later thi
 
   There is a lot of work still to be done on `new-build`, and most of it can be done in parallel and in groups. We compiled the following list of tasks (roughly sorted by difficulty) that we feel are offering the most pay off right now and are suitable in scope for the hackathon:
 
-    * Test Duncan's ghc-environments PR (use GHC 8.0.2 snapshot). PR link: https://github.com/haskell/cabal/pull/3936
     * 'cabal new-install' for binaries. No relevant ticket, but should basically work just like `cabal install foo` does today for binaries modulo using the store for library dependencies. Should be easy to implement (`new-build foo` + `Setup.hs copy`).
     * Integration tests for new-build (e.g.: new-build everything on Stackage) https://github.com/haskell/cabal/issues/3322
-    * Replace new-build's call to `sdist --list-sources` with new command which lists sources of things that will be built, https://github.com/haskell/cabal/issues/3401 (deprecate `sdist` hooks, use Stack code as reference, but use Cabal's file globs).
     * Fix this annoying bug: `ghc-options` applies to all dependencies, not just local packages, https://github.com/haskell/cabal/issues/3883
     * UX design for user-wide environments (`cabal new-install`), relevant ticket: https://github.com/haskell/cabal/issues/3737
     * UX design for `cabal new-update` (index freezing by default, interaction with `cabal.project.freeze`). Talk with @ezyang and/or @hvr if they're online. Relevant ticket: https://github.com/haskell/cabal/issues/3832
@@ -62,8 +59,7 @@ Mostly Cabal 2.0/3.0 and related. 2.0 is the next release due sometime later thi
     * Allow "sandbox without project file" functionality in new Cabal. https://github.com/haskell/cabal/issues/3730 (related to  GHC environments, see `extra-packages` feature).
     * Go through the issues in the Galois meta tracking ticket: https://github.com/haskell/cabal/issues/3577
     * Build on top of the `cabal new-build` code to support `cabal {run,test,bench}` etc. Relevant ticket: https://github.com/haskell/cabal/issues/3638
-    * Implement [`cabal new-haddock`](https://github.com/haskell/cabal/issues/3535).
-    * Design and implementation of locking the store for concurrent builds: https://github.com/haskell/cabal/issues/3741
+    * Improve [`cabal new-haddock`](https://github.com/haskell/cabal/issues/3535).
     * Add support for `git`/`darcs`/... dependencies, https://github.com/haskell/cabal/issues/2189 (makes sense to start with tarball dependencies before tackling SCM ones -- tarballs are easier to test)
 
 If the above is not enough, you can pick a task from the list of all open `new-build` issues (https://github.com/haskell/cabal/issues?q=is%3Aissue+is%3Aopen+label%3A%22cabal-install%3A+nix-local-build%22).
@@ -100,17 +96,9 @@ If the above is not enough, you can pick a task from the list of all open `new-b
 
 ----
 
-* Rewrite of the `.cabal` file parser. [`#2865`](https://github.com/haskell/cabal/issues/2865)
-
-  @phadej (Oleg Grenrus) is the person to talk to about this
-  issue. This is in a good shape already, and we want to merge the code into mainline soon (but not enable it by default!) to ease the transition. Help Oleg with merging, experiment with using the new parser
-  instead of the old one, write tests.
-
-----
-
 * New AST for .cabal files (not an easy one!).
 
-  Builds on the new parser work. This should make it possible to programmatically edit `.cabal` files while preserving comments and formatting.
+  Builds on the new Parsec parser work (see [`#2865`](https://github.com/haskell/cabal/issues/2865)). This should make it possible to programmatically edit `.cabal` files while preserving comments and formatting.
 
   See http://code.haskell.org/~duncan/cabal-ast-experiment/
   
