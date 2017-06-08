@@ -1,5 +1,5 @@
 This is a page to collect ideas for Cabal/Hackage hacking
-tasks/mini-projects for the [ZuriHac 2017](https://zurihac.info/). It
+tasks/mini-projects for [ZuriHac 2017](https://zurihac.info/). It
 is an updated version of [a similar page for the 2016 HaskellX infrastructure
 hackathon](https://github.com/haskell/cabal/wiki/Hackathon-2016).
 
