@@ -14,32 +14,7 @@ See https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%22me
 # Strategically important projects
 Mostly Cabal 2.0/3.0 and related. 2.0 is the next release due Real Soon Now that will have [`hackage-security`](http://hackage.haskell.org/package/hackage-security) enabled by default and an updated preview version of `new-build` feature (see below). 3.0 is the more distant future version in which `new-build` will replace old build commands and sandboxes.
 
-----
-
-* Package collections in `cabal-install` and `hackage-server`
-
-  The idea here is to support package collections directly in our
-  infrastructure. Currently package collections like Stackage are
-  implemented indirectly by specially crafted
-  `cabal.config`/`cabal.project.freeze` files. Collections are also to
-  be distributed via hackage, allowing anyone to define and distribute
-  collections.
-
-  A [specification] was posted to the libraries list recently. There
-  is also some [prototype code] available for cabal-install. The
-  cabal-install code adds solver support and allows for set-like
-  operations on collections. Nothing has been started yet for
-  `hackage-server`.
-
-  This is an important feature since package collections are one of
-  the two big solutions to cabal hell. This is not a huge
-  project. There's probably enough for two people to work on the
-  client side and two on the server side.
-
-[specification]: https://mail.haskell.org/pipermail/cabal-devel/2015-July/010214.html
-[prototype code]: https://github.com/haskell/cabal/tree/package-collections
-
-----
+---
 
 * Improve `cabal new-build`
 
