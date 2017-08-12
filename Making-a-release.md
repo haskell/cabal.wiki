@@ -59,7 +59,7 @@ git push
 $EDITOR Makefile
 
 # Make the release (includes uploading the tarball to haskell.org/cabal).
-make release-new
+make release
 # TODO(rthomas) The `-latest` symlinks still need to be updated, this is a bit of a pain with sftp.
 
 # Upload the tarball to Hackage as well.
