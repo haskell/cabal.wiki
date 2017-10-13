@@ -11,7 +11,7 @@ Feel free to expand individual bullet points into full (linked) pages or tickets
 If you're a newcomer to the Cabal code base, start by taking a look at the issues tagged ["easy"](https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3A%22meta%3A+easy%22) and ["newcomer"](https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3Anewcomer) on the bug tracker. You should be able to find something to cut your teeth on there.
 
 # Strategically important projects
-Mostly Cabal 2.0/3.0 and related. 2.0 is the next release due Real Soon Now that will have [`hackage-security`](http://hackage.haskell.org/package/hackage-security) enabled by default and an updated preview version of `new-build` feature (see below). 3.0 is the more distant future version in which `new-build` will replace old build commands and sandboxes.
+Mostly Cabal 2.2/3.0-related. 2.2 is the next release due in December. 3.0 is the more distant future version in which `new-build` will replace old build commands and sandboxes.
 
 ---
 
