@@ -30,7 +30,7 @@ Mostly Cabal 2.2/3.0-related. 2.2 is the next release due in December. 3.0 is th
     * Get the [new-clean PR](https://github.com/haskell/cabal/pull/3835) into shape.
     * Allow "sandbox without project file" functionality in new Cabal. [`#3730`](https://github.com/haskell/cabal/issues/3730) (related to  GHC environments, see `extra-packages` feature).
     * Go through the issues in the Galois meta tracking ticket: [`#3577`](https://github.com/haskell/cabal/issues/3577).
-    * Make `cabal new-{test,bench}` accept all arguments that `cabal {test,bench} does. Relevant tickets: [`#34643`](https://github.com/haskell/cabal/issues/4643), [`4766`](https://github.com/haskell/cabal/issues/4766).
+    * Make `cabal new-{test,bench}` accept all arguments that `cabal {test,bench} does. Relevant tickets: [`#4643`](https://github.com/haskell/cabal/issues/4643), [`4766`](https://github.com/haskell/cabal/issues/4766).
     * Fix these remaining bugs in `new-{run,test,bench}`: [`#4619`](https://github.com/haskell/cabal/issues/4619), [`#4676`](https://github.com/haskell/cabal/issues/4676).
     * Improve [`cabal new-haddock`](https://github.com/haskell/cabal/issues/3535).
     * Add support for `git`/`darcs`/... dependencies, [`#2189`](https://github.com/haskell/cabal/issues/2189) (makes sense to start with tarball dependencies before tackling SCM ones -- tarballs are easier to test)
