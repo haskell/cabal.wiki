@@ -21,11 +21,11 @@ Mostly Cabal 2.2/3.0-related. 2.2 is the next release due in December. 3.0 is th
 
   There is a lot of work still to be done on `new-build`, and most of it can be done in parallel and in groups. We compiled the following list of tasks (roughly sorted by difficulty) that we feel are offering the most pay off right now and are suitable in scope for the hackathon:
 
-    * `cabal new-install` for binaries. See [`#3332`](https://github.com/haskell/cabal/issues/3332) and [`4558`](https://github.com/haskell/cabal/issues/4558). There is a WIP patch by @fgaz at https://github.com/fgaz/cabal/tree/new-install/2, so it makes sense to start there. Should basically work just like `cabal install foo` does today for binaries modulo using the store for library dependencies. Should be relatively easy to implement (`new-build foo` + `Setup.hs copy`).
+    * `cabal new-install` for binaries. See [`#3332`](https://github.com/haskell/cabal/issues/3332) and [`4558`](https://github.com/haskell/cabal/issues/4558). There is a WIP patch by **@fgaz** at https://github.com/fgaz/cabal/tree/new-install/2, so it makes sense to start there. Should basically work just like `cabal install foo` does today for binaries modulo using the store for library dependencies. Should be relatively easy to implement (`new-build foo` + `Setup.hs copy`).
     * UX design for user-wide environments (`cabal new-install`). [`#3737`](https://github.com/haskell/cabal/issues/3737).    
     * Integration tests for new-build (e.g.: new-build everything on Stackage). [`#3322`](https://github.com/haskell/cabal/issues/3322).
     * Fix this annoying bug: `ghc-options` applies to all dependencies, not just local packages. [`#3883`](https://github.com/haskell/cabal/issues/3883).
-    * Work on `cabal new-update` (index freezing by default, interaction with `cabal.project.freeze`). Talk with @ezyang and/or @hvr if they're online. [`#3832`](https://github.com/haskell/cabal/issues/3832). There's an existing PR at [`#4809`](https://github.com/haskell/cabal/pull/4809).
+    * Work on `cabal new-update` (index freezing by default, interaction with `cabal.project.freeze`). Talk with **@ezyang** and/or **@hvr** if they're online. [`#3832`](https://github.com/haskell/cabal/issues/3832). There's an existing PR at [`#4809`](https://github.com/haskell/cabal/pull/4809).
     * Go through the remaining issues in [`#3104`](https://github.com/haskell/cabal/issues/3104) (difficulty: moderate)
     * Get the [new-clean PR](https://github.com/haskell/cabal/pull/3835) into shape.
     * Allow "sandbox without project file" functionality in new Cabal. [`#3730`](https://github.com/haskell/cabal/issues/3730) (related to  GHC environments, see `extra-packages` feature).
@@ -35,9 +35,8 @@ Mostly Cabal 2.2/3.0-related. 2.2 is the next release due in December. 3.0 is th
     * Improve [`cabal new-haddock`](https://github.com/haskell/cabal/issues/3535).
     * Add support for `git`/`darcs`/... dependencies, [`#2189`](https://github.com/haskell/cabal/issues/2189) (makes sense to start with tarball dependencies before tackling SCM ones -- tarballs are easier to test)
     * Support `new-build` projects in `cabal outdated`. [`#4627`](https://github.com/haskell/cabal/issues/4627).
-    * Take a look at [this GitHub project](https://github.com/haskell/cabal/projects/4) compiled by @fgaz during HSoC and the [`nix-local-build`](https://github.com/haskell/cabal/labels/cabal-install%3A%20nix-local-build) tag on the bug tracker for additional ideas.
 
-If the above is not enough, you can pick a task from [the list of all open issues tagged `new-build`](https://github.com/haskell/cabal/issues?q=is%3Aissue+is%3Aopen+label%3A%22cabal-install%3A+nix-local-build%22).
+If the above is not enough, you can take a look at [this GitHub project](https://github.com/haskell/cabal/projects/4) compiled by **@fgaz** during HSoC or pick a task from [the list of all open issues tagged `nix-local-build`](https://github.com/haskell/cabal/issues?q=is%3Aissue+is%3Aopen+label%3A%22cabal-install%3A+nix-local-build%22).
 
 ----
 
@@ -85,6 +84,6 @@ See [#1176](https://github.com/haskell/cabal/issues/1176). Stretch goal: use thi
 
 * New AST for .cabal files (not an easy one!).
 
-  Builds on the new Parsec parser work (see [`#2865`](https://github.com/haskell/cabal/issues/2865)). This should make it possible to programmatically edit `.cabal` files while preserving comments and formatting. Talk with @phadej or Duncan.
+  Builds on the new Parsec parser work (see [`#2865`](https://github.com/haskell/cabal/issues/2865)). This should make it possible to programmatically edit `.cabal` files while preserving comments and formatting. Talk with **@phadej** or **@dcoutts**.
 
   See http://code.haskell.org/~duncan/cabal-ast-experiment/
