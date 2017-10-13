@@ -1,5 +1,5 @@
 This is a page to collect ideas for Cabal/Hackage hacking
-tasks/mini-projects for [HaskellX2gether 2017](https://skillsmatter.com/conferences/9777-haskellx2gether-community-weekend). It
+tasks/mini-projects for the [HaskellX2gether 2017](https://skillsmatter.com/conferences/9777-haskellx2gether-community-weekend) infrastructure hackathon. It
 is an updated version of [a similar page for ZuriHac 2017](https://github.com/haskell/cabal/wiki/ZuriHac-2017).
 
 **Please use the `#hackage` IRC channel on freenode for online discussions.**
@@ -21,14 +21,12 @@ Mostly Cabal 2.2/3.0-related. 2.2 is the next release due in December. 3.0 is th
 
   There is a lot of work still to be done on `new-build`, and most of it can be done in parallel and in groups. We compiled the following list of tasks (roughly sorted by difficulty) that we feel are offering the most pay off right now and are suitable in scope for the hackathon:
 
-    * `cabal new-install` for binaries. See [`#3332`](https://github.com/haskell/cabal/issues/3332) and [`4558`](https://github.com/haskell/cabal/issues/4558). There is a WIP patch by **@fgaz** at https://github.com/fgaz/cabal/tree/new-install/2, so it makes sense to start there. Should basically work just like `cabal install foo` does today for binaries modulo using the store for library dependencies. Should be relatively easy to implement (`new-build foo` + `Setup.hs copy`).
-    * UX design for user-wide environments (`cabal new-install`). [`#3737`](https://github.com/haskell/cabal/issues/3737).    
+    * `cabal new-install` for binaries. See [`#3332`](https://github.com/haskell/cabal/issues/3332) and [`4558`](https://github.com/haskell/cabal/issues/4558). There is a WIP patch by **@fgaz** at https://github.com/fgaz/cabal/tree/new-install/2, so it makes sense to start there. Should basically work just like `cabal install foo` does today for binaries modulo using the store for library dependencies. Should be relatively easy to implement (`new-build foo` + `Setup.hs copy`). Stretch goal: `cabal new-install` for libraries, see [`#3737`](https://github.com/haskell/cabal/issues/3737) and [`4558`](https://github.com/haskell/cabal/issues/4558). See also [`#3730`](https://github.com/haskell/cabal/issues/3730).
     * Integration tests for new-build (e.g.: new-build everything on Stackage). [`#3322`](https://github.com/haskell/cabal/issues/3322).
-    * Fix this annoying bug: `ghc-options` applies to all dependencies, not just local packages. [`#3883`](https://github.com/haskell/cabal/issues/3883).
-    * Work on `cabal new-update` (index freezing by default, interaction with `cabal.project.freeze`). Talk with **@ezyang** and/or **@hvr** if they're online. [`#3832`](https://github.com/haskell/cabal/issues/3832). There's an existing PR at [`#4809`](https://github.com/haskell/cabal/pull/4809).
-    * Go through the remaining issues in [`#3104`](https://github.com/haskell/cabal/issues/3104) (difficulty: moderate)
+    * Fix this annoying issue: [`#3883`](https://github.com/haskell/cabal/issues/3883) — `ghc-options` applies to all dependencies, not just local packages.
+    * Work on `cabal new-update` (desirable features: index freezing by default, interaction with `cabal.project.freeze`, see [`#3832`](https://github.com/haskell/cabal/issues/3832)). Talk with **@ezyang**, **@hvr** and/or **@angerman** if they're online. There's a WIP PR by **@angerman** at [`#4809`](https://github.com/haskell/cabal/pull/4809) that can be used as a starting point.
+    * Go through the remaining issues in [`#3104`](https://github.com/haskell/cabal/issues/3104) (difficulty: moderate).
     * Get the [new-clean PR](https://github.com/haskell/cabal/pull/3835) into shape.
-    * Allow "sandbox without project file" functionality in new Cabal. [`#3730`](https://github.com/haskell/cabal/issues/3730) (related to  GHC environments, see `extra-packages` feature).
     * Go through the issues in the Galois meta tracking ticket: [`#3577`](https://github.com/haskell/cabal/issues/3577).
     * Make `cabal new-{test,bench}` accept all arguments that `cabal {test,bench}` does. Relevant tickets: [`#4643`](https://github.com/haskell/cabal/issues/4643), [`4766`](https://github.com/haskell/cabal/issues/4766).
     * Fix these remaining bugs in `new-{run,test,bench}`: [`#4619`](https://github.com/haskell/cabal/issues/4619), [`#4676`](https://github.com/haskell/cabal/issues/4676).
