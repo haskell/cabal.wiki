@@ -67,7 +67,7 @@ If the above is not enough, you can pick a task from [the list of all open issue
 
 * Improvements in the release process.
 
-   This is mainly about automating the process of producing binaries for various platforms (Linux i386/x86-64, OS X, Windows x32/x64). We can either use Travis and AppVeyor or the haskell.org infrastructure. The latter requires extending the code of [GHC Builder](https://ghc.haskell.org/trac/ghc/wiki/Builder) to support arbitrary Haskell projects besides just GHC, because that's what they (haskell.org) want to use for their build farm. Talk with Gershom (@gbaz/@sclv) if he's online about haskell.org integration. 
+   This is mainly about automating the process of producing binaries for various platforms (Linux i386/x86-64, OS X, Windows x32/x64). We can either use Travis and AppVeyor or Jenkins (that's what GHC is going to use for its release infrastructure and we may be allowed to piggyback on that in the future). Right now we don't have a Jenkins build bot, though, so you will have to set it up yourself.
 
 ----
 
