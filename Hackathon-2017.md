@@ -58,19 +58,19 @@ If the above is not enough, you can take a look at [this GitHub project](https:/
 
 * A new website for cabal-install/Cabal.
 
-    [Our website](https://ghc.haskell.org/trac/ghc/wiki/Builder) hasn't been updated in ages, so a facelift is long due. It doesn't have to be super advanced, a simple Hakyll-based static page with a blog/news feed would suffice. Start by looking at the https://github.com/haskell/cabal-website repo.
+[Our website](https://ghc.haskell.org/trac/ghc/wiki/Builder) hasn't been updated in ages, so a facelift is long due. It doesn't have to be super advanced, a simple Hakyll-based static page with a blog/news feed would suffice. Start by looking at the https://github.com/haskell/cabal-website repo.
 
 ----
 
 * Improvements in the release process.
 
-   This is mainly about automating the process of producing binaries for various platforms (Linux i386/x86-64, OS X, Windows x32/x64). We can either use Travis and AppVeyor or Jenkins (that's what GHC is going to use for its release infrastructure and we may be allowed to piggyback on that in the future). Right now we don't have a Jenkins build bot, though, so you will have to set it up yourself.
+This is mainly about automating the process of producing binaries for various platforms (Linux i386/x86-64, OS X, Windows x32/x64). We can either use the existing Travis and AppVeyor build bots or Jenkins. Jenkins is what GHC is going to use for its release infrastructure and we may be allowed to piggyback on that in the future. Right now we don't have a Jenkins build bot, though, so you will have to set it up. Since it will be initially used infrequently, producing an AWS or Docker image that could be spun up on demand should suffice.
 
 ----
 
 * Add support for `rust-files`, analogous to `c-files`.
 
-Maybe also other languages, like Objective C or Swift. Take a look at the recently merged PR [`#4810`](https://github.com/haskell/cabal/pull/4810) that added support for `cxx-files` for inspiration.
+Maybe also implement a similar feature for other languages, like Objective-C or Swift. Take a look at the recently merged PR [`#4810`](https://github.com/haskell/cabal/pull/4810) that added support for `cxx-files` for inspiration.
 
 ----
 
@@ -82,6 +82,4 @@ See [#1176](https://github.com/haskell/cabal/issues/1176). Stretch goal: use thi
 
 * New AST for .cabal files (not an easy one!).
 
-  Builds on the new Parsec parser work (see [`#2865`](https://github.com/haskell/cabal/issues/2865)). This should make it possible to programmatically edit `.cabal` files while preserving comments and formatting. Talk with **@phadej** or **@dcoutts**.
-
-  See http://code.haskell.org/~duncan/cabal-ast-experiment/
+Builds on the new Parsec parser work (see [`#2865`](https://github.com/haskell/cabal/issues/2865)). This should make it possible to programmatically edit `.cabal` files while preserving comments and formatting. Talk with **@phadej** or **@dcoutts**. There's a prototype at http://code.haskell.org/~duncan/cabal-ast-experiment/.
