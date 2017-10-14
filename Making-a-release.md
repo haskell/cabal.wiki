@@ -140,5 +140,6 @@ put cabal-install-$(VERSION).tar.gz
 # TODO(rthomas) the cabal-install-latest symlink still needs to be updated
 
 # Update the download.html page
+# Update the GitHub releases page
 
 ```
