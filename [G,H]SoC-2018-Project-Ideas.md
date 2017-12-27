@@ -1,5 +1,3 @@
-# [G,H]SoC 2018 Project Ideas
-
 List of Cabal/`cabal-install` project ideas for the 2018 Summer of Code. Feel free to add new project ideas, edit entries for existing ones, and add/remove yourself to/from potential mentors. Please use the following template:
 
 > ### Project name
