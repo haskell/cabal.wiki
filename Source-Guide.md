@@ -1,4 +1,4 @@
-**Imported from [Trac wiki](http://hackage.haskell.org/trac/hackage/wiki/SourceGuide)**; be wary of outdated information or markup mishaps.
+**Imported from [Trac wiki](http://hackage.haskell.org/trac/hackage/wiki/SourceGuide)**, in the process of being updated to match the current reality. Nothing below should be substantially _wrong_, but it's still somewhat _incomplete_.
 
 # Guide to the Cabal source code
 
