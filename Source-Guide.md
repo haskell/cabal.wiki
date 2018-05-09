@@ -25,21 +25,7 @@ are a couple monsters nearer 1,000 lines.
 
 ## Language features and packages
 
-Cabal is 100% Haskell. It uses hierarchical modules, a little bit
-of FFI in places and some CPP. It is otherwise Haskell 98. This is
-important since it has to work with Hugs, nhc98, jhc as well as
-ghc.
-
-A further constraint is that because Cabal is used by both GHC and
-Hugs to bootstrap the libraries, it can itself only depend on other
-boot libraries, and only those shipped with all compilers and
-available on all OSs. This means we cannot depend on various other
-common packages like parsec or mtl, or GHC-specific packages like
-template-haskell. We also avoid the package `haskell98`, preferring
-the equivalent hierarchical modules in the `base` package. That
-currently leaves array, base, bytestring, containers, directory,
-filepath, old-locale, old-time, pretty, process and random, but the
-fewer dependencies the better.
+Cabal is 100% Haskell. It is written in Haskell2010 with a fair number of extensions. Formerly, it was written in fairly pure Haskell98 and avoided dependencies on non-core packages, but this is no longer true, with dependencies on `transformers`, `mtl`, `parsec`, and `text`.
 
 ## Declarative modules
 
@@ -50,11 +36,11 @@ fewer dependencies the better.
 
 ### Some simple data types
 
-* **Distribution/Version.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Version.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Version.html)): exports the `Version` type along with a parser and pretty printer. A version is something like "1.3.3". It also defines `VersionRange`s and `Dependency` data types. Version ranges are like "\>= 1.2 && < 2". A dependency is a package name and a version range, like "foo \>= 1.2 && < 2".
+* **Distribution/Version.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Version.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Version.html)): exports the `Version` type along with a parser and pretty printer. A version is something like "1.3.3". It also defines a `VersionRange` data type. Version ranges are like "\>= 1.2 && < 2".
 
-* **Distribution/Package.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Package.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Package.html)): defines a package identifier along with a parser and pretty printer for it. `PackageIdentifier`s consist of a name and an exact version (exact version as opposed to a dependency like above that uses a version range).
+* **Distribution/Package.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Package.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Package.html)): defines a package identifier along with a parser and pretty printer for it. It also defines `PackageIdentifier`s and `Dependency`s. Identifiers consist of a name and an exact version and dependencies consist of a name and a version range.
 
-* **Distribution/Verbosity.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Verbosity.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Verbosity.html)): a simple `Verbosity` type with associated utilities. There are 4 standard verbosity levels from `Silent`, `Normal`, `Verbose` up to `Deafening`. This is used for deciding what logging messages to print in the active parts.
+* **Distribution/Verbosity.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Verbosity.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Verbosity.html)): a simple `Verbosity` type with associated utilities. There are 4 standard verbosity levels from `Silent`, `Normal`, `Verbose` up to `Deafening`, with further control in private flags. This is used for deciding what logging messages to print in the active parts.
 
 * **Distribution/Compiler.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Compiler.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Compiler.html)):
     This has an enumeration of the various compilers that Cabal knows about. 
@@ -67,10 +53,10 @@ fewer dependencies the better.
 
     Obviously it would be better to use the proper `Compiler` abstraction
     because that would keep all the compiler-specific code together.
-    Unfortunately we cannot make this change yet without breaking the
+    ~Unfortunately we cannot make this change yet without breaking the
     `UserHooks` api, which would break all custom `Setup`.hs files, so for
     the moment we just have to live with this deficiency. If you're
-    interested, see [issue #57](https://github.com/haskell/cabal/issues/57).
+    interested, see [issue #57](https://github.com/haskell/cabal/issues/57).~ 'for the moment' has been twelve years. It's safe to say that this probably isn't happening.
 
 * **Distribution/System.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/System.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-System.html)):
     Cabal often needs to do slightly different things on specific
@@ -79,7 +65,7 @@ fewer dependencies the better.
     different Haskell implementations do not agree on using the same
     strings for the same platforms! (In particular see the controversy
     over "windows" vs "ming32"). So to make it more consistent and easy
-    to use we have an `OS` enumeration.
+    to use we have an `OS` enumeration. This also performs a similar duty for the CPU architecture of the system.
 
 * **Distribution/License.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/License.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-License.html)):
     The `.cabal` file allows you to specify a license file. Of course
@@ -88,7 +74,7 @@ fewer dependencies the better.
     that (eg so we can display it on the hackage web pages). So you can
     also specify the license itself in the `.cabal` file from a short
     enumeration defined in this module. It includes `GPL`, `LGPL` and `BSD3`
-    licenses.
+    licenses. This works with a subset of `SPDX.License`s.
 
 ### The package description data types
 
@@ -116,6 +102,8 @@ fewer dependencies the better.
     was done this way initially to avoid breaking too much stuff when
     the feature was introduced. It could probably do with being
     rationalised at some point to make it simpler.
+
+    This has been split apart into several more files since this was last updated, but that isn't crucial.
 
 * **Distribution/PackageDescription/Configuration.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/PackageDescription/Configuration.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-PackageDescription-Configuration.html)):
     This is about the
@@ -271,12 +259,10 @@ fewer dependencies the better.
     This is the entry point to actually building the modules in a
     package. It doesn't actually do much itself, most of the work is
     delegated to compiler-specific actions. It does do some
-    non-compiler specific bits like running pre-processors. There's
-    some stuff to do with generating makefiles which is a well hidden
-    feature that's used to build libraries inside the GHC build system
-    but which we'd like to kill off and replace with something better
-    (doing our own dependency analysis properly). Half the module is
-    dedicated to generating the `Paths_pkgname` module. This is a
+    non-compiler specific bits like running pre-processors. 
+
+* **Distribution/Simple/Build/PathsModule.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Simple/Build/PathsModule.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Simple-Build-PathsModule.html)):
+    Generates the `Paths_pkgname` module. This is a
     module that Cabal generates for the benefit of packages. It enables
     them to find their version number and find any installed data files
     at runtime. This code should probably be split off into another
@@ -289,10 +275,7 @@ fewer dependencies the better.
 
 * **Distribution/Simple/Haddock.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Simple/Haddock.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Simple-Haddock.html)):
     This module deals with the haddock and hscolour commands. Sadly
-    this is a rather complicated module. It deals with two versions of
-    haddock (0.x and 2.x). It has to do pre-processing for haddock 0.x
-    which involves `unlit`ing and using `-D__HADDOCK__` for any source code
-    that uses cpp. It has to call ghc-pkg to find the locations of
+    this is a rather complicated module. It has to call ghc-pkg to find the locations of
     documentation for dependent packages, so it can create links. The
     hscolour support allows generating html versions of the original
     source, with coloured syntax highlighting.
@@ -349,10 +332,6 @@ fewer dependencies the better.
     documented) and thus what search dirs are used for various kinds of
     files.
 
-* **Distribution/Simple/Hugs.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Simple/Hugs.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Simple-Hugs.html))
-
-* **Distribution/Simple/NHC.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Simple/NHC.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Simple-NHC.html))
-
 * **Distribution/Simple/UHC.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Simple/UHC.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Simple-UHC.html))
 
 ### Stuff related to the front end
@@ -390,22 +369,6 @@ fewer dependencies the better.
     to unify it with the code for managing sets of fields that can be
     read and written from files. This would allow us to save configure
     flags in config files.
-
-* **Distribution/Simple/SetupWrapper.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Simple/SetupWrapper.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Simple-SetupWrapper.html)):
-    This is a wrapper around calling `Setup.hs` scripts. It is
-    slightly more cunning than just calling `runghc Setup.hs args...`.
-    First of all, it checks the `.cabal` file and sees if it specifies
-    any particular version of Cabal. It also checks the `build-type`. If
-    the `build-type` is anything other than `Custom` and the version of
-    Cabal required is compatible then it does not run `Setup.hs` at all,
-    instead it directly calls `defaultMainArgs`. This is a good deal
-    quicker than compiling the `Setup.hs` script. On the other hand, if
-    the `build-type` is custom or the version of Cabal specified is not
-    compatible with the version being used, then it tried to compile
-    the `Setup.hs` script with an appropriate version of the Cabal
-    library. This aspect is currently only implemented for ghc. Nothing
-    in the Cabal lib uses this module, it is provided for
-    `cabal-install`.
 
 * **Distribution/Simple.hs** ([source](https://github.com/haskell/cabal/blob/master/Cabal/Distribution/Simple.hs)) ([docs](http://www.haskell.org/cabal/release/cabal-latest/doc/API/Cabal/Distribution-Simple.html)):
     This is the command line front end to the `Simple` build system.
