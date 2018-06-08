@@ -18,7 +18,9 @@ Mostly Cabal 3.0-related. 3.0 is the future version in which `new-build` will re
 
 * Improve `cabal new-build`
 
-  `new-build` is a major reworking of how Cabal/cabal-install works internally that unifies old build commands and sandboxes and is the main focus of our efforts right now. See [Edward's blog post](http://blog.ezyang.com/2016/05/announcing-cabal-new-build-nix-style-local-builds/) for an intro to `new-build` and a more detailed explanation. 
+  `new-build` is a major reworking of how Cabal/cabal-install works internally that unifies old build commands and sandboxes and is the main focus of our efforts right now. See [Edward Z. Yang's blog post](http://blog.ezyang.com/2016/05/announcing-cabal-new-build-nix-style-local-builds/) for an intro to `new-build` and a more detailed explanation.
+
+  Note that there's a [GSoC project](https://github.com/haskell/cabal/projects/6) happening right now touching many of the same tickets, so please announce what you're planning to work on via the communication channels mentioned above to avoid duplication of effort.
 
   There is a lot of work still to be done on `new-build`, and most of it can be done in parallel and in groups. We compiled the following list of tasks (roughly sorted by difficulty) that we feel are offering the most pay off right now and are suitable in scope for the hackathon:
 
@@ -26,7 +28,6 @@ Mostly Cabal 3.0-related. 3.0 is the future version in which `new-build` will re
     * Fix this annoying issue: [`#3883`](https://github.com/haskell/cabal/issues/3883) — `ghc-options` applies to all dependencies, not just local packages.
     * Work on `cabal new-update` (desirable features: index freezing by default, interaction with `cabal.project.freeze`, see [`#3832`](https://github.com/haskell/cabal/issues/3832)). Talk with **@ezyang**, **@hvr** and/or **@angerman** if they're online. There's a WIP PR by **@angerman** at [`#4809`](https://github.com/haskell/cabal/pull/4809) that can be used as a starting point.
     * Go through the remaining issues in [`#3104`](https://github.com/haskell/cabal/issues/3104) (difficulty: moderate).
-    * Get the [new-clean PR](https://github.com/haskell/cabal/pull/3835) into shape.
     * Go through the issues in the Galois meta tracking ticket: [`#3577`](https://github.com/haskell/cabal/issues/3577).
     * Make `cabal new-{test,bench}` accept all arguments that `cabal {test,bench}` does. Relevant tickets: [`#4643`](https://github.com/haskell/cabal/issues/4643), [`4766`](https://github.com/haskell/cabal/issues/4766).
     * Fix these remaining bugs in `new-{run,test,bench}`: [`#4619`](https://github.com/haskell/cabal/issues/4619), [`#4676`](https://github.com/haskell/cabal/issues/4676).
