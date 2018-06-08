@@ -35,7 +35,7 @@ Mostly Cabal 3.0-related. 3.0 is the future version in which `new-build` will re
     * Add support for `git`/`darcs`/... dependencies, [`#2189`](https://github.com/haskell/cabal/issues/2189) (makes sense to start with tarball dependencies before tackling SCM ones -- tarballs are easier to test)
     * Support `new-build` projects in `cabal outdated`. [`#4627`](https://github.com/haskell/cabal/issues/4627).
 
-If the above is not enough, you can take a look at [this GitHub project](https://github.com/haskell/cabal/projects/4) compiled by **@fgaz** during HSoC or pick a task from [the list of all open issues tagged `nix-local-build`](https://github.com/haskell/cabal/issues?q=is%3Aissue+is%3Aopen+label%3A%22cabal-install%3A+nix-local-build%22).
+If the above is not enough, you can take a look at [this GitHub project](https://github.com/haskell/cabal/projects/4) compiled by **@fgaz** during HSoC2017, [this GitHub project](https://github.com/haskell/cabal/projects/6) compiled by **@typedrat** during GSoC2018, or pick a task from [the list of all open issues tagged `nix-local-build`](https://github.com/haskell/cabal/issues?q=is%3Aissue+is%3Aopen+label%3A%22cabal-install%3A+nix-local-build%22).
 
 ----
 
