@@ -25,6 +25,7 @@ General information:
 * [[Style guide]] – there isn't one yet, but there's a discussion about what there should be.
 * Have a look at the content [[migrated from the Hackage Trac wiki|Migration from trac]].
 * [[Making a release]] - step-by-step guide to making a release of Cabal and cabal-install.
+* [[Potential Refactors]] - if you have some time to spare
 
 For asking questions:
 
