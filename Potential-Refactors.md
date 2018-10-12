@@ -3,8 +3,8 @@
 |Name|Short description|Estimated time|Estimated difficulty|Estimated risk|PRs|
 |----|-----------------|--------------|--------------------|--------------|---|
 | [UnresolvedPkgLoc](#unresolvedpkgloc) | Remove some maybes from PackageLocation, since in some places Nothing never gets used | 2-3h |2/5|2/5||
-|[Dependency as constraint](#dependency-as-constraint)||???|3/5|4/5||
-|[Maybe UnqualComponentName](#maybe-unqualcomponentname)||1-2h|1/5|1/5||
+|[Dependency as constraint](#dependency-as-constraint)|Separate it from the dependency-as-dependency|???|3/5|4/5||
+|[Maybe UnqualComponentName](#maybe-unqualcomponentname)|Make it its own type|1-2h|1/5|1/5||
 
 ## Details
 
@@ -21,6 +21,8 @@ Maybe PackageLocation should have _two_ type params: one for RepoTarballPackage 
 ### Dependency as constraint
 
 See https://github.com/fgaz/gsoc/blob/master/2018/final-report.md#the-dependency-as-constraint-problem
+
+The `PackageVersionConstraint` datatype is the new Dependency-as-constraint. Some places where it should be used here: https://github.com/haskell/cabal/issues/5570
 
 ### Maybe UnqualComponentName
 
