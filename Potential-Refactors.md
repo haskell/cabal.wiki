@@ -24,4 +24,4 @@ See https://github.com/fgaz/gsoc/blob/master/2018/final-report.md#the-dependency
 
 ### Maybe UnqualComponentName
 
-https://github.com/fgaz/gsoc/blob/master/2018/final-report.md#the-pervasive-maybe-unqualcomponentname
+See https://github.com/fgaz/gsoc/blob/master/2018/final-report.md#the-pervasive-maybe-unqualcomponentname
