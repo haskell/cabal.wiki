@@ -3,6 +3,8 @@
 |Name|Short description|Estimated time|Estimated difficulty|Estimated risk|
 |----|-----------------|--------------|--------------------|--------------|
 | [UnresolvedPkgLoc](#unresolvedpkgloc) | Remove some maybes from PackageLocation, since in some places Nothing never gets used | 2-3h |2/5|2/5|
+|[Dependency as constraint](#dependency-as-constraint)|||3/5|4/5|
+|[Maybe UnqualComponentName](#maybe-unqualcomponentname)|||1/5|1/5|
 
 ## Details
 
@@ -16,3 +18,10 @@ We should remove the maybe wherever is possible.
 
 Maybe PackageLocation should have _two_ type params: one for RepoTarballPackage (which can be Nothing) and one for the rest. Or just one for RepoTarballPackage.
 
+### Dependency as constraint
+
+See https://github.com/fgaz/gsoc/blob/master/2018/final-report.md#the-dependency-as-constraint-problem
+
+### Maybe UnqualComponentName
+
+https://github.com/fgaz/gsoc/blob/master/2018/final-report.md#the-pervasive-maybe-unqualcomponentname
