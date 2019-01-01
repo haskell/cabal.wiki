@@ -4,7 +4,7 @@
 |----|-----------------|--------------|--------------------|--------------|---|
 | [UnresolvedPkgLoc](#unresolvedpkgloc) | Remove some maybes from PackageLocation, since in some places Nothing never gets used | 2-3h |2/5|2/5||
 |[Dependency as constraint](#dependency-as-constraint)|Separate it from the dependency-as-dependency|???|3/5|4/5||
-|[Maybe UnqualComponentName](#maybe-unqualcomponentname)|Make it its own type|1-2h|1/5|1/5||
+|[Maybe UnqualComponentName](#maybe-unqualcomponentname)|Make it its own type|1-2h|1/5|1/5|[#5812](https://github.com/haskell/cabal/pull/5812)|
 ||In CmdInstall, make the `when installLibs` / `when (not installLibs)` blocks into helper procedures or top level functions|0.5h|1|1||
 ||Get rid of `IsString` instances for Cabal types (except `ShortText`)|4h|1|1||
 
