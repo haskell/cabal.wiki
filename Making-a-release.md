@@ -1,3 +1,33 @@
+# Release checklist
+
+TODO
+
+
+
+---
+
+All below this line is outdated, but should be scavenged for creating a new release checklist above this line.
+
+---
+
+
+# The last content of https://github.com/haskell/cabal/blob/master/release-checklist.md
+
+## For major release
+
+- Add new SPDX License list data
+
+## For release for new GHC version:
+
+- Update GHC flags in `normaliseGhcArgs`, and add the GHC version to
+  `supportedGHCVersions` (`Distribution.Simple.Program.GHC`)
+- Update `Language.Haskell.Extension` list, if there are new GHC extensions
+- Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
+- Update `Cabal.Distribution.Simple.GHC` to include new GHC version
+
+
+# The last content of https://github.com/haskell/cabal/wiki/Making-a-release
+
 ## Pre-work
 You will need to to
 
