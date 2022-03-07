@@ -8,10 +8,17 @@
 * upload candidate
 * check the resulting Hackage page
 * post the candidate to #hackage and get feedback
-* release candidate
+* create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
+* release the candidate
+* cd cabal-website; sftp cabal-site@webhost.haskell.org 
+* cd cabal
+* put download.html
+* exit
+* verify that the link to release notes inside changelog on Hackage works
 * git tag -s Cabal-vx.x.x.x
 * git push upstream --tags
-* TODO: update https://github.com/haskell/cabal-website
+* wait (sometimes hours) until CDN kicks in and verify at https://www.haskell.org/cabal/download.html that it looks fine and new links work
+* party
 
 ### cabal-install
 
