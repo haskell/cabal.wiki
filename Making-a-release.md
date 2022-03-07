@@ -1,8 +1,24 @@
 # Release checklist
 
+### Cabal
+
+* bump Cabal version in all relevant *.cabal files
+* update Cabal/ChangeLog.md and release-notes/Cabal-x.x.x.x.md
+* cabal sdist
+* upload candidate
+* check the resulting Hackage page
+* post the candidate to #hackage and get feedback
+* release candidate
+* git tag -s Cabal-vx.x.x.x
+* git push upstream --tags
+* TODO: update https://github.com/haskell/cabal-website
+
+### cabal-install
+
 TODO
 
 
+### Misc
 
 Related tickets (some possibly outdated; please copy the relevant content and close as appropriate and remove from this list; also, add others): https://github.com/haskell/cabal/issues/3181 https://github.com/haskell/cabal/issues/7298 https://github.com/haskell/cabal/issues/7920 https://github.com/haskell/cabal/issues/7289
 
