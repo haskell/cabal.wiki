@@ -4,6 +4,9 @@ TODO
 
 
 
+Related tickets (some possibly outdated; please copy the relevant content and close as appropriate and remove from this list; also, add others): #3181 #7298 #7920 #7289
+
+
 ---
 
 All below this line is outdated, but should be scavenged for creating a new release checklist above this line.
