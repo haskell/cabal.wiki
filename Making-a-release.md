@@ -3,6 +3,7 @@
 ### Cabal
 
 * review tickets labeled with the release number or with that milestone or in a relevant release project; review&merge anything there, bump the others to the future release
+* [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list)
 * bump Cabal version in all relevant *.cabal files
 * update Cabal/ChangeLog.md and release-notes/Cabal-x.x.x.x.md
 * cabal sdist
