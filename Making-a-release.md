@@ -6,7 +6,7 @@
 * [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list)
 * bump Cabal version to the desired release (or pre-release) version in all relevant *.cabal files (and deps versions on cabal packages; and doesn't hurt to bump copyright year while scanning the files manually; also verify hackage-security and other tools have proper cabal deps versions)
 * bump all remaining copyright years
-* update Cabal/ChangeLog.md and release-notes/Cabal-x.x.x.x.md
+* update Cabal/ChangeLog.md and release-notes/Cabal-x.x.x.x.md using changelog-d and PR log obtained with something like `git log Cabal-v3.6.3.0..3.8` (TODO: but this does not exclude changelogs that are already in old release notes; should we remove them manually after inclusion?) (TODO: should we use the --short or the --long mode? old release notes seem to mix those; I went for --long for this release) (TODO: where to put Cabal-syntax and cabal-install-solver PR changelogs? For now, I'm adding them to Cabal and cabal-install changelogs, respectively, but it's a manual process)
 * cabal sdist
 * upload candidate
 * check the resulting Hackage page
@@ -28,7 +28,7 @@
 
 * bump cabal package deps and versions, probably as part of the sweep above
 * (probably) bump cabal version in doc/conf.py, Cabal/Makefile and .gitlab-ci.yml
-* update cabal-install/changelog and release-notes/cabal-install-x.x.x.x.md
+* update cabal-install/changelog and release-notes/cabal-install-x.x.x.x.md using changelog-d and PR log obtained with something like `git log Cabal-v3.6.3.0..3.8`
 
 TODO
 
