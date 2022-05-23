@@ -2,9 +2,10 @@
 
 ### Cabal
 
-* review tickets labeled with the release number or with that milestone or in a relevant release project; review&merge anything there, bump the others to the future release
+* review tickets labelled with the release number or with that milestone or in a relevant release project; review&merge anything there, bump the others to the future release
 * [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list)
-* bump Cabal version in all relevant *.cabal files
+* bump Cabal version to the desired release (or pre-release) version in all relevant *.cabal files (and deps versions on cabal packages; and doesn't hurt to bump copyright year while scanning the files manually; also verify hackage-security and other tools have proper cabal deps versions)
+* bump all remaining copyright years
 * update Cabal/ChangeLog.md and release-notes/Cabal-x.x.x.x.md
 * cabal sdist
 * upload candidate
@@ -20,9 +21,14 @@
 * git tag -s Cabal-vx.x.x.x
 * git push upstream --tags
 * wait (sometimes hours) until CDN kicks in and verify at https://www.haskell.org/cabal/download.html that it looks fine and new links work
+* if this is the first major version release, bump master branch to the next odd version
 * party
 
 ### cabal-install
+
+* bump cabal package deps and versions, probably as part of the sweep above
+* (probably) bump cabal version in doc/conf.py, Cabal/Makefile and .gitlab-ci.yml
+* update cabal-install/changelog and release-notes/cabal-install-x.x.x.x.md
 
 TODO
 
