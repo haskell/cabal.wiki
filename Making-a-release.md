@@ -12,7 +12,7 @@
 * if this is the first major version release, bump master branch to the next odd version
 * copy changelog and release notes to master branch
 * cabal sdist
-* upload candidate
+* upload candidate for Cabal-syntax and Cabal
 * check the resulting Hackage page
 * post the candidate to #hackage and get feedback
 * create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
@@ -33,6 +33,10 @@
 * (probably) bump cabal version in doc/conf.py, Cabal/Makefile and .gitlab-ci.yml
 * update cabal-install/changelog and release-notes/cabal-install-x.x.x.x.md using changelog-d and PR log obtained with something like `git log Cabal-v3.6.3.0..3.8`
 * copy changelog and release notes to master branch
+* cabal sdist
+* upload candidate for cabal-install-solver and cabal-install
+* check the resulting Hackage page
+* post the candidate to #hackage and get feedback
 
 TODO
 
