@@ -2,6 +2,7 @@
 
 ### Cabal
 
+* make sure `cabal-version` of Cabal and Cabal-syntax is within the backwards compat range (and not too ancient, either).
 * bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch
 * review tickets labelled with the release number or with that milestone or in a relevant release project; review&merge anything there, bump the others to the future release
 * [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list)
