@@ -11,6 +11,7 @@
 * update Cabal/ChangeLog.md and release-notes/Cabal-x.x.x.x.md using changelog-d and PR log obtained with something like `git log Cabal-v3.6.3.0..3.8` (TODO: but this does not exclude changelogs that are already in old release notes; should we remove them manually after inclusion?) (TODO: should we use the --short or the --long mode? old release notes seem to mix those; I went for --long for this release) (TODO: where to put Cabal-syntax and cabal-install-solver PR changelogs? For now, I'm adding them to Cabal and cabal-install changelogs, respectively, but it's a manual process)
 * if this is the first major version release, bump master branch to the next odd version
 * copy changelog and release notes to master branch
+* cabal check in all relevant directories
 * cabal sdist
 * upload candidate for Cabal-syntax and Cabal
 * check the resulting Hackage page
@@ -33,6 +34,7 @@
 * (probably) bump cabal version in doc/conf.py, Cabal/Makefile and .gitlab-ci.yml
 * update cabal-install/changelog and release-notes/cabal-install-x.x.x.x.md using changelog-d and PR log obtained with something like `git log Cabal-v3.6.3.0..3.8`
 * copy changelog and release notes to master branch
+* cabal check in all relevant directories
 * cabal sdist
 * upload candidate for cabal-install-solver and cabal-install
 * check the resulting Hackage page
