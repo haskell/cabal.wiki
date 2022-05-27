@@ -29,6 +29,14 @@
 * wait (sometimes hours) until CDN kicks in and verify at https://www.haskell.org/cabal/download.html that it looks fine and new links work
 * party
 
+#### For release for new GHC version:
+
+- Update GHC flags in `normaliseGhcArgs`, and add the GHC version to
+  `supportedGHCVersions` (`Distribution.Simple.Program.GHC`)
+- Update `Language.Haskell.Extension` list, if there are new GHC extensions
+- Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
+- Update `Cabal.Distribution.Simple.GHC` to include new GHC version
+
 ### cabal-install
 
 * bump cabal package deps and versions, probably as part of the sweep above
@@ -41,7 +49,7 @@
 * check the resulting Hackage page
 * post the candidate to #hackage and get feedback
 
-TODO
+TODO: remaining points
 
 
 ### Misc
