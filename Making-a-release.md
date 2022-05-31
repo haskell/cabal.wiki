@@ -17,15 +17,16 @@
 * upload candidate for Cabal-syntax and Cabal
 * check the resulting Hackage page
 * post the candidate to #hackage and get feedback
-* create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
+* verify that the link to release notes inside changelog on Hackage works
 * release the candidate
+* git tag -s Cabal-vx.x.x.x
+* git push upstream --tags
+* wait 30min until gitlab CI kicks in for the tag and see the artifacts at https://gitlab.haskell.org/haskell/cabal/-/pipelines/
+* create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
 * cd cabal-website; sftp cabal-site@webhost.haskell.org 
 * cd cabal
 * put download.html
 * exit
-* verify that the link to release notes inside changelog on Hackage works
-* git tag -s Cabal-vx.x.x.x
-* git push upstream --tags
 * wait (sometimes hours) until CDN kicks in and verify at https://www.haskell.org/cabal/download.html that it looks fine and new links work
 * party
 
@@ -48,9 +49,11 @@
 * upload candidate for cabal-install-solver and cabal-install
 * check the resulting Hackage page
 * post the candidate to #hackage and get feedback
-
-TODO: remaining points
-
+* verify that the link to release notes inside changelog on Hackage works
+* release the candidate
+* git tag -s cabal-install-vx.x.x.x
+* git push upstream --tags
+* go to point "wait 30min" for Cabal above
 
 ### Misc
 
