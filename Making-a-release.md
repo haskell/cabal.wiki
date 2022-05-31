@@ -22,8 +22,9 @@
 * git tag -s Cabal-vx.x.x.x
 * git push upstream --tags
 * wait 30min until gitlab CI kicks in for the tag and see the artifacts at https://gitlab.haskell.org/haskell/cabal/-/pipelines/
+* manually copy the artifacts using `sftp cabal@webhost.haskell.org`, creating the directory first
 * create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
-* cd cabal-website; sftp cabal-site@webhost.haskell.org 
+* cd cabal-website; `sftp cabal-site@webhost.haskell.org`
 * cd cabal
 * put download.html
 * exit
