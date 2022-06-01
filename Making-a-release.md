@@ -22,9 +22,10 @@
 * git tag -s Cabal-vx.x.x.x
 * git push upstream --tags
 * wait 30min until gitlab CI kicks in for the tag and see the artifacts at https://gitlab.haskell.org/haskell/cabal/-/pipelines/, for each artifact click Browse, then out/
-* manually copy the artifacts using `sftp cabal@webhost.haskell.org`, creating the directory first
+* manually copy the artifacts to the downloads site using `sftp cabal@webhost.haskell.org`, creating the directory first
 * then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files)
 * copy signed checksums created by something like `sha256sum cabal-install-3.8.1.0* cabal-install-solver-3.8.1.0.tar.gz > SHA256SUMS; gpg --detach-sign SHA256SUMS` and `sha256sum Cabal-3.8.1.0.tar.gz Cabal-syntax-3.8.1.0.tar.gz > SHA256SUMS; gpg --detach-sign SHA256SUMS`
+* update the -latest symbolic links in the downloads site
 * create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
 * cd cabal-website; `sftp cabal-site@webhost.haskell.org`
 * cd cabal
@@ -40,6 +41,14 @@
 - Update `Language.Haskell.Extension` list, if there are new GHC extensions
 - Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
 - Update `Cabal.Distribution.Simple.GHC` to include new GHC version
+
+#### For pre-releases 
+
+* Don't publish Hackage candidates, don't mention the release at the Cabal website, but advertise somewhere, with links to downloads
+* If it's a pre-release of 3.8, make the version 3.8.0.<date>
+* On cabal downloads site, create directories with suffixes 3.8.1-rc1
+* The full release is going to be 3.8.1.0
+* The pre-release changelog is going to be included in the full release changelog
 
 ### cabal-install
 
