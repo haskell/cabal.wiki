@@ -26,6 +26,7 @@
 * then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files)
 * copy signed checksums created by something like `sha256sum cabal-install-3.8.1.0* cabal-install-solver-3.8.1.0.tar.gz > SHA256SUMS; gpg --detach-sign SHA256SUMS` and `sha256sum Cabal-3.8.1.0.tar.gz Cabal-syntax-3.8.1.0.tar.gz > SHA256SUMS; gpg --detach-sign SHA256SUMS`
 * update the -latest symbolic links in the downloads site
+* make a github release (not for pre-releases)
 * create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
 * cd cabal-website; `sftp cabal-site@webhost.haskell.org`
 * cd cabal
@@ -44,7 +45,7 @@
 
 #### For pre-releases 
 
-* Don't publish Hackage candidates, don't mention the release at the Cabal website, but advertise somewhere, with links to downloads
+* Don't publish Hackage candidates nor make github releases, don't mention the release at the Cabal website, but advertise somewhere, with links to downloads
 * If it's a pre-release of 3.8, make the version 3.8.0.<date>
 * On cabal downloads site, create directories with suffixes 3.8.1-rc1
 * The full release is going to be 3.8.1.0
