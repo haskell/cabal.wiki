@@ -47,7 +47,7 @@
 
 * Don't publish Hackage candidates nor make github releases, don't mention the release at the Cabal website, but advertise somewhere, with links to downloads
 * If it's a pre-release of 3.8, make the version 3.8.0.<date>
-* On cabal downloads site, create directories with suffixes 3.8.1-rc1
+* On cabal downloads site, create directories with suffixes 3.8.1.0-rc1
 * The full release is going to be 3.8.1.0
 * The pre-release changelog is going to be included in the full release changelog
 
