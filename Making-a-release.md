@@ -20,6 +20,7 @@
 * cabal check in all relevant directories
 * cabal sdist
 * upload candidate for Cabal-syntax and Cabal
+* verify that haddocks build for all the packages and that they look good; perhaps upload them to candidates for others to have a look
 * check the resulting Hackage page
 * post the candidate to #hackage and get feedback
 * verify that the link to release notes inside changelog on Hackage works
