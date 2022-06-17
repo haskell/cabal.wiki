@@ -64,6 +64,7 @@
 
 * bump cabal package deps and versions, probably as part of the sweep above
 * (probably) bump cabal version in doc/conf.py, Cabal/Makefile and .gitlab-ci.yml
+* update the list of bootstrapped GHCs up to the previous stable GHC version, refresh all bootstrap files, make sure CI checks all of them
 * update cabal-install/changelog and release-notes/cabal-install-x.x.x.x.md using changelog-d and PR log obtained with something like `git log Cabal-v3.6.3.0..3.8`
 * copy changelog and release notes to master branch
 * cabal check in all relevant directories
