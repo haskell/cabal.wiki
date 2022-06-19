@@ -1,38 +1,4 @@
-### cabal-install tool (version 3.6.0.0)
-`cabal-install` is the command line interface to Cabal and hackage. This is the package that provides the `cabal` command line program. See the [change log](http://hackage.haskell.org/package/cabal-install/changelog) for information about what's new in this version.
-
-**Released**: September 2021
-
-**Source download**: cabal-install-3.6.0.0.tar.gz
-
-**Binary download for Windows (x86-64)**: [cabal-install-3.6.0.0-x86_64-windows.zip](https://linkify.me/13lTyTQ)
-
-**Binary download for macOS (x86-64)**: [cabal-install-3.6.0.0-x86_64-darwin.tar.xz](https://downloads.haskell.org/~cabal/cabal-install-3.6.0.0/cabal-install-3.6.0.0-x86_64-darwin.tar.xz)
-
-**Binary download for Linux (x86-64, requires glibc 2.12 or later)**: [cabal-install-3.6.0.0-x86_64-linux.tar.xz](https://downloads.haskell.org/~cabal/cabal-install-3.6.0.0/cabal-install-3.6.0.0-x86_64-linux.tar.xz)
-
-**Binary download for Debian 10 (aarch64, requires glibc 2.12 or later)**: [cabal-install-3.6.0.0-aarch64-linux-deb10.tar.xz](https://downloads.haskell.org/~cabal/cabal-install-3.6.0.0/cabal-install-3.6.0.0-aarch64-linux-deb10.tar.xz)
-
-**Binary download for Debian 10 (armv7, requires glibc 2.12 or later)**: [cabal-install-3.6.0.0-armv7-linux-deb10.tar.xz](https://downloads.haskell.org/~cabal/cabal-install-3.6.0.0/cabal-install-3.6.0.0-armv7-linux-deb10.tar.xz)
-
-**Binary download for Alpine Linux (x86-64)**: [cabal-install-3.6.0.0-x86_64-linux-alpine.tar.xz](https://downloads.haskell.org/~cabal/cabal-install-3.6.0.0/cabal-install-3.6.0.0-x86_64-linux-alpine.tar.xz)
-
-**Binary download for FreeBSD (x86-64)**: [cabal-install-3.6.0.0-x86_64-freebsd.tar.xz](https://downloads.haskell.org/~cabal/cabal-install-3.6.0.0/cabal-install-3.6.0.0-x86_64-freebsd.tar.xz)
-
-Packages for Ubuntu Linux (multiple versions) are available on [hvr's PPA.](https://launchpad.net/~hvr/+archive/ubuntu/ghc)
-
-Packages for Debian (multiple versions) are available on the [Haskell.org APT repository.](http://downloads.haskell.org/debian/)
-
-Packages for Windows are available via [Chocolatey.](https://chocolatey.org/packages/cabal)
-
-HEAD binaries for macOS are available on [haskell.futurice.com](https://haskell.futurice.com/)
-
-You also can use [ghcup](https://www.haskell.org/ghcup) to install cabal-install on linux and macOS
-
-The source package requires the Cabal package above and also further packages, which can be found on Hackage.
-
-
-
+This wiki is for development of the [Cabal](http://www.haskell.org/cabal) project.
 
 Cabal is a Common Architecture for Building Applications and Libraries in the [Haskell](http://www.haskell.org) programming language. It was originally the subject of a [proposal](http://www.haskell.org/cabal/proposal/) by a team of influential Haskell implementors to unify the then-disparate methods for turning a collection of `.hs` files into a program that could be run. It consists of several components:
 
