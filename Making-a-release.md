@@ -17,7 +17,6 @@
 * update Cabal/ChangeLog.md pointing to the new release-notes; if it's a pre-release, use a tag or commit to have a permanent link
 * regardless if that's a pre-release or release, remove all the tiny changelog files that's been used up to create the changelog (and if it's a pre-release, its changelog is going to be included in the next major version's changelog, so the tiny changelogs are not needed)
 * remove release notes from pre-release a couple of numbers back (not to invalidate too early people's links done not via a tag or a commit)
-* copy changelog and release notes to master branch
 * cabal check in all relevant directories
 * cabal sdist
 * upload candidate for Cabal-syntax and Cabal
