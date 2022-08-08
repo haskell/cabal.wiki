@@ -80,7 +80,7 @@
 
 ### Misc
 
-Related tickets (some possibly outdated; please copy the relevant content and close as appropriate and remove from this list; also, add others): https://github.com/haskell/cabal/issues/3181 https://github.com/haskell/cabal/issues/7298 https://github.com/haskell/cabal/issues/7289
+Related tickets (some possibly outdated; please copy the relevant content and close as appropriate and remove from this list; also, add others): https://github.com/haskell/cabal/issues/3181  https://github.com/haskell/cabal/issues/7289
 
 
 ---
