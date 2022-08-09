@@ -29,6 +29,7 @@
 * git push upstream --tags
 * wait 30min until gitlab CI kicks in for the tag and see the artifacts at https://gitlab.haskell.org/haskell/cabal/-/pipelines/, for each artifact click Browse, then out/
 * manually copy the artifacts to the downloads site using `sftp cabal@downloads-origin.haskell.org`, creating the directory first
+* prod the CDN via https://downloads.haskell.org/~cabal/?foo
 * then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files)
 * copy signed checksums created by something like `sha256sum cabal-install-3.8.1.0* cabal-install-solver-3.8.1.0.tar.gz > SHA256SUMS; gpg --detach-sign SHA256SUMS` and `sha256sum Cabal-3.8.1.0.tar.gz Cabal-syntax-3.8.1.0.tar.gz > SHA256SUMS; gpg --detach-sign SHA256SUMS`
 * update the -latest symbolic links in the downloads site
