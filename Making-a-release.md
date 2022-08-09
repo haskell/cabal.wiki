@@ -32,6 +32,7 @@
 * prod the CDN via `curl -X PURGE http://downloads.haskell.org/~cabal/` (and/or check at https://downloads.haskell.org/~cabal/?foo)
 * then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files)
 * copy signed checksums created by something like `sha256sum cabal-install-3.8.1.0* cabal-install-solver-3.8.1.0.tar.gz > SHA256SUMS; gpg --detach-sign SHA256SUMS` and `sha256sum Cabal-3.8.1.0.tar.gz Cabal-syntax-3.8.1.0.tar.gz > SHA256SUMS; gpg --detach-sign SHA256SUMS`
+* be sure that your public key has been uploaded to a few well-known public keyservers
 * update the -latest symbolic links in the downloads site
 * make a github release (not for pre-releases)
 * create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
