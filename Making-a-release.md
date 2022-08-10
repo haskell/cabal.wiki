@@ -2,7 +2,8 @@
 
 ### Cabal 
 
-* Note: most of the changes should be done on branch master and backported to the release branch.
+* note: most of the changes should be done on branch master and backported to the release branch.
+* occasionally consult https://gitlab.haskell.org/ghc/ghc/-/wikis/making-releases and snatch good practices
 * make sure `cabal-version` of Cabal and Cabal-syntax is within the backwards compat range (and not too ancient, either).
 * bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch
 * review tickets labelled with the release number or with that milestone or in a relevant release project; review&merge anything there, bump the others to the future release
@@ -31,7 +32,7 @@
 * manually copy the artifacts to the downloads site using `sftp cabal@downloads-origin.haskell.org`, creating the directory first
 * prod the CDN via `curl -X PURGE http://downloads.haskell.org/~cabal/` (and/or check at https://downloads.haskell.org/~cabal/?foo)
 * then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files)
-* copy signed checksums created by something like `sha256sum cabal-install-3.8.1.0* cabal-install-solver-3.8.1.0.tar.gz > SHA256SUMS; gpg --detach-sign SHA256SUMS` and `sha256sum Cabal-3.8.1.0.tar.gz Cabal-syntax-3.8.1.0.tar.gz > SHA256SUMS; gpg --detach-sign SHA256SUMS`
+* copy signed checksums created by something like `sha256sum cabal-install-3.8.1.0* cabal-install-solver-3.8.1.0.tar.gz > SHA256SUMS; gpg --detach-sign *.tar.xz *.tar.gz SHA256SUMS` and `sha256sum Cabal-3.8.1.0.tar.gz Cabal-syntax-3.8.1.0.tar.gz > SHA256SUMS; gpg --detach-sign *.tar.xz *.tar.gz SHA256SUMS`
 * be sure that your public key has been uploaded to a few well-known public keyservers
 * update the -latest symbolic links in the downloads site
 * add a new version to https://readthedocs.org/dashboard/cabal/edit/, which should automatically switch the `stable` version to it, given enough time
