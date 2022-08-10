@@ -3,7 +3,7 @@
 ### Cabal 
 
 * note: most of the changes should be done on branch master and backported to the release branch.
-* occasionally consult https://gitlab.haskell.org/ghc/ghc/-/wikis/making-releases and snatch good practices
+* occasionally consult https://gitlab.haskell.org/ghc/ghc/-/wikis/making-releases and snatch good practices; also consider switching to github checklist format once our process is as mature as this one: https://github.com/haskell/haskell-language-server/issues/2424
 * make sure `cabal-version` of Cabal and Cabal-syntax is within the backwards compat range (and not too ancient, either).
 * bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch
 * review tickets labelled with the release number or with that milestone or in a relevant release project; review&merge anything there, bump the others to the future release
