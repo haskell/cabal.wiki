@@ -4,6 +4,7 @@
 
 * note: most of the changes should be done on branch master and backported to the release branch.
 * occasionally consult https://gitlab.haskell.org/ghc/ghc/-/wikis/making-releases and snatch good practices; also consider switching to github checklist format once our process is as mature as this one: https://github.com/haskell/haskell-language-server/issues/2424
+* browse through these tickets for anything urgently required for this release: https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3Arelease
 * make sure `cabal-version` of Cabal and Cabal-syntax is within the backwards compat range (and not too ancient, either).
 * bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch
 * optionally remove whatever cruft doesn't build from Hackage, without the whole repo being available, but is present in .cabal (https://github.com/haskell/cabal/issues/8439)
