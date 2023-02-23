@@ -10,9 +10,9 @@
 * optionally remove whatever cruft doesn't build from Hackage, without the whole repo being available, but is present in .cabal (https://github.com/haskell/cabal/issues/8439)
 * review tickets labelled with the release number or with that milestone or in a relevant release project; review&merge anything there, bump the others to the future release
 * [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list)
-* on release branch bump Cabal version to the desired release (or pre-release) version in all relevant *.cabal files (and deps versions on cabal packages; also verify hackage-security and other tools (on its repo; anything else?) have proper cabal bounds)
+* on release branch bump Cabal version to the desired release (or pre-release) version in all relevant *.cabal files (and deps versions on cabal packages; also verify hackage-security and other tools (in its repo; anything else?) have proper cabal bounds)
 * if this is the first major version release, bump master branch to the next odd version
-* in `setup-depends` of `cabal-testsuite/cabal-testsuite.cabal, apparently the version needs to be the previous major version of cabal or else exceptions are thrown (Custom setup fun)
+* in `setup-depends` of `cabal-testsuite/cabal-testsuite.cabal, apparently the version needs to be the most recent stable release on Hackage or else exceptions are thrown (Custom setup fun)
 * bump version in `.gitlab-ci.yml`, `Cabal/Makefile` and `doc/conf.py` (respectively, on release branch and on master)
 * make bootstrap-jsons for CI to pass and then again after Hackage release to actually use the new cabal
 * on master branch update release-notes/Cabal-x.x.x.x.md using changelog-d and PR log obtained with something like `git log Cabal-v3.6.3.0..3.8`
