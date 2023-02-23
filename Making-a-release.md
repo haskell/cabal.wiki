@@ -14,6 +14,7 @@
 * if this is the first major version release, bump master branch to the next odd version
 * in `setup-depends` of `cabal-testsuite/cabal-testsuite.cabal, apparently the version needs to be the previous major version of cabal or else exceptions are thrown (Custom setup fun)
 * bump version in `.gitlab-ci.yml`, `Cabal/Makefile` and `doc/conf.py` (respectively, on release branch and on master)
+* make bootstrap-jsons for CI to pass and then again after Hackage release to actually use the new cabal
 * on master branch update release-notes/Cabal-x.x.x.x.md using changelog-d and PR log obtained with something like `git log Cabal-v3.6.3.0..3.8`
 * for now, put Cabal-syntax and cabal-install-solver PR changelogs items into Cabal and cabal-install changelogs, respectively (sadly, it's a manual process)
 * TODO: should we use the --short or the --long mode? old release notes seem to mix those; I went for --long for this release
