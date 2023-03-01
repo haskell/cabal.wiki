@@ -16,7 +16,7 @@
 * ask a professional to prod `.gitlab-ci.yml` into cooperation
 * bump version in `Cabal/Makefile` and `doc/conf.py` (on release branch and on master)
 * make bootstrap-jsons for CI to pass and then again after Hackage release to actually use the new cabal
-* on the release branch (later to be forward-ported to master) update release-notes/Cabal-x.x.x.x.md using https://github.com/fgaz/changelog-d and PR log obtained with something like `git log Cabal-v3.6.3.0..3.8`
+* on master branch (later to be backported to release branch) update release-notes/Cabal-x.x.x.x.md using https://github.com/fgaz/changelog-d (running something like `changelog-d --long --package Cabal --prlog 3.10.prlog > Cabal.changes` for each of the four package) and the PR log obtained with something like `git log --no-color Cabal-v3.8.1.0..3.10 > 3.10.prlog`
 * for now, put Cabal-syntax and cabal-install-solver PR changelogs items into Cabal and cabal-install changelogs, respectively (sadly, it's a manual process)
 * TODO: should we use the --short or the --long mode? old release notes seem to mix those; I went for --long for this release
 * update Cabal/ChangeLog.md pointing to the new release-notes; if it's a pre-release, use a tag or commit to have a permanent link
