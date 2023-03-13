@@ -39,7 +39,7 @@
 * be sure that your public key has been uploaded to a few well-known public keyservers
 * copy all files from `release/` to the downloads site using `sftp cabal@downloads-origin.haskell.org`, creating the remote release directory first
 * prod the CDN via `curl -X PURGE http://downloads.haskell.org/~cabal/` (and/or check at https://downloads.haskell.org/~cabal/?foo) (TODO: both seem to have stopped working in some cases)
-* update the -latest symbolic links in the downloads site
+* update the -latest symbolic links on the downloads site
 * create a ghcup PR to include the new cabal release, such as https://github.com/haskell/ghcup-metadata/pull/28
 * add a new version to https://readthedocs.org/dashboard/cabal/edit/, and add a hacky tag, such as 3.8.1+0, to update the `stable` version of docs (our normal tags are not legal for them)
 * make a minimalist github release (not for pre-releases)
@@ -51,7 +51,7 @@
 * wait (sometimes hours) until CDN kicks in and verify at https://www.haskell.org/cabal/download.html that it looks fine and new links work
 * prepare a list of contributors for the release, e.g., `git log --use-mailmap --pretty=format:%an Cabal-v3.6.1.0...Cabal-v3.8.1.0 | sort -u` and don't forget to mention "reviewers, devops and others"
 * advertise on discourse, haskell-cafe and cabal-devel (how to install using ghcup (ghcup install cabal --url https://downloads.haskell.org/~cabal/cabal-install-3.8.1.0-rc1/cabal-install-3.8.1.0-x86_64-linux-deb10.tar.xz 3.8.1.0), changelogs, how great our community is and how we love and cherish collaborators, known important bugs and that if anybody is keen to see a particular bug go before 3.8.1.0, the window is now very narrow but we will try to help the interested person squash the bug)
-* ask kind souls to cross-post to Discourse, cabal-devel mailing list, Twitter, Reddit, LinkedIn, copy the links to #hackage so that others can upvote
+* ask kind souls to cross-post to Discord, cabal-devel mailing list, Twitter, Reddit, LinkedIn, copy the links to #hackage so that others can upvote
 * party
 
 #### For release for new GHC version:
