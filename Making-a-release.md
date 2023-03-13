@@ -38,7 +38,7 @@
 * check with `gpg --verify SHA256SUMS.sig`
 * be sure that your public key has been uploaded to a few well-known public keyservers
 * copy all files from `release/` to the downloads site using `sftp cabal@downloads-origin.haskell.org`, creating the remote release directory first
-* prod the CDN via `curl -X PURGE http://downloads.haskell.org/~cabal/` (and/or check at https://downloads.haskell.org/~cabal/?foo)
+* prod the CDN via `curl -X PURGE http://downloads.haskell.org/~cabal/` (and/or check at https://downloads.haskell.org/~cabal/?foo) (TODO: both seem to have stopped working in some cases)
 * update the -latest symbolic links in the downloads site
 * create a ghcup PR to include the new cabal release, such as https://github.com/haskell/ghcup-metadata/pull/28
 * add a new version to https://readthedocs.org/dashboard/cabal/edit/, and add a hacky tag, such as 3.8.1+0, to update the `stable` version of docs (our normal tags are not legal for them)
