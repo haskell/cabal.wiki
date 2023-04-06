@@ -1,6 +1,4 @@
-# Manual QA Guide
-
-## Workflow
+## Workflow for QA Testers
 
 1. Go to https://github.com/orgs/haskell/projects/3/ and pick a ticket in the "Waiting" column;
 2. Assign yourself to it and move the ticket to the "Testing" column;
