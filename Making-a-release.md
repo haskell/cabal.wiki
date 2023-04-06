@@ -15,7 +15,7 @@
 * in `setup-depends` of `cabal-testsuite/cabal-testsuite.cabal, apparently the version needs to be the most recent stable release on Hackage or else exceptions are thrown (Custom setup fun)
 * ask a professional to prod `.gitlab-ci.yml` into cooperation
 * bump version in `Cabal/Makefile` and `doc/conf.py` (on release branch and on master)
-* make bootstrap-jsons for CI to pass and then again after Hackage release to actually use the new cabal
+* `make bootstrap-jsons` for CI to pass and then again after Hackage release to actually use the new cabal --- do this on the release branch only as much as needed for CI to pass (or even not at all) and only on master branch actually add new GHCs and refresh to use the new version of cabal (the odd numbered version from master branch)
 * on the release branch (later to be forward-ported to master branch) update release-notes/Cabal-x.x.x.x.md using https://github.com/fgaz/changelog-d (running something like `changelog-d --long --package Cabal --prlog 3.10.prlog > Cabal.changes` for each of the four packages) and the PR log obtained with something like `git log --pretty=oneline --no-color Cabal-v3.8.1.0..3.10 > 3.10.prlog` (it seems the git log does not affect which PRs are included and is only used to generate warnings, which is why changelogs need to be generated on the release branch, where the tiny files in `changelog.d/` exactly match what's being released)
 * for now, put Cabal-syntax and cabal-install-solver PR changelogs items into Cabal and cabal-install changelogs, respectively (sadly, it's a manual process)
 * update Cabal/ChangeLog.md pointing to the new release-notes; if it's a pre-release, use a tag or commit to have a permanent link
@@ -75,7 +75,7 @@
 
 * bump cabal package deps and versions, probably as part of the sweep above
 * (probably) bump cabal version in doc/conf.py, Cabal/Makefile and .gitlab-ci.yml
-* update the list of bootstrapped GHCs up to the previous stable GHC version, refresh all bootstrap files, make sure CI checks all of them
+* update the list of bootstrapped GHCs up to the previous stable GHC version, refresh all bootstrap files, make sure CI checks all of them --- this is only needed for master branch
 * update cabal-install/changelog and release-notes/cabal-install-x.x.x.x.md using changelog-d and PR log obtained with something like `git log Cabal-v3.6.3.0..3.8`
 * copy changelog and release notes to master branch
 * cabal check in all relevant directories
