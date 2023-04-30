@@ -11,3 +11,9 @@
 7. Once you can confidently reproduce the instructions without problems, move the item to the "Testing Approved" column;
 
 Rinse, and repeat.
+
+#### How do I work with two copies of cabal?
+
+For your QA testing you will need two `cabal` binaries, one to reproduce the bug and one (compiled from HEAD) to test the fix. Some setup suggestions:
+- a simple one is to compile `HEAD` and copy the binary to `~/.local/bin/cabal-new`, this way you can test old behaviour with `cabal` and new one with `cabal-new`.
+- Another idea is to compile `cabal-install`, set an environment variable to the binary path (bash syntax: `export cabhead=$(cabal list-bin cabal)`) and invoke it later as `$cabhead build …`.
