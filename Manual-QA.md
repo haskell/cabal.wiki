@@ -2,7 +2,7 @@
 
 1. Go to https://github.com/orgs/haskell/projects/3/ and pick a ticket in the "Waiting" column;
 2. Assign yourself to it and move the ticket to the "Testing" column;
-3. If this is a bug fix, try and reproduce the described bug on your local setup;
+3. If this is a bug fix, try and reproduce the described bug on your local setup; If you can reproduce the issue, proceed. If not, we are also interested in the reasons why the bug may not get triggered in the first place.
 4. Update your local copy of cabal so that it includes the bugfix;
 5. Follow the instructions in the **QA Notes** section of either the ticket or the PR, with your local copy of the `cabal` command-line tool;
 6. Signal any problem you encounter while following the instructions to the author of the PR or the ticket.
