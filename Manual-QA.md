@@ -1,6 +1,7 @@
 ## Workflow for QA Testers
 
 1. Go to https://github.com/orgs/haskell/projects/3/ and pick a ticket in the "Waiting" column;
+  a. If you are not already part of the QA Team, let yourself known in the ticket and we'll give you the right to assign yourself to the ticket.
 2. Assign yourself to it and move the ticket to the "Testing" column;
 3. If this is a bug fix, try and reproduce the described bug on your local setup; If you can reproduce the issue, proceed. If not, we are also interested in the reasons why the bug may not get triggered in the first place.
 4. Update your local copy of cabal so that it includes the bugfix;
