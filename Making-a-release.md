@@ -12,7 +12,7 @@
 * [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list)
 * on release branch bump Cabal version to the desired release (or pre-release) version in all relevant *.cabal files (and deps versions on cabal packages; also verify hackage-security and other tools (in its repo; anything else?) have proper cabal bounds)
 * if this is the first major version release, bump master branch to the next odd version (alternatively, wait until the new cabal is on Hackage, to avoid CI breakage due to Custom Setup; the same applies to some next steps on master)
-* in `setup-depends` of `cabal-testsuite/cabal-testsuite.cabal, apparently the version needs to be the most recent stable release on Hackage or else exceptions are thrown (Custom setup fun)
+* in `setup-depends` of `cabal-testsuite/cabal-testsuite.cabal`, apparently the version needs to be the most recent stable release on Hackage or else exceptions are thrown (Custom setup fun)
 * ask a professional to prod `.gitlab-ci.yml` into cooperation
 * bump version in `Cabal/Makefile` and `doc/conf.py` (on release branch and on master)
 * `make bootstrap-jsons` for CI to pass and then again after Hackage release to actually use the new cabal --- do this on the release branch only as much as needed for CI to pass (or even not at all) and only on master branch actually add new GHCs and refresh to use the new version of cabal (the odd numbered version from master branch)
