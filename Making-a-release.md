@@ -6,22 +6,37 @@
 * occasionally consult https://gitlab.haskell.org/ghc/ghc/-/wikis/making-releases and snatch good practices; also consider switching to github checklist format once our process is as mature as this one: https://github.com/haskell/haskell-language-server/issues/2424
 * browse through these tickets for anything urgently required for this release: https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3Arelease
 * make sure `cabal-version` of Cabal and Cabal-syntax is within the backwards compat range (and not too ancient, either).
+
+---
+
 * bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch
 * optionally remove whatever cruft doesn't build from Hackage, without the whole repo being available, but is present in .cabal (https://github.com/haskell/cabal/issues/8439)
 * review tickets labelled with the release number or with that milestone or in a relevant release project; review&merge anything there, bump the others to the future release
 * [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list)
+
+---
+
 * on release branch bump Cabal version to the desired release (or pre-release) version in all relevant *.cabal files (and deps versions on cabal packages; also verify hackage-security and other tools (in its repo; anything else?) have proper cabal bounds)
 * if this is the first major version release, bump master branch to the next odd version (alternatively, wait until the new cabal is on Hackage, to avoid CI breakage due to Custom Setup; the same applies to some next steps on master)
 * in `setup-depends` of `cabal-testsuite/cabal-testsuite.cabal`, apparently the version needs to be the most recent stable release on Hackage or else exceptions are thrown (Custom setup fun)
 * ask a professional to prod `.gitlab-ci.yml` into cooperation
+
+---
+
 * bump version in `Cabal/Makefile` and `doc/conf.py` (on release branch and on master)
 * `make bootstrap-jsons` for CI to pass and then again after Hackage release to actually use the new cabal --- do this on the release branch only as much as needed for CI to pass (or even not at all) and only on master branch actually add new GHCs and refresh to use the new version of cabal (the odd numbered version from master branch)
 * on the release branch (later to be forward-ported to master branch) update release-notes/Cabal-x.x.x.x.md using https://github.com/fgaz/changelog-d (running something like `changelog-d --long --package Cabal --prlog 3.10.prlog > Cabal.changes` for each of the four packages) and the PR log obtained with something like `git log --pretty=oneline --no-color Cabal-v3.8.1.0..3.10 > 3.10.prlog` (it seems the git log does not affect which PRs are included and is only used to generate warnings, which is why changelogs need to be generated on the release branch, where the tiny files in `changelog.d/` exactly match what's being released)
 * for now, put Cabal-syntax and cabal-install-solver PR changelogs items into Cabal and cabal-install changelogs, respectively (sadly, it's a manual process)
+
+---
+
 * update Cabal/ChangeLog.md pointing to the new release-notes; if it's a pre-release, use a tag or commit to have a permanent link
 * regardless if that's a pre-release or release, check out to the release branch and remove all the tiny changelog files from `changelog.d/` ( if it's a pre-release, its changelog is going to be included in the next major version's changelog, so the tiny changelogs are not needed); forward-port this PR to master branch so that the same files are removed on master branch
 * remove release notes from pre-release a couple of numbers back (not to invalidate too early people's links done not via a tag or a commit)
 * cabal check in all relevant directories
+
+---
+
 * cabal sdist
 * upload candidate for Cabal-syntax and Cabal
 * verify that haddocks build for all the packages and that they look good; perhaps upload them to candidates for others to have a look
