@@ -14,6 +14,8 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.prlog >> cabal-
 $ changelog-d --long --package Cabal-syntax --prlog 3.10.prlog >> Cabal.changes
 ```
   5. Manually deduplicate entries in the file
+  6. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
+  7. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
 
 ### Cabal 
 
