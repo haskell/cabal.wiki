@@ -3,7 +3,7 @@
 ### Common steps
 
 #### CHANGELOGS: 
-  1. update release-notes/<package>-x.x.x.x.md using https://github.com/fgaz/changelog-d
+  1. update release-notes/<package>-x.x.x.x.md using https://codeberg.org/fgaz/changelog-d
   2. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`
   3. Run `changelog-d --long --package Cabal --prlog <destination>.prlog > <package>.changes` for each of the four packages
  (it seems the git log does not affect which PRs are included and is only used to generate warnings, which is why changelogs need to be generated on the release branch, where the tiny files in `changelog.d/` exactly match what's being released)
