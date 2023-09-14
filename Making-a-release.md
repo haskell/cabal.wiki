@@ -29,7 +29,7 @@ $ changelog-d --long --package Cabal-syntax --prlog 3.10.prlog >> Cabal.changes
 * bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch
 * optionally remove whatever cruft doesn't build from Hackage, without the whole repo being available, but is present in .cabal (https://github.com/haskell/cabal/issues/8439)
 * review tickets labelled with the release number or with that milestone or in a relevant release project; review&merge anything there, bump the others to the future release
-* [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list)
+* [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!)
 
 ---
 
@@ -134,7 +134,7 @@ All below this line is outdated, but should be scavenged for creating a new rele
 
 ## For major release
 
-- Add new SPDX License list data
+- Add new SPDX License list data (warning: this is a breaking PVP change, so should be done on major versions only!)
 
 ## For release for new GHC version:
 
