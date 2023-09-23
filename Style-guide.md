@@ -1,3 +1,11 @@
+## Fourmolu (Summer 2023)
+
+As of Summer 2023, the codebase is formatted with Fourmolu. See details here: https://github.com/haskell/cabal/blob/b639bfaf5d825b2954f89d00c93e40ff79bc3475/CONTRIBUTING.md#code-style
+
+## History
+
+_Text below is no longer relevant but preserved for historical interest. Some links are unfortunately gone._
+
 Being the product of many years' work by many authors, Cabal code (as of the date of writing, April 2013) is written in several conflicting styles.
 
 There has been some [recent discussion](http://thread.gmane.org/gmane.comp.lang.haskell.cabal.devel/9506) about whether or not to adopt an official style guide. A consensus has not yet been reached, but here are some resources to help shape it:
