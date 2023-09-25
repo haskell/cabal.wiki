@@ -1,3 +1,9 @@
+## Update Note
+
+Much of the wiki information is old, but not necessarily obsolete. The wiki is currently being updated to provide a better on-boarding experience for new contributors. If you notice major problems with the material, consider bringing it up in issues. For smaller problems, use the #hackage channel on irc.libera.chat or on Matrix at [https://matrix.to/#/#hackage:matrix.org].
+
+## Existing material
+
 This wiki is for development of the [Cabal](http://www.haskell.org/cabal) project.
 
 Cabal is a Common Architecture for Building Applications and Libraries in the [Haskell](http://www.haskell.org) programming language. It was originally the subject of a [proposal](http://www.haskell.org/cabal/proposal/) by a team of influential Haskell implementors to unify the then-disparate methods for turning a collection of `.hs` files into a program that could be run. It consists of several components:
