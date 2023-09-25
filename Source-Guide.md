@@ -1,4 +1,6 @@
-## Spring cleaning update: The current information (which dates to 2018) is mostly accurate for the core "Cabal" repository (the package builder, as opposed to the manifest parser and the user-facing interface), which has grown from around 24,000 lines of code to 33,000 SLOC. However, the wider repository is currently around 133,000 lines of code and growing, with cabal-install (the CLI tool) being the largest package. For details on the package at large, the reader is better off gleaning information from [README.md] (https://github.com/haskell/cabal/blob/master/README.md).
+## Spring cleaning update:
+
+The current information (which dates to 2018) is mostly accurate for the core "Cabal" repository (the package builder, as opposed to the manifest parser and the user-facing interface), which has grown from around 24,000 lines of code to 33,000 SLOC. However, the wider repository is currently around 133,000 lines of code and growing, with cabal-install (the CLI tool) being the largest package. For details on the package at large, the reader is better off gleaning information from [README.md] (https://github.com/haskell/cabal/blob/master/README.md).
 
 
 **Imported from [Trac wiki](http://hackage.haskell.org/trac/hackage/wiki/SourceGuide)**, in the process of being updated to match the current reality. Nothing below should be substantially _wrong_, but it's still somewhat _incomplete_.
