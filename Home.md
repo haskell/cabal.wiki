@@ -1,6 +1,6 @@
 ## Update Note
 
-Much of the wiki information is old, but not necessarily obsolete. The wiki is currently being updated to provide a better on-boarding experience for new contributors. If you notice major problems with the material, consider bringing it up in issues. For smaller problems, use the #hackage channel on irc.libera.chat or on Matrix at [https://matrix.to/#/#hackage:matrix.org].
+Much of the wiki information is old, but not necessarily obsolete. The wiki is currently being updated to provide a better on-boarding experience for new contributors. If you notice major problems with the material, consider bringing it up in issues. For smaller problems, use the #hackage channel on irc.libera.chat or on [Matrix](https://matrix.to/#/#hackage:matrix.org).
 
 ## Existing material
 
