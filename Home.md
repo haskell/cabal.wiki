@@ -29,6 +29,7 @@ We use the GitHub [issue tracker](https://github.com/haskell/cabal/issues?state=
 General information:
 
 * [[Style guide]] – there isn't one yet, but there's a discussion about what there should be.
+Edit: [Contributing.md](https://github.com/haskell/cabal/blob/master/CONTRIBUTING.md) contains more information on the expected style in this project. Note that "the dependencies that shipped with GHC" refers to the libraries that come with a standard GHC install, and there is an expectation of compatibility with 5 years of GHC releases.
 * Have a look at the content [[migrated from the Hackage Trac wiki|Migration from trac]].
 * [[Making a release]] - step-by-step guide to making a release of Cabal and cabal-install.
 * [[Potential Refactors]] - if you have some time to spare
