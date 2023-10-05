@@ -36,7 +36,7 @@ Of the non-repo parts of the codebase, [CONTRIBUTING.MD](https://github.com/hask
 
 As for the repository itself, the four main parts of the repo are, in order of sub-repository size:
 
-1. cabal-install (executable: cabal), the actual CLI tool that Haskell programmers use to build Haskell libraries and applications, whether directly, through Stack, or through Nix.
+1. cabal-install (executable: cabal), the actual CLI tool that Haskell programmers use to build Haskell libraries and applications.
 
 This is the largest repo by size, clocking in at around 60-70k SLOC, especially since it has backward compatibility for "v1" commands.
 
