@@ -56,6 +56,12 @@ Cabal uses its own custom Prelude, but since Cabal is intended to support other 
 
 Many of the individual repositories contain their own Prelude, but they seem to commonly point to [Distribution.Compat.Prelude](https://github.com/haskell/cabal/blob/master/Cabal-syntax/src/Distribution/Compat/Prelude.hs) in Cabal-syntax at the end.
 
+## Cabal Core
+
+[[Source Guide]] is your best bet right now. I also recommend that you start with Cabal Core, as it is more self-contained than cabal-install, the section most users are most familiar with.
+
+If you're unfamiliar with the interface provided by Cabal Core, consider [Setup.hs](https://cabal.readthedocs.io/en/latest/setup-commands.html) in the Cabal documentation.
+
 ## cabal-install Call Chain.
 
 # [Executable Main](https://github.com/haskell/cabal/blob/master/cabal-install/main/Main.hs)
