@@ -2,9 +2,9 @@
 
 The current information (which dates to 2018) is substantially accurate for the core "Cabal" repository (the core package builder, with a [Setup.hs interface](https://cabal.readthedocs.io/en/stable/setup-commands.html), as opposed to the manifest parser and the CLI). And the Cabal subrepository has grown from around 24,000 lines of code to 33,000 SLOC. However, the wider repository is currently around 133,000 lines of code and growing, with cabal-install (the CLI tool) being the largest package.
 
-For details on the package at large, the reader is better off gleaning information from [README.md] (https://github.com/haskell/cabal/blob/master/README.md).
+For details on the package at large, the reader is better off gleaning information from [README.md](https://github.com/haskell/cabal/blob/master/README.md).
 
-For details on the code recommended codestyle, check out [CONTRIBUTING.md] (https://github.com/haskell/cabal/blob/master/CONTRIBUTING.md).
+For details on the code recommended codestyle, check out [CONTRIBUTING.md](https://github.com/haskell/cabal/blob/master/CONTRIBUTING.md).
 
 ## Some immediately obvious issues:
 
