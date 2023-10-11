@@ -72,9 +72,11 @@ Here, Setup.hs simply calls defaultMain in Distribution.Simple.Simple.
 
 ### Distribution.Simple.Simple
 
-Simple.Simple actually resembles cabal-install's "true Main" a lot. The code to evaluate args is much cleaner in Simple.Simple, and the argument parser is much cleaner as well.
+defaultMain getArgs, then passes the result to defaultMainHelper with "simpleUserHooks" (defaults).
 
-tbc
+defaultMainHelper calls expandResponse to extract the response files (or arg files, a standard way to get around command line character limits), then runs a case on the result of commandsRun (globalCommand commands) commands args' (with args' being the adjusted args after processing or skipping response files).
+
+Where clause contents: tbc
 
 # cabal-install Call Chain.
 
