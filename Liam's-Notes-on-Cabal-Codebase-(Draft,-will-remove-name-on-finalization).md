@@ -74,9 +74,26 @@ Here, Setup.hs simply calls defaultMain in Distribution.Simple.Simple.
 
 defaultMain getArgs, then passes the result to defaultMainHelper with "simpleUserHooks" (defaults).
 
-defaultMainHelper calls expandResponse to extract the response files (or arg files, a standard way to get around command line character limits), then runs a case on the result of commandsRun (globalCommand commands) commands args' (with args' being the adjusted args after processing or skipping response files).
+defaultMainHelper calls expandResponse to extract the response files (or arg files, a standard way to get around command line character limits), then runs a case on the result of commandsRun (globalCommand commands) commands args' (with args' being the adjusted args after considering response files).
 
-Where clause contents: tbc
+Here, commandsRun is the arg parser from Distribution.Command (which itself is a caller for an actual parser), and globalCommand is a global command producer in Distribution.Setup.Global, which creates a CommandUI value wrapping some data together.
+
+Where clause contents:
+
+Most of the where clause consists of helpers, i.e, a variety of putStr foos that terminate the program.
+
+More interesting is the "prog" definition, as well as the command list.
+
+The prog definition is used as arguments for part of the command list, and what it does, between Distribution.Simple.Program.Db and Distribution.Simple.Program.Builtin, is load up a default list of programs.
+
+The command list uses commandAddAction from Distribution.Simple.Command to build a list of commands from IO functions in the Distribution.Simple module.
+
+
+Let's take a brief detour into commandsRun parser in Distribution.Command.
+
+### Command Parser
+
+tbc
 
 # cabal-install Call Chain.
 
