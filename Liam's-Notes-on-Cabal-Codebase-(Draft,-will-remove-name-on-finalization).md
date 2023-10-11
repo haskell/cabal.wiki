@@ -1,4 +1,4 @@
-# Personal Introduction
+## Personal Introduction
 
 ('23, Oct 4)
 
@@ -13,7 +13,7 @@ Right now, my goal is to
 
 This wiki page is intended to be transient either way; if I give up, I'll delete this page, if I finish up, it's just uncollected notes and will be reformatted into a broader guide.
 
-## Quick Introduction
+# Quick Introduction
 
 As for the codebase itself, this is the central repository for Cabal, the standard GHC Haskell build tool.
 
@@ -50,27 +50,41 @@ Moreover, as the oldest and most stable part of Cabal, it is also the part with 
 
 4. cabal-install-solver. This is the dependency solver for cabal.
 
-## import Prelude ()
+# import Prelude ()
 
 Cabal uses its own custom Prelude, but since Cabal is intended to support other implementations of Haskell beyond just GHC, it has to use other means to disable the default Prelude than GHC's -XNoImplicitPrelude. The Haskell Report allows the use of import Prelude () for most of this purpose, but still results in imports of instances.
 
 Many of the individual repositories contain their own Prelude, but they seem to commonly point to [Distribution.Compat.Prelude](https://github.com/haskell/cabal/blob/master/Cabal-syntax/src/Distribution/Compat/Prelude.hs) in Cabal-syntax at the end.
 
-## Cabal Core
+# Cabal Core
 
 [[Source Guide]] is your best bet right now. I also recommend that you start with Cabal Core, as it is more self-contained than cabal-install, the section most users are most familiar with.
 
 If you're unfamiliar with the interface provided by Cabal Core, consider [Setup.hs](https://cabal.readthedocs.io/en/latest/setup-commands.html) in the Cabal documentation.
 
-## cabal-install Call Chain.
+## Personal Notes
 
-# [Executable Main](https://github.com/haskell/cabal/blob/master/cabal-install/main/Main.hs)
+### Entry point into Cabal core: Setup.hs
+
+While Cabal core is intended to be used as a library, in the documentation, Setup.hs is mentioned. This can be treated as an alternate entry point.
+
+Here, Setup.hs simply calls defaultMain in Distribution.Simple.Simple.
+
+### Distribution.Simple.Simple
+
+Simple.Simple actually resembles cabal-install's "true Main" a lot. The code to evaluate args is much cleaner in Simple.Simple, and the argument parser is much cleaner as well.
+
+tbc
+
+# cabal-install Call Chain.
+
+## [Executable Main](https://github.com/haskell/cabal/blob/master/cabal-install/main/Main.hs)
 
 The first interesting idiosyncrasy you might find on cabal-install is the ultra-sparse main. This is a norm with many Haskell applications, where the actual application is just a very thin wrapper around a library, allowing for easy reuse of existing code.
 
 It runs getArgs, then passes the args to another main in the library section of the repository.
 
-# [Library Main / True Main](https://github.com/haskell/cabal/blob/master/cabal-install/src/Distribution/Client/Main.hs)
+## [Library Main / True Main](https://github.com/haskell/cabal/blob/master/cabal-install/src/Distribution/Client/Main.hs)
 
 Here, we have a bit more complexity.
 
