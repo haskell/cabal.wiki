@@ -103,7 +103,23 @@ As for commands, this gets used twice. First, it has a helpui item added to it, 
 
 The other time this is used is when CommandReadyToGo yields a non-help argument. Then, a look-up is attempted on the command list, and if it fails, an error is passed on.
 
+### Cabal (Core) BuildAction
 
+Given the large variety of commands in defaultMainHelper, let's follow buildAction as an example.
+
+{Draft
+
+findDistPrefOrDefault
+
+getBuildConfig
+
+reconfigurePrograms
+
+hookedAction
+
+}
+
+tbc
 
 # cabal-install Call Chain.
 
@@ -111,7 +127,7 @@ The other time this is used is when CommandReadyToGo yields a non-help argument.
 
 The first interesting idiosyncrasy you might find on cabal-install is the ultra-sparse main. This is a norm with many Haskell applications, where the actual application is just a very thin wrapper around a library, allowing for easy reuse of existing code.
 
-It runs getArgs, then passes the args to another main in the library section of the repository.
+It runs getArgs, then passes the args to another main in the library section of the subrepository.
 
 ## [Library Main / True Main](https://github.com/haskell/cabal/blob/master/cabal-install/src/Distribution/Client/Main.hs)
 
