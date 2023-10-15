@@ -103,13 +103,11 @@ As for commands, this gets used twice. First, it has a helpui item added to it, 
 
 The other time this is used is when CommandReadyToGo yields a non-help argument. Then, a look-up is attempted on the command list, and if it fails, an error is passed on.
 
-### Cabal (core) Configure
-
-Given that Simple
-
 ### Cabal (Core) BuildAction
 
-{Draft of Build
+Given the large variety of commands in defaultMainHelper, let's follow buildAction as an example.
+
+{Draft
 
 findDistPrefOrDefault
 
