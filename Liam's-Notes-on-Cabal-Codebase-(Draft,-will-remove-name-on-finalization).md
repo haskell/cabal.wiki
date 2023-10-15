@@ -103,9 +103,32 @@ As for commands, this gets used twice. First, it has a helpui item added to it, 
 
 The other time this is used is when CommandReadyToGo yields a non-help argument. Then, a look-up is attempted on the command list, and if it fails, an error is passed on.
 
-### Cabal (Core) BuildAction
+### Cabal (Core) Commands
 
-Given the large variety of commands in defaultMainHelper, let's follow buildAction as an example.
+Cabal (core) has a lot of commands in the Simple module, and one logical way to go through the ordering is to use the [Setup.hs](https://cabal.readthedocs.io/en/stable/setup-commands.html) documentation.
+
+As a starting example, let's try the runhaskell Setup.hs configure --ghc, runhaskell Setup.hs build, runhaskell Setup.hs install toolchain.
+
+### Cabal (Core) Configure
+
+{Draft
+
+findDistPrefOrDefault (configDistPref flags)
+
+preConf hooks Args
+
+confPkgDescr
+
+confHook hooks epkg_descr flags' -> produces localBuildInfo0 (start), which then gets some defaults slapped on.
+Afterwards, it's just reportage.
+
+writePersistBuildConfig
+
+postConf
+
+}
+
+### Cabal (Core) BuildAction
 
 {Draft
 
