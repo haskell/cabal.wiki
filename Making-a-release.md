@@ -59,7 +59,15 @@ $ changelog-d --long --package Cabal-syntax --prlog 3.10.prlog >> Cabal.changes
 * post the candidate to #hackage and get feedback
 * verify that the link to release notes inside changelog on Hackage works
 * release the candidate
-* git tag -s Cabal-vx.x.x.x
+* Make tags:
+
+```bash
+git tag -s -u <your PGP key ID> Cabal-vxxxx
+git tag -s -u <your PGP key ID> Cabal-syntax-vxxxx
+git tag -s -u <your PGP key ID> cabal-install-vxxxx
+git tag -s -u <your PGP key ID> cabal-install-solver-vxxxx
+```
+
 * git push upstream --tags
 * wait 30min until gitlab CI kicks in for the tag and see the artifacts at https://gitlab.haskell.org/haskell/cabal/-/pipelines/, for each artifact click Browse, then out/
 * manually copy the artifacts to a newly created local directory `release/`
