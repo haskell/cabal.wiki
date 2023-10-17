@@ -42,13 +42,21 @@ This is the largest repo by size, clocking in at around 60-70k SLOC, especially 
 
 2. Cabal. The "core" of Cabal. This is what actually executes the build instructions and so on.
 
-Notably, Cabal can actually be used without cabal-install (Cabal was originally used with Setup.hs files), and Cabal is what's getting called by Stack and Nix, not cabal-install.
+Notably, Cabal can actually be used without cabal-install (Cabal was originally used with Setup.hs files), and Cabal is usually what's getting called by Stack and Nix, not cabal-install.
 
 Moreover, as the oldest and most stable part of Cabal, it is also the part with the highest code quality.
+
+Unfortunately, Cabal, it seems, can't actually access hackage, or solve for packages if they're not present.
 
 3. Cabal-syntax. This module contains the parser for at least the .cabal manifest (I believe, but cannot confirm quickly, that the .project file parser is in the cabal-install module).
 
 4. cabal-install-solver. This is the dependency solver for cabal.
+
+# Other parts of repo
+
+Most of the other parts of the repo exist for development assistance only, and are not published.
+
+Besides that, bootstrap provides the ability to make cabal-install without having it installed beforehand.
 
 # import Prelude ()
 
