@@ -121,11 +121,13 @@ As a starting example, let's try the runhaskell Setup.hs configure --ghc, runhas
 
 Here's a very interesting thing that comes up here. A substantial portion of the IO actions taken here are not hardcoded into the functions, but derived from the hooks argument to Cabal/Distribution.Simple.configure.
 
-UserHooks is actually a wrapper around a whole slew of configurable options, which can be directly fed into the library via defaultMainWithHooks functions.
+UserHooks is actually a wrapper allowing choice of a whole slew of custom functions, IO and otherwise, which can be directly fed into the library via defaultMainWithHooks functions.
+
+Since UserHooks IO actions and functions can mean anything, let's just avoid the defaultMainWithHooks and go to the default hooks instead.
 
 {Draft
 
-findDistPrefOrDefault (configDistPref flags)
+findDistPrefOrDefault (configDistPref flags) -> this, in order, produces either the flag from the arguments given, the CABAL_BUILDDIR environment variable, or the default "dist" prefix.
 
 preConf hooks Args
 
