@@ -119,6 +119,10 @@ As a starting example, let's try the runhaskell Setup.hs configure --ghc, runhas
 
 ### Cabal (Core) Configure
 
+Here's a very interesting thing that comes up here. A substantial portion of the IO actions taken here are not hardcoded into the functions, but derived from the hooks argument to Cabal/Distribution.Simple.configure.
+
+UserHooks is actually a wrapper around a whole slew of configurable options, which can be directly fed into the library via defaultMainWithHooks functions.
+
 {Draft
 
 findDistPrefOrDefault (configDistPref flags)
