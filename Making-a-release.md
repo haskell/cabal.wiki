@@ -97,7 +97,7 @@ git tag -s -u <your PGP key ID> cabal-install-solver-vxxxx
 
 - Update GHC flags in `normaliseGhcArgs` in `Distribution.Simple.Program.GHC`
 - and add the GHC version to `supportedGHCVersions` in `Distribution.Simple.Program.GHC`
-- Update `Language.Haskell.Extension` list, if there are new GHC extensions
+- Update `Language.Haskell.Extension` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any)
 - Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
 
 
@@ -149,7 +149,7 @@ All below this line is outdated, but should be scavenged for creating a new rele
 
 - Update GHC flags in `normaliseGhcArgs`, and add the GHC version to
   `supportedGHCVersions` (`Distribution.Simple.Program.GHC`)
-- Update `Language.Haskell.Extension` list, if there are new GHC extensions
+- Update `Language.Haskell.Extension` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any)
 - Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
 - Update `Cabal.Distribution.Simple.GHC` to include new GHC version
 
