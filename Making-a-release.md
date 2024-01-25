@@ -8,16 +8,15 @@
   2. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
   3. Run: 
 ```bash
-$ packages=('Cabal' 'Cabal-syntax' 'cabal-install' 'cabal-install-solver')  
-$ for package in "${packages[@]}" do
-   changelog-d --long --package $package --prlog 3.10.3.0.prlog >> $package.changes
-done
-
+# For now, put Cabal-syntax and cabal-install-solver PR changelogs items into Cabal and cabal-install changelogs:
+$ changelog-d --long --package Cabal --prlog 3.10.3.0.prlog >> Cabal.changes
+$ changelog-d --long --package Cabal-syntax --prlog 3.10.3.0.prlog >> Cabal.changes
+$ changelog-d --long --package cabal-install --prlog 3.10.3.0.prlog >> cabal-install.changes
+$ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> cabal-install.changes
 ```
  (it seems the git log does not affect which PRs are included and is only used to generate warnings, which is why changelogs need to be generated on the release branch, where the tiny files in `changelog.d/` exactly match what's being released)
-  4. for now, put Cabal-syntax and cabal-install-solver PR changelogs items into Cabal and cabal-install changelogs:
-  5. Manually deduplicate entries in the files if needed
   6. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
+  6. Manually deduplicate entries in the files if needed
   7. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
 
 ### Cabal 
