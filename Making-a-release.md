@@ -16,7 +16,7 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 ```
  (it seems the git log does not affect which PRs are included and is only used to generate warnings, which is why changelogs need to be generated on the release branch, where the tiny files in `changelog.d/` exactly match what's being released)
 
-  6. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
+  5. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
   6. Manually deduplicate entries in the files if needed
   7. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
 
