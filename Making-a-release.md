@@ -5,11 +5,11 @@
 These releases should be mainly composed of bugfix backports from `master`. The API exposed by the libraries must not change in a breaking way for current consumers. The `cabal` file format (syntax & grammar) must not change at all.
 
 1. Changelog generation: See [CHANGELOGS](#changelogs)
-2. 
+2. Bump version numbers: See [Bumping version]()
 
 ### Common steps
 
-#### CHANGELOGS: 
+#### CHANGELOGS:
   1. Prerequisite: Install https://codeberg.org/fgaz/changelog-d
   2. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
   3. Run: 
@@ -26,10 +26,24 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
   6. Manually deduplicate entries in the files if needed
   7. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
 
+#### Bumping version numbers
+
+1. Create a PR that targets the branch you're releasing (not `master`)
+2. Change the `version` fields in:
+    * `Cabal-syntax/Cabal-syntax.cabal`
+    * `Cabal/Cabal.cabal` 
+    * `cabal-install-solver/cabal-install-solver.cabal`
+    * `cabal-install/cabal-install.cabal`
+    * `doc/conf.py`
+    * `Makefile`
+3. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
+4. Update the list of GHC versions in `.github/workflows/bootstrap.yml` and `.github/workflows/validate.yml` to account for the latest minor versions
+5. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`.
+
 ### Cabal 
 
 * note: most of the changes should be done on branch master and backported to the release branch.
-* occasionally consult https://gitlab.haskell.org/ghc/ghc/-/wikis/making-releases and snatch good practices; also consider switching to github checklist format once our process is as mature as this one: https://github.com/haskell/haskell-language-server/issues/2424
+
 * browse through these tickets for anything urgently required for this release: https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3Arelease
 * make sure `cabal-version` of Cabal and Cabal-syntax is within the backwards compat range (and not too ancient, either).
 
