@@ -58,7 +58,7 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 
 ---
 
-* optionally remove whatever cruft doesn't build from Hackage, without the whole repo being available, but is present in .cabal (https://github.com/haskell/cabal/issues/8439)
+
 * review tickets labelled with the release number or with that milestone or in a relevant release project; review&merge anything there, bump the others to the future release
 * [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!)
 
@@ -75,6 +75,12 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 * regardless if that's a pre-release or release, check out to the release branch and remove all the tiny changelog files from `changelog.d/` ( if it's a pre-release, its changelog is going to be included in the next major version's changelog, so the tiny changelogs are not needed); forward-port this PR to master branch so that the same files are removed on master branch
 * remove release notes from pre-release a couple of numbers back (not to invalidate too early people's links done not via a tag or a commit)
 * cabal check in all relevant directories
+
+---
+
+### Todo during a low-pressure release
+
+* https://github.com/haskell/cabal/issues/8439
 
 ---
 
