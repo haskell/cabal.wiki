@@ -75,7 +75,7 @@ Regardless if that's a pre-release or release, check out to the release branch a
 * Make sure that dependency constraints are up-to-date.
 
 
-#### Publishing the `Cabal` and `Cabal-syntax` on Hackage
+#### Publishing `Cabal` and `Cabal-syntax` on Hackage
 
 * cabal sdist
 * upload candidate for Cabal-syntax and Cabal
