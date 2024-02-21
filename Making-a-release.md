@@ -6,7 +6,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 0. Make sure that dependency constraints are up-to-date.
 1. Changelog generation: See [CHANGELOGS](#changelogs)
-2. Bump version numbers: See [Bumping version]()
+2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
 
 #### After the release
 1. Move the tickets that haven't made it to the release to the next one.
@@ -16,7 +16,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
 1. Make sure that dependency constraints are up-to-date.
 1. Changelog generation: See [CHANGELOGS](#changelogs)
-2. Bump version numbers: See [Bumping version numbers](bumping-version-numbers)
+2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
 3. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch.
 4. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional!
 5. Bump the dependency constraints in `hackage-security`'s cabal file.
