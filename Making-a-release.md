@@ -8,15 +8,26 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 1. Changelog generation: See [CHANGELOGS](#changelogs)
 2. Bump version numbers: See [Bumping version]()
 
+#### After the release
+1. Move the tickets that haven't made it to the release to the next one.
+
 ### Making a major release
 
-0. Make sure that dependency constraints are up-to-date.
+0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
+1. Make sure that dependency constraints are up-to-date.
 1. Changelog generation: See [CHANGELOGS](#changelogs)
 2. Bump version numbers: See [Bumping version numbers](bumping-version-numbers)
 3. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch.
+4. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional!
+5. Bump the dependency constraints in `hackage-security`'s cabal file.
+6. Make sure that the current or upcoming GHC version was added to `supportedGHCVersions` in `Distribution.Simple.Program.GHC`
+7. Update `Language.Haskell.Extension` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any)
+8. Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
 
 ##### After the release
-0. Re-run `make bootstrap-jsons` and submit a PR to `master`
+0. Re-run `make bootstrap-jsons` and submit a PR to `master`.
+1. Move the tickets that haven't made it to the release to the next one.
+2. Bump the versions again, this time on `master`, to the next __odd__ version (`3.11` -> `3.13`).
 
 ### Common steps
 
@@ -37,6 +48,8 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
   6. Manually deduplicate entries in the files if needed
   7. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
 
+Regardless if that's a pre-release or release, check out to the release branch and remove all the tiny changelog files from `changelog.d/` ( if it's a pre-release, its changelog is going to be included in the next major version's changelog, so the tiny changelogs are not needed); forward-port this PR to master branch so that the same files are removed on master branch
+
 #### Bumping version numbers
 
 1. Create a PR that targets the branch you're releasing (not `master`)
@@ -52,37 +65,14 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 5. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`.
 
 
-### Cabal 
+#### Sanity checks
 
 * Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range: We assure a period of 5 years. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
 
----
+* Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver`
 
 
-* review tickets labelled with the release number or with that milestone or in a relevant release project; review&merge anything there, bump the others to the future release
-* [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!)
-
----
-
-* on release branch bump Cabal version to the desired release (or pre-release) version in all relevant *.cabal files (and deps versions on cabal packages; also verify hackage-security and other tools (in its repo; anything else?) have proper cabal bounds)
-* if this is the first major version release, bump master branch to the next odd version (alternatively, wait until the new cabal is on Hackage, to avoid CI breakage due to Custom Setup; the same applies to some next steps on master)
-* in `setup-depends` of `cabal-testsuite/cabal-testsuite.cabal`, apparently the version needs to be the most recent stable release on Hackage or else exceptions are thrown (Custom setup fun)
-* ask a professional to prod `.gitlab-ci.yml` into cooperation
-
----
-
-* update Cabal/ChangeLog.md pointing to the new release-notes; if it's a pre-release, use a tag or commit to have a permanent link
-* regardless if that's a pre-release or release, check out to the release branch and remove all the tiny changelog files from `changelog.d/` ( if it's a pre-release, its changelog is going to be included in the next major version's changelog, so the tiny changelogs are not needed); forward-port this PR to master branch so that the same files are removed on master branch
-* remove release notes from pre-release a couple of numbers back (not to invalidate too early people's links done not via a tag or a commit)
-* cabal check in all relevant directories
-
----
-
-### Todo during a low-pressure release
-
-* https://github.com/haskell/cabal/issues/8439
-
----
+#### Publishing the `Cabal` and `Cabal-syntax` on Hackage
 
 * cabal sdist
 * upload candidate for Cabal-syntax and Cabal
@@ -91,6 +81,8 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 * post the candidate to #hackage and get feedback
 * verify that the link to release notes inside changelog on Hackage works
 * release the candidate
+
+#### Publishing the artifacts
 * Make tags:
 
 ```bash
@@ -106,7 +98,7 @@ git tag -s -u <your PGP key ID> cabal-install-solver-vxxxx
 * then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files)
 * create and sign checksums using something like `sha256sum * > SHA256SUMS; gpg --detach-sign SHA256SUMS`
 * check with `gpg --verify SHA256SUMS.sig`
-* be sure that your public key has been uploaded to a few well-known public keyservers
+* be sure that your public key has been uploaded to a few well-known public keyservers (we recommend https://keyserver.ubuntu.com/)
 * copy all files from `release/` to the downloads site using `sftp cabal@downloads-origin.haskell.org`, creating the remote release directory first
 * prod the CDN via `curl -X PURGE http://downloads.haskell.org/~cabal/` (and/or check at https://downloads.haskell.org/~cabal/?foo) (TODO: both seem to have stopped working in some cases)
   * If the tarballs have been mistakenly uploaded and you need to replace them, be sure to run PURGE on the exact paths.
@@ -123,15 +115,20 @@ git tag -s -u <your PGP key ID> cabal-install-solver-vxxxx
 * prepare a list of contributors for the release, e.g., `git log --use-mailmap --pretty=format:%an Cabal-v3.6.1.0...Cabal-v3.8.1.0 | sort -u` and don't forget to mention "reviewers, devops and others"
 * advertise on discourse, haskell-cafe and cabal-devel (how to install using ghcup (ghcup install cabal --url https://downloads.haskell.org/~cabal/cabal-install-3.8.1.0-rc1/cabal-install-3.8.1.0-x86_64-linux-deb10.tar.xz 3.8.1.0), changelogs, how great our community is and how we love and cherish collaborators, known important bugs and that if anybody is keen to see a particular bug go before 3.8.1.0, the window is now very narrow but we will try to help the interested person squash the bug)
 * ask kind souls to cross-post to Discord, cabal-devel mailing list, Twitter, Reddit, LinkedIn, copy the links to #hackage so that others can upvote
-* party
+* party :partying_face: 
 
-#### For release for new GHC version:
 
-- Update GHC flags in `normaliseGhcArgs` in `Distribution.Simple.Program.GHC`
-- and add the GHC version to `supportedGHCVersions` in `Distribution.Simple.Program.GHC`
-- Update `Language.Haskell.Extension` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any)
-- Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
+---
 
+* remove release notes from pre-release a couple of numbers back (not to invalidate too early people's links done not via a tag or a commit)
+
+---
+
+### Todo during a low-pressure release
+
+* https://github.com/haskell/cabal/issues/8439
+
+---
 
 #### For pre-releases 
 
@@ -141,28 +138,6 @@ git tag -s -u <your PGP key ID> cabal-install-solver-vxxxx
 * The full release is going to be 3.8.1.0
 * The pre-release changelog is going to be included in the full release changelog
 * Wait 1 month for the full release or another rc as needed
-
-### cabal-install
-
-* bump cabal package deps and versions, probably as part of the sweep above
-* (probably) bump cabal version in doc/conf.py, Cabal/Makefile and .gitlab-ci.yml
-* update the list of bootstrapped GHCs up to the previous stable GHC version, refresh all bootstrap files, make sure CI checks all of them --- this is only needed for master branch
-* copy changelog and release notes to master branch
-* cabal check in all relevant directories
-* cabal sdist
-* upload candidate for cabal-install-solver and cabal-install
-* check the resulting Hackage page
-* post the candidate to #hackage and get feedback
-* verify that the link to release notes inside changelog on Hackage works
-* release the candidate
-* git tag -s cabal-install-vx.x.x.x
-* git push upstream --tags
-* go to point "wait 30min" for Cabal above
-
-### Misc
-
-Related tickets (some possibly outdated; please copy the relevant content and close as appropriate and remove from this list; also, add others): https://github.com/haskell/cabal/issues/3181  https://github.com/haskell/cabal/issues/7289
-
 
 ---
 
