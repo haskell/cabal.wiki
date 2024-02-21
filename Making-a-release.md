@@ -45,8 +45,7 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 
 * note: most of the changes should be done on branch master and backported to the release branch.
 
-* browse through these tickets for anything urgently required for this release: https://github.com/haskell/cabal/issues?q=is%3Aopen+is%3Aissue+label%3Arelease
-* make sure `cabal-version` of Cabal and Cabal-syntax is within the backwards compat range (and not too ancient, either).
+* Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range: We assure a period of 5 years. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
 
 ---
 
