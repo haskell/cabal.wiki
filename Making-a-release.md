@@ -4,6 +4,7 @@
 
 These releases should be mainly composed of bugfix backports from `master`. The API exposed by the libraries must not change in a breaking way for current consumers. The `cabal` file format (syntax & grammar) must not change at all.
 
+0. Make sure that dependency constraints are up-to-date.
 1. Changelog generation: See [CHANGELOGS](#changelogs)
 2. Bump version numbers: See [Bumping version]()
 
