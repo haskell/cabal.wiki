@@ -4,7 +4,7 @@
 
 These releases should be mainly composed of bugfix backports from `master`. The API exposed by the libraries must not change in a breaking way for current consumers. The `cabal` file format (syntax & grammar) must not change at all.
 
-0. Make sure that dependency constraints are up-to-date.
+0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#changelogs)
 2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
 
@@ -13,6 +13,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 ### Making a major release
 
+0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
 1. Make sure that dependency constraints are up-to-date.
 1. Changelog generation: See [CHANGELOGS](#changelogs)
@@ -65,11 +66,13 @@ Regardless if that's a pre-release or release, check out to the release branch a
 5. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`.
 
 
-#### Sanity checks
+#### Preflight checks
 
 * Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range: We assure a period of 5 years. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
 
 * Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver`
+
+* Make sure that dependency constraints are up-to-date.
 
 
 #### Publishing the `Cabal` and `Cabal-syntax` on Hackage
