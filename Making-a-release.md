@@ -8,6 +8,16 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 1. Changelog generation: See [CHANGELOGS](#changelogs)
 2. Bump version numbers: See [Bumping version]()
 
+### Making a major release
+
+0. Make sure that dependency constraints are up-to-date.
+1. Changelog generation: See [CHANGELOGS](#changelogs)
+2. Bump version numbers: See [Bumping version numbers](bumping-version-numbers)
+3. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch.
+
+##### After the release
+0. Re-run `make bootstrap-jsons` and submit a PR to `master`
+
 ### Common steps
 
 #### CHANGELOGS:
@@ -41,15 +51,13 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 4. Update the list of GHC versions in `.github/workflows/bootstrap.yml` and `.github/workflows/validate.yml` to account for the latest minor versions
 5. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`.
 
-### Cabal 
 
-* note: most of the changes should be done on branch master and backported to the release branch.
+### Cabal 
 
 * Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range: We assure a period of 5 years. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
 
 ---
 
-* bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch
 * optionally remove whatever cruft doesn't build from Hackage, without the whole repo being available, but is present in .cabal (https://github.com/haskell/cabal/issues/8439)
 * review tickets labelled with the release number or with that milestone or in a relevant release project; review&merge anything there, bump the others to the future release
 * [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!)
@@ -60,11 +68,6 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 * if this is the first major version release, bump master branch to the next odd version (alternatively, wait until the new cabal is on Hackage, to avoid CI breakage due to Custom Setup; the same applies to some next steps on master)
 * in `setup-depends` of `cabal-testsuite/cabal-testsuite.cabal`, apparently the version needs to be the most recent stable release on Hackage or else exceptions are thrown (Custom setup fun)
 * ask a professional to prod `.gitlab-ci.yml` into cooperation
-
----
-
-* bump version in `Cabal/Makefile` and `doc/conf.py` (on release branch and on master)
-* `make bootstrap-jsons` for CI to pass and then again after Hackage release to actually use the new cabal --- do this on the release branch only as much as needed for CI to pass (or even not at all) and only on master branch actually add new GHCs and refresh to use the new version of cabal (the odd numbered version from master branch)
 
 ---
 
