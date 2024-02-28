@@ -7,6 +7,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#changelogs)
 2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
+3. Publish release candidates: See [Publishing `Cabal` and `Cabal-syntax` on Hackage](#publishing-cabal-and-cabal-syntax-on-hackage)
+4. Publish artifacts: See [Publishing the artifacts](#publishing-the-artifacts)
 
 #### After the release
 1. Move the tickets that haven't made it to the release to the next one.
@@ -24,6 +26,9 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 6. Make sure that the current or upcoming GHC version was added to `supportedGHCVersions` in `Distribution.Simple.Program.GHC`
 7. Update `Language.Haskell.Extension` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any)
 8. Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
+3. Publish release candidates: See [Publishing `Cabal` and `Cabal-syntax` on Hackage](#publishing-cabal-and-cabal-syntax-on-hackage)
+4. Publish artifacts: See [Publishing the artifacts](#publishing-the-artifacts)
+
 
 ##### After the release
 0. Re-run `make bootstrap-jsons` and submit a PR to `master`.
@@ -81,7 +86,6 @@ Regardless if that's a pre-release or release, check out to the release branch a
 * check the resulting Hackage page
 * post the candidate to #hackage and get feedback
 * verify that the link to release notes inside changelog on Hackage works
-* release the candidate
 
 #### Publishing the artifacts
 * Make tags:
