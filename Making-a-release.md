@@ -20,9 +20,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 ### Making a major release
 
-0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
-1. Make sure that dependency constraints are up-to-date.
+0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#changelogs)
 2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
 3. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch.
