@@ -9,7 +9,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
 3. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#Uploading-cabal-and-cabal-syntax-on-hackage)
 4. Publish artifacts: See [Publishing the artifacts](#publishing-the-artifacts)
-5. Re-upload the candidates on Hackage based on the latest tag, and publish them
+5. Tweak things as needed, merge patches to fix regressions
+6. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
 #### After the release
 1. Move the tickets that haven't made it to the release to the next one.
@@ -32,7 +33,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 8. Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
 3. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#Uploading-cabal-and-cabal-syntax-on-hackage)
 4. Publish artifacts: See [Publishing the artifacts](#publishing-the-artifacts)
-5. Re-upload the candidates on Hackage based on the latest tag, and publish them
+5. Tweak things as needed, merge patches to fix regressions
+6. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
 
 ##### After the release
