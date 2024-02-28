@@ -53,10 +53,10 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 * Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver`
 
-* Make sure that dependency constraints are up-to-date.
+* Run `cabal outdated` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver`
 
 #### CHANGELOGS:
-  1. Prerequisite: Install https://codeberg.org/fgaz/changelog-d
+  1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
   2. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
   3. Run: 
 ```bash
