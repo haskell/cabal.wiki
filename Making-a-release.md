@@ -32,6 +32,14 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 ### Common steps
 
+#### Preflight checks
+
+* Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range: We assure a period of 5 years. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
+
+* Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver`
+
+* Make sure that dependency constraints are up-to-date.
+
 #### CHANGELOGS:
   1. Prerequisite: Install https://codeberg.org/fgaz/changelog-d
   2. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
@@ -64,16 +72,6 @@ Regardless if that's a pre-release or release, check out to the release branch a
 3. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
 4. Update the list of GHC versions in `.github/workflows/bootstrap.yml` and `.github/workflows/validate.yml` to account for the latest minor versions
 5. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`.
-
-
-#### Preflight checks
-
-* Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range: We assure a period of 5 years. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
-
-* Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver`
-
-* Make sure that dependency constraints are up-to-date.
-
 
 #### Publishing `Cabal` and `Cabal-syntax` on Hackage
 
