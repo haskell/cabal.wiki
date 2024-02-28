@@ -7,11 +7,16 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#changelogs)
 2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
-3. Publish release candidates: See [Publishing `Cabal` and `Cabal-syntax` on Hackage](#publishing-cabal-and-cabal-syntax-on-hackage)
+3. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#Uploading-cabal-and-cabal-syntax-on-hackage)
 4. Publish artifacts: See [Publishing the artifacts](#publishing-the-artifacts)
+5. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
 #### After the release
 1. Move the tickets that haven't made it to the release to the next one.
+3. prepare a list of contributors for the release, e.g., `git log --use-mailmap --pretty=format:%an Cabal-v3.6.1.0...Cabal-v3.8.1.0 | sort -u` and don't forget to mention "reviewers, devops and others"
+4. advertise on discourse, haskell-cafe and cabal-devel (how to install using ghcup (ghcup install cabal --url https://downloads.haskell.org/~cabal/cabal-install-3.8.1.0-rc1/cabal-install-3.8.1.0-x86_64-linux-deb10.tar.xz 3.8.1.0), changelogs, how great our community is and how we love and cherish collaborators, known important bugs and that if anybody is keen to see a particular bug go before 3.8.1.0, the window is now very narrow but we will try to help the interested person squash the bug)
+5. ask kind souls to cross-post to Discord, cabal-devel mailing list, Twitter, Reddit, LinkedIn, copy the links to #hackage so that others can upvote
+6. party :partying_face: 
 
 ### Making a major release
 
@@ -26,14 +31,19 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 6. Make sure that the current or upcoming GHC version was added to `supportedGHCVersions` in `Distribution.Simple.Program.GHC`
 7. Update `Language.Haskell.Extension` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any)
 8. Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
-3. Publish release candidates: See [Publishing `Cabal` and `Cabal-syntax` on Hackage](#publishing-cabal-and-cabal-syntax-on-hackage)
+3. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#Uploading-cabal-and-cabal-syntax-on-hackage)
 4. Publish artifacts: See [Publishing the artifacts](#publishing-the-artifacts)
+5. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
 
 ##### After the release
 0. Re-run `make bootstrap-jsons` and submit a PR to `master`.
 1. Move the tickets that haven't made it to the release to the next one.
 2. Bump the versions again, this time on `master`, to the next __odd__ version (`3.11` -> `3.13`).
+3. prepare a list of contributors for the release, e.g., `git log --use-mailmap --pretty=format:%an Cabal-v3.6.1.0...Cabal-v3.8.1.0 | sort -u` and don't forget to mention "reviewers, devops and others"
+4. advertise on discourse, haskell-cafe and cabal-devel (how to install using ghcup (ghcup install cabal --url https://downloads.haskell.org/~cabal/cabal-install-3.8.1.0-rc1/cabal-install-3.8.1.0-x86_64-linux-deb10.tar.xz 3.8.1.0), changelogs, how great our community is and how we love and cherish collaborators, known important bugs and that if anybody is keen to see a particular bug go before 3.8.1.0, the window is now very narrow but we will try to help the interested person squash the bug)
+5. ask kind souls to cross-post to Discord, cabal-devel mailing list, Twitter, Reddit, LinkedIn, copy the links to #hackage so that others can upvote
+6. party :partying_face: 
 
 ### Common steps
 
@@ -78,7 +88,7 @@ Regardless if that's a pre-release or release, check out to the release branch a
 4. Update the list of GHC versions in `.github/workflows/bootstrap.yml` and `.github/workflows/validate.yml` to account for the latest minor versions
 5. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`.
 
-#### Publishing `Cabal` and `Cabal-syntax` on Hackage
+#### Uploading `Cabal` and `Cabal-syntax` on Hackage
 
 * cabal sdist
 * upload candidate for Cabal-syntax and Cabal
@@ -117,11 +127,6 @@ git tag -s -u <your PGP key ID> cabal-install-solver-vxxxx
 * put download.html
 * exit
 * wait (sometimes hours) until CDN kicks in and verify at https://www.haskell.org/cabal/download.html that it looks fine and new links work
-* prepare a list of contributors for the release, e.g., `git log --use-mailmap --pretty=format:%an Cabal-v3.6.1.0...Cabal-v3.8.1.0 | sort -u` and don't forget to mention "reviewers, devops and others"
-* advertise on discourse, haskell-cafe and cabal-devel (how to install using ghcup (ghcup install cabal --url https://downloads.haskell.org/~cabal/cabal-install-3.8.1.0-rc1/cabal-install-3.8.1.0-x86_64-linux-deb10.tar.xz 3.8.1.0), changelogs, how great our community is and how we love and cherish collaborators, known important bugs and that if anybody is keen to see a particular bug go before 3.8.1.0, the window is now very narrow but we will try to help the interested person squash the bug)
-* ask kind souls to cross-post to Discord, cabal-devel mailing list, Twitter, Reddit, LinkedIn, copy the links to #hackage so that others can upvote
-* party :partying_face: 
-
 
 ---
 
