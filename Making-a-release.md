@@ -112,9 +112,9 @@ git tag -s -u <your PGP key ID> cabal-install-solver-vxxxx
 * wait 30min until gitlab CI kicks in for the tag and see the artifacts at https://gitlab.haskell.org/haskell/cabal/-/pipelines/, for each artifact click Browse, then out/
 * manually copy the artifacts to a newly created local directory `release/`
 * then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files)
-* create and sign checksums using something like `sha256sum * > SHA256SUMS; gpg --detach-sign SHA256SUMS`
-* check with `gpg --verify SHA256SUMS.sig`
-* be sure that your public key has been uploaded to a few well-known public keyservers (we recommend https://keyserver.ubuntu.com/)
+* create and sign checksums using something like `sha256sum * > SHA256SUMS; gpg --detach-sign SHA256SUMS`. Midstream distributors rely on them.
+* Check with `gpg --verify SHA256SUMS.sig`
+* Be sure that your public key has been uploaded to a few well-known public keyservers (we recommend https://keyserver.ubuntu.com/)
 * copy all files from `release/` to the downloads site using `sftp cabal@downloads-origin.haskell.org`, creating the remote release directory first
 * prod the CDN via `curl -X PURGE http://downloads.haskell.org/~cabal/` (and/or check at https://downloads.haskell.org/~cabal/?foo) (TODO: both seem to have stopped working in some cases)
   * If the tarballs have been mistakenly uploaded and you need to replace them, be sure to run PURGE on the exact paths.
