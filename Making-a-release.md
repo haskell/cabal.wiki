@@ -91,15 +91,15 @@ Regardless if that's a pre-release or release, check out to the release branch a
 
 #### 3.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
 
-* cabal sdist
-* upload candidate for Cabal-syntax and Cabal
-* verify that haddocks build for all the packages and that they look good; perhaps upload them to candidates for others to have a look
-* check the resulting Hackage page
-* post the candidate to #hackage and get feedback
-* verify that the link to release notes inside changelog on Hackage works
+1. cabal sdist
+1. upload candidate for Cabal-syntax and Cabal
+1. verify that haddocks build for all the packages and that they look good; perhaps upload them to candidates for others to have a look
+1. check the resulting Hackage page
+1. post the candidate to #hackage and get feedback
+1. verify that the link to release notes inside changelog on Hackage works
 
 #### 3.5 Publishing the artifacts
-* Make tags:
+1. Make tags:
 
 ```bash
 git tag -s -u <your PGP key ID> Cabal-vxxxx
@@ -108,26 +108,26 @@ git tag -s -u <your PGP key ID> cabal-install-vxxxx
 git tag -s -u <your PGP key ID> cabal-install-solver-vxxxx
 ```
 
-* git push upstream --tags
-* wait 30min until gitlab CI kicks in for the tag and see the artifacts at https://gitlab.haskell.org/haskell/cabal/-/pipelines/, for each artifact click Browse, then out/
-* manually copy the artifacts to a newly created local directory `release/`
-* then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files)
-* create and sign checksums using something like `sha256sum * > SHA256SUMS; gpg --detach-sign SHA256SUMS`. Midstream distributors rely on them.
-* Check with `gpg --verify SHA256SUMS.sig`
-* Be sure that your public key has been uploaded to a few well-known public keyservers (we recommend https://keyserver.ubuntu.com/)
-* copy all files from `release/` to the downloads site using `sftp cabal@downloads-origin.haskell.org`, creating the remote release directory first
-* prod the CDN via `curl -X PURGE http://downloads.haskell.org/~cabal/` (and/or check at https://downloads.haskell.org/~cabal/?foo) (TODO: both seem to have stopped working in some cases)
-  * If the tarballs have been mistakenly uploaded and you need to replace them, be sure to run PURGE on the exact paths.
-* update the -latest symbolic links on the downloads site
-* create a ghcup PR to include the new cabal release, such as https://github.com/haskell/ghcup-metadata/pull/28
-* add a new version to https://readthedocs.org/dashboard/cabal/edit/, and add a hacky tag, such as 3.8.1+0, to update the `stable` version of docs (our normal tags are not legal for them)
-* make a minimalist github release (not for pre-releases)
-* create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
-* cd cabal-website; `sftp cabal-site@webhost.haskell.org`
-* cd cabal
-* put download.html
-* exit
-* wait (sometimes hours) until CDN kicks in and verify at https://www.haskell.org/cabal/download.html that it looks fine and new links work
+2. git push upstream --tags
+1. wait 30min until gitlab CI kicks in for the tag and see the artifacts at https://gitlab.haskell.org/haskell/cabal/-/pipelines/, for each artifact click Browse, then out/
+1. manually copy the artifacts to a newly created local directory `release/`
+1. then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files)
+1. create and sign checksums using something like `sha256sum * > SHA256SUMS; gpg --detach-sign SHA256SUMS`. Midstream distributors rely on them.
+1. Check with `gpg --verify SHA256SUMS.sig`
+1. Be sure that your public key has been uploaded to a few well-known public keyservers (we recommend https://keyserver.ubuntu.com/)
+1. copy all files from `release/` to the downloads site using `sftp cabal@downloads-origin.haskell.org`, creating the remote release directory first
+1. prod the CDN via `curl -X PURGE http://downloads.haskell.org/~cabal/` (and/or check at https://downloads.haskell.org/~cabal/?foo) (TODO: both seem to have stopped working in some cases)
+1. If the tarballs have been mistakenly uploaded and you need to replace them, be sure to run PURGE on the exact paths.
+1. update the -latest symbolic links on the downloads site
+1. create a ghcup PR to include the new cabal release, such as https://github.com/haskell/ghcup-metadata/pull/28
+1. add a new version to https://readthedocs.org/dashboard/cabal/edit/, and add a hacky tag, such as 3.8.1+0, to update the `stable` version of docs (our normal tags are not legal for them)
+1. make a minimalist github release (not for pre-releases)
+1. create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
+1. cd cabal-website; `sftp cabal-site@webhost.haskell.org`
+1. cd cabal
+1. put download.html
+1. exit
+1. wait (sometimes hours) until CDN kicks in and verify at https://www.haskell.org/cabal/download.html that it looks fine and new links work
 
 ---
 
