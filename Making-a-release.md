@@ -56,6 +56,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 3. Run `cabal outdated` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver`
 
+4. Commit the changes to `master`, then backport them to the release branch. You may also want to backport to still-supported branches. (e.g. if we are releasing `3.12`, we will commit to `master`, backport to `3.12` *and* backport to `3.10`.)
+
 #### 3.2 CHANGELOGS:
   1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
   2. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
