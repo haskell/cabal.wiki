@@ -86,10 +86,12 @@ Regardless if that's a pre-release or release, check out to the release branch a
     * `cabal-install-solver/cabal-install-solver.cabal`
     * `cabal-install/cabal-install.cabal`
     * `doc/conf.py`
-    * `Makefile`
+    * `Cabal/Makefile`
 3. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
 4. Update the list of GHC versions in `.github/workflows/bootstrap.yml` and `.github/workflows/validate.yml` to account for the latest minor versions
-5. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`.
+5. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`
+6. Update the list of `BOOTSTRAP_GHC_VERSIONS` in `Makefile`
+7. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`.
 
 #### 3.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
 
