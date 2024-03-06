@@ -2,7 +2,7 @@ Cabal uses the SPDX License list, and automatically generates the appropriate da
 
 Here is the procedure to follow when updating the list:
 
-1. Download the `licenses.json` and `exceptions.json` files from the SPDX licenses repository, under a git tag (not the `master` branch). eg: `https://github.com/spdx/license-list-data/blob/v3.17/json/exceptions.json`, **not** `https://github.com/spdx/license-list-data/blob/master/json/exceptions.json`.
+1. Download the `licenses.json` and `exceptions.json` files from the [SPDX licenses repository](https://github.com/spdx/license-list-data), under a git tag (not the `master` branch). eg: `https://github.com/spdx/license-list-data/blob/v3.17/json/exceptions.json`, **not** `https://github.com/spdx/license-list-data/blob/master/json/exceptions.json`.
 1. Put these files under the `./license-list-data` directory. 
 1. Change the version in the Haddocks of the `LicenseId` and `LicenseExceptionId` in the files `
 ./templates/SPDX.LicenseId.template.hs` and `./templates/SPDX.LicenseExceptionId.template.hs`.
