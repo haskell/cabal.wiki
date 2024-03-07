@@ -7,7 +7,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#changelogs)
 2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
-3. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#Uploading-cabal-and-cabal-syntax-on-hackage)
+3. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#34-uploading-cabal-and-cabal-syntax-on-hackage)
 4. Publish artifacts: See [Publishing the artifacts](#publishing-the-artifacts)
 5. Tweak things as needed, merge patches to fix regressions
 6. Re-upload the candidates on Hackage based on the latest tag, and publish them
