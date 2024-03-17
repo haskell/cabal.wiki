@@ -113,7 +113,7 @@ git tag -s -u <your PGP key ID> cabal-install-solver-vxxxx
 ```
 
 2. git push upstream --tags
-1. wait 30min until gitlab CI kicks in for the tag and see the artifacts at https://gitlab.haskell.org/haskell/cabal/-/pipelines/, for each artifact click Browse, then out/
+1. wait 30min for Gitlab to synchronise, and start the CI at https://gitlab.haskell.org/haskell/cabal/-/pipelines/new. Pick the appropriate branch, and then wait for the process to completee. For each job, go to their artifacts section, click Browse, then `out/`.
 1. manually copy the artifacts to a newly created local directory `release/`
 1. then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files)
 1. create and sign checksums using something like `sha256sum * > SHA256SUMS; gpg --detach-sign SHA256SUMS`. Midstream distributors rely on them.
