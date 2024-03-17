@@ -91,7 +91,7 @@ Regardless if that's a pre-release or release, check out to the release branch a
 4. Update the list of GHC versions in `.github/workflows/validate.yml` (remember: five-year window support for GHC) and `.github/workflows/validate.yml` (“a few last GHCs”, ask on IRC/Matrix if unsure).
 5. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`.
 6. Update the list of `BOOTSTRAP_GHC_VERSIONS` in `Makefile` (to match what is in `.github/workflows/bootstrap.yaml`).
-7. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`.
+7. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
 
 #### 3.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
 
