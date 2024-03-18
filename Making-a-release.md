@@ -26,9 +26,9 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#changelogs)
 2. Deal with `hackage-security`. This is a three step process:
-    1. Bump the `Cabal-syntax` (and `Cabal`, if neede) dependency constraints in `hackage-security`'s cabal file ([example PR](https://github.com/haskell/hackage-security/pull/309)).
-    2. Test it locally by checking out the repo and building with the new Cabal-syntax.
-    3. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs.) and released.
+    1. Bump the `Cabal-syntax` (and `Cabal`, if neede) dependency constraints in `hackage-security`'s cabal file.
+    2. Test it locally by checking out `hackage-security` repo and building with the new Cabal-syntax (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive).
+    3. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
 3. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
 4. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch.
 5. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional!
