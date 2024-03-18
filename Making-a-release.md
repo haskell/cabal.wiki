@@ -25,8 +25,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
 0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#changelogs)
-2. Deal with `hackage-security`. A three step process:
-    1. Bump the `Cabal-syntax` dependency constraints in `hackage-security`'s cabal file.
+2. Deal with `hackage-security`. This is a three step process:
+    1. Bump the `Cabal-syntax` (and `Cabal`, if neede) dependency constraints in `hackage-security`'s cabal file.
     2. Test it locally by checking out the repo and building with the new Cabal-syntax.
     3. Open a PR with the relevant changes; this can be merged speedely (ask devs.) and released.
 3. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
