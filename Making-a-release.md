@@ -25,9 +25,9 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
 0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#changelogs)
+4. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional!
 2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
 3. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch.
-4. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional!
 5. Make sure that the current or upcoming GHC version was added to `supportedGHCVersions` in `Distribution.Simple.Program.GHC`
 6. Update `Language.Haskell.Extension` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any)
 7. Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
@@ -89,7 +89,7 @@ Regardless if that's a pre-release or release, check out to the release branch a
     * `Cabal/Makefile`
 3. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
 4. Update the list of GHC versions in `.github/workflows/validate.yml` (remember: five-year window support for GHC) and `.github/workflows/validate.yml` (“a few last GHCs”, ask on IRC/Matrix if unsure).
-5. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`.
+5. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`, if you haven't done already.
 6. Update the list of `BOOTSTRAP_GHC_VERSIONS` in `Makefile` (to match what is in `.github/workflows/bootstrap.yaml`).
 7. Deal with `hackage-security`. This is a four step process:
     1. Clone `hackage-security` repository.
