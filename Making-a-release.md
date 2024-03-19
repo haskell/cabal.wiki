@@ -25,20 +25,16 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
 0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#changelogs)
-2. Deal with `hackage-security`. This is a three step process:
-    1. Bump the `Cabal-syntax` (and `Cabal`, if neede) dependency constraints in `hackage-security`'s cabal file.
-    2. Test it locally by checking out `hackage-security` repo and building with the new Cabal-syntax (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive).
-    3. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
-3. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
-4. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch.
-5. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional!
-6. Make sure that the current or upcoming GHC version was added to `supportedGHCVersions` in `Distribution.Simple.Program.GHC`
-7. Update `Language.Haskell.Extension` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any)
-8. Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
-3. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#Uploading-cabal-and-cabal-syntax-on-hackage)
-4. Publish artifacts: See [Publishing the artifacts](#publishing-the-artifacts)
-5. Tweak things as needed, merge patches to fix regressions
-6. Re-upload the candidates on Hackage based on the latest tag, and publish them
+2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
+3. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch.
+4. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional!
+5. Make sure that the current or upcoming GHC version was added to `supportedGHCVersions` in `Distribution.Simple.Program.GHC`
+6. Update `Language.Haskell.Extension` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any)
+7. Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
+8. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#Uploading-cabal-and-cabal-syntax-on-hackage)
+9. Publish artifacts: See [Publishing the artifacts](#publishing-the-artifacts)
+10. Tweak things as needed, merge patches to fix regressions
+11. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
 
 ##### 2.1 After the release
@@ -91,6 +87,11 @@ Regardless if that's a pre-release or release, check out to the release branch a
     * `cabal-install/cabal-install.cabal`
     * `doc/conf.py`
     * `Cabal/Makefile`
+3. Deal with `hackage-security`. This is a three step process:
+    0. Clone `hackage-security` repository.
+    1. Bump `Cabal-syntax` (and `Cabal`, if needed) dependency constraints in `hackage-security`'s cabal files.
+    2. Test it locally by building `hackage-security` with the new Cabal-syntax (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive).
+    3. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
 3. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
 4. Update the list of GHC versions in `.github/workflows/validate.yml` (remember: five-year window support for GHC) and `.github/workflows/validate.yml` (“a few last GHCs”, ask on IRC/Matrix if unsure).
 5. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`.
