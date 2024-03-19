@@ -15,7 +15,7 @@ Here is the procedure to follow when updating the list:
 1. Add the new version in `LicenseListVersion`, in `./Cabal-syntax/src/Distribution/SPDX/LicenseListVersion.hs`
 1. Add the new version to the `licensesAll :: PerV` value in `./cabal-dev-scripts/src/GenSPDXExc.hs` and `./cabal-dev-scripts/src/GenSPDX.hs`.
 1. Generate the types from the template and new data
-    * Run `make Cabal-syntax/src/Distribution/SPDX/LicenseId.hs` (note: make sure that the script adds a `++ bulkOfLicenses` line is added in `Cabal-syntax/src/Distribution/SPDX/LicenseId.hs`. If it is so, erase this note, if it is not, add it yourself and file a bug.)
+    * Run `make Cabal-syntax/src/Distribution/SPDX/LicenseId.hs`
     * Run `make Cabal-syntax/src/Distribution/SPDX/LicenseExceptionId.hs `
 1. Add changelog entries
     * In `changelog.d`
