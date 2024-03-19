@@ -14,7 +14,6 @@ Here is the procedure to follow when updating the list:
     * Add a type parameter to the `PerV` data type
 1. Add the new version in `LicenseListVersion`, in `./Cabal-syntax/src/Distribution/SPDX/LicenseListVersion.hs`
 1. Add the new version to the `licensesAll :: PerV` value in `./cabal-dev-scripts/src/GenSPDXExc.hs` and `./cabal-dev-scripts/src/GenSPDX.hs`.
-1. Edit `Makefile` and add a the new version in `SPDX_LICENSE_VERSIONS`.
 1. Generate the types from the template and new data
     * Run `make Cabal-syntax/src/Distribution/SPDX/LicenseId.hs`
     * Run `make Cabal-syntax/src/Distribution/SPDX/LicenseExceptionId.hs `
