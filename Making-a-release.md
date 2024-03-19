@@ -87,16 +87,16 @@ Regardless if that's a pre-release or release, check out to the release branch a
     * `cabal-install/cabal-install.cabal`
     * `doc/conf.py`
     * `Cabal/Makefile`
-3. Deal with `hackage-security`. This is a three step process:
-    0. Clone `hackage-security` repository.
-    1. Bump `Cabal-syntax` (and `Cabal`, if needed) dependency constraints in `hackage-security`'s cabal files.
-    2. Test it locally by building `hackage-security` with the new Cabal-syntax (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive).
-    3. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
 3. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
 4. Update the list of GHC versions in `.github/workflows/validate.yml` (remember: five-year window support for GHC) and `.github/workflows/validate.yml` (“a few last GHCs”, ask on IRC/Matrix if unsure).
 5. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`.
 6. Update the list of `BOOTSTRAP_GHC_VERSIONS` in `Makefile` (to match what is in `.github/workflows/bootstrap.yaml`).
-7. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
+7. Deal with `hackage-security`. This is a three step process:
+    0. Clone `hackage-security` repository.
+    1. Bump `Cabal-syntax` (and `Cabal`, if needed) dependency constraints in `hackage-security`'s cabal files.
+    2. Test it locally by building `hackage-security` with the new Cabal-syntax (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive).
+    3. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
+8. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
 
 #### 3.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
 
