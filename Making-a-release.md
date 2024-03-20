@@ -29,7 +29,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
 3. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch.
 6. Update `Cabal-syntax/src/Language/Haskell/Extension.hs` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any)
-7. Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
+7. Update `setupMinCabalVersionConstraint` (in `cabal-install/src/Distribution/Client/ProjectPlanning.hs`)
 8. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#Uploading-cabal-and-cabal-syntax-on-hackage)
 9. Publish artifacts: See [Publishing the artifacts](#publishing-the-artifacts)
 10. Tweak things as needed, merge patches to fix regressions
