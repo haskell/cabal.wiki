@@ -90,11 +90,12 @@ Regardless if that's a pre-release or release, check out to the release branch a
 4. Update the list of GHC versions in `.github/workflows/validate.yml` (remember: five-year window support for GHC) and `.github/workflows/validate.yml` (“a few last GHCs”, ask on IRC/Matrix if unsure).
 5. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`, if you haven't done already.
 6. Update the list of `BOOTSTRAP_GHC_VERSIONS` in `Makefile` (to match what is in `.github/workflows/bootstrap.yaml`).
-7. Deal with `hackage-security`. This is a four step process:
+7. Deal with `hackage-security`. This is a five step process:
     1. Clone `hackage-security` repository.
     2. Bump `Cabal-syntax` (and `Cabal`, if needed) dependency constraints in `hackage-security`'s cabal files.
     3. Test it locally by building `hackage-security` with the new Cabal-syntax (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive).
     4. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
+    5. Wait for the release on Hackage and then update `index-state:` in `cabal.project.release`. 
 8. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
 
 #### 3.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
