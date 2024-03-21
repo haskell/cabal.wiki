@@ -22,7 +22,6 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 ### 2 Making a major release
 
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
-0. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.project.release and any other files that fix the index state and ask for volunteers to handle the fallout, if any.
 0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#changelogs)
 4. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional!
@@ -96,7 +95,8 @@ Regardless if that's a pre-release or release, check out to the release branch a
     3. Test it locally by building `hackage-security` with the new Cabal-syntax (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive).
     4. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
     5. Wait for the release on Hackage and then update `index-state:` in `cabal.project.release`. 
-8. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
+8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.project.release and any other files that fix the index state and ask for volunteers to handle the fallout, if any.
+9. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
 
 #### 3.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
 
