@@ -95,7 +95,7 @@ Regardless if that's a pre-release or release, check out to the release branch a
     3. Test it locally by building `hackage-security` with the new Cabal-syntax (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive).
     4. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
     5. Wait for the release on Hackage and then update `index-state:` in `cabal.project.release`. 
-8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.project.release and any other files that fix the index state and ask for volunteers to handle the fallout, if any.
+8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.project.release and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
 9. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
 
 #### 3.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
