@@ -1,4 +1,6 @@
-Cabal uses the SPDX License list, and automatically generates the appropriate data types from the official JSON data provided by the Linux Foundation. 
+Cabal uses the SPDX License list, and automatically generates the appropriate data types from the official JSON data provided by the Linux Foundation.
+
+Do this on `master`, then backport to release branch.
 
 Here is the procedure to follow when updating the list:
 
