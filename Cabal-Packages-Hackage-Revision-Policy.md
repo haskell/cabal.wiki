@@ -30,6 +30,6 @@ iii. For really old versions or when the release branch is out of sync with Hack
 Related tools and discussions
 ----------------
 
-* TODO: there is a tool similar to the following but for a cabal: https://github.com/haskell/ghcup-metadata/blob/develop/.github/workflows/bindists.yaml
+* a CI tool for forcing revisions: https://github.com/haskell/cabal/blob/master/CONTRIBUTING.md#hackage-revisions
 
 * https://github.com/haskell/cabal/issues/9552
