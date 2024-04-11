@@ -10,11 +10,11 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 #### A.1 Before the release
 
-0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
-1. Changelog generation: See [CHANGELOGS](#changelogs)
-2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
-3. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#34-uploading-cabal-and-cabal-syntax-on-hackage)
-4. Publish artifacts: See [Publishing the artifacts](#35-publishing-the-artifacts)
+0. Pre-flight Checks: See [Preflight checks](#c1-preflight-checks)
+1. Changelog generation: See [CHANGELOGS](#c2-changelogs)
+2. Bump version numbers: See [Bumping version numbers](#c3- bumping-version-numbers)
+3. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#c4-uploading-cabal-and-cabal-syntax-on-hackage)
+4. Publish artifacts: See [Publishing the artifacts](#c5-publishing-the-artifacts)
 5. Tweak things as needed, merge patches to fix regressions
 6. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
@@ -31,15 +31,15 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 ##### B.1 Before the release
 
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
-0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
-1. Changelog generation: See [CHANGELOGS](#changelogs)
+0. Pre-flight Checks: See [Preflight checks](#c1-preflight-checks)
+1. Changelog generation: See [CHANGELOGS](#c2-changelogs)
 4. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional!
-2. Bump version numbers: See [Bumping version numbers](#bumping-version-numbers)
+2. Bump version numbers: See [Bumping version numbers](#c3-bumping-version-numbers)
 3. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch
 6. Update `Cabal-syntax/src/Language/Haskell/Extension.hs` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any) (on `master`, then backport)
 7. Update `setupMinCabalVersionConstraint` (in `cabal-install/src/Distribution/Client/ProjectPlanning.hs`) (on `master`, then backport)
-8. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#Uploading-cabal-and-cabal-syntax-on-hackage)
-9. Publish artifacts: See [Publishing the artifacts](#publishing-the-artifacts)
+8. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#c4-uploading-cabal-and-cabal-syntax-on-hackage)
+9. Publish artifacts: See [Publishing the artifacts](#c5-publishing-the-artifacts)
 10. Tweak things as needed, merge patches to fix regressions
 11. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
@@ -55,7 +55,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 ### C Common steps
 
-#### 1 Preflight checks
+#### C.1 Preflight checks
 
 1. Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range: We assure a period of 5 years. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
 
@@ -65,7 +65,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 4. Commit the changes to `master`, then backport them to the release branch. You may also want to backport to still-supported branches. (e.g. if we are releasing `3.12`, we will commit to `master`, backport to `3.12` *and* backport to `3.10`.)
 
-#### 3.2 CHANGELOGs  
+#### C.2 CHANGELOGs  
 
   1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
   2. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
@@ -85,7 +85,7 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 
 Regardless if that's a pre-release or release, check out to the release branch and remove all the tiny changelog files from `changelog.d/` ( if it's a pre-release, its changelog is going to be included in the next major version's changelog, so the tiny changelogs are not needed); forward-port this PR to master branch so that the same files are removed on master branch
 
-#### 3 Bumping version numbers
+#### C.3 Bumping version numbers
 
 1. Create a PR that targets the branch you're releasing (not `master`)
 2. Change the `version` fields in:
@@ -108,7 +108,7 @@ Regardless if that's a pre-release or release, check out to the release branch a
 8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.project.release and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
 9. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
 
-#### 4 Uploading `Cabal` and `Cabal-syntax` on Hackage
+#### C.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
 
 1. cabal sdist
 1. upload candidate for Cabal-syntax and Cabal
@@ -117,7 +117,7 @@ Regardless if that's a pre-release or release, check out to the release branch a
 1. post the candidate to #hackage and get feedback
 1. verify that the link to release notes inside changelog on Hackage works
 
-#### 5 Publishing the artifacts
+#### C.5 Publishing the artifacts
 1. Make tags:
 
 ```bash
