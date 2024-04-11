@@ -2,11 +2,13 @@ _☞ N.B: in the next major release (3.14) you will probably have an additional 
  
 ## Release checklist
 
-Pick one of section 1 or 2 below depending on what kind of release you're making. Either section will call out to section 3 for common steps. You don't need to go over section 3 separately.
+Pick one of section A or B below depending on what kind of release you're making. Either section will call out to section C for common steps. You don't need to go over section C separately.
 
-### 1 Making a minor or patch release
+### A Making a minor or patch release
 
 These releases should be mainly composed of bugfix backports from `master`. The API exposed by the libraries must not change in a breaking way for current consumers. The `cabal` file format (syntax & grammar) must not change at all.
+
+#### A.1 Before the release
 
 0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#changelogs)
@@ -16,14 +18,17 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 5. Tweak things as needed, merge patches to fix regressions
 6. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
-#### 1.1 After the release
+#### A.2 After the release
+
 1. prepare a list of contributors for the release, e.g., `git log --use-mailmap --pretty=format:%an Cabal-v3.6.1.0...Cabal-v3.8.1.0 | sort -u` and don't forget to mention "reviewers, QA testers, devops and others"
 2. advertise on discourse, haskell-cafe and cabal-devel (how to install using ghcup (ghcup install cabal --url https://downloads.haskell.org/~cabal/cabal-install-3.8.1.0-rc1/cabal-install-3.8.1.0-x86_64-linux-deb10.tar.xz 3.8.1.0), changelogs, how great our community is and how we love and cherish collaborators, known important bugs and that if anybody is keen to see a particular bug go before 3.8.1.0, the window is now very narrow but we will try to help the interested person squash the bug)
 3. ask kind souls to cross-post to Discord, cabal-devel mailing list, Twitter, Reddit, LinkedIn, copy the links to #hackage so that others can upvote
 4. Move the tickets that haven't made it to the release to the next one.
 5. party :partying_face: 
 
-### 2 Making a major release
+### B Making a major release
+
+##### B.1 Before the release
 
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
 0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
@@ -38,8 +43,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 10. Tweak things as needed, merge patches to fix regressions
 11. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
+##### B.2 After the release
 
-##### 2.1 After the release
 0. Re-run `make bootstrap-jsons` and submit a PR to `master`.
 1. Move the tickets that haven't made it to the release to the next one.
 2. Bump the versions again, this time on `master`, to the next __odd__ version (`3.11` -> `3.13`).
@@ -48,9 +53,9 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 5. ask kind souls to cross-post to Discord, cabal-devel mailing list, Twitter, Reddit, LinkedIn, copy the links to #hackage so that others can upvote
 6. party :partying_face: 
 
-### 3 Common steps
+### C Common steps
 
-#### 3.1 Preflight checks
+#### C.1 Preflight checks
 
 1. Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range: We assure a period of 5 years. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
 
@@ -79,7 +84,7 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 
 Regardless if that's a pre-release or release, check out to the release branch and remove all the tiny changelog files from `changelog.d/` ( if it's a pre-release, its changelog is going to be included in the next major version's changelog, so the tiny changelogs are not needed); forward-port this PR to master branch so that the same files are removed on master branch
 
-#### 3.3 Bumping version numbers
+#### C.3 Bumping version numbers
 
 1. Create a PR that targets the branch you're releasing (not `master`)
 2. Change the `version` fields in:
@@ -102,7 +107,7 @@ Regardless if that's a pre-release or release, check out to the release branch a
 8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.project.release and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
 9. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
 
-#### 3.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
+#### C.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
 
 1. cabal sdist
 1. upload candidate for Cabal-syntax and Cabal
@@ -111,7 +116,7 @@ Regardless if that's a pre-release or release, check out to the release branch a
 1. post the candidate to #hackage and get feedback
 1. verify that the link to release notes inside changelog on Hackage works
 
-#### 3.5 Publishing the artifacts
+#### C.5 Publishing the artifacts
 1. Make tags:
 
 ```bash
