@@ -12,7 +12,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 0. Pre-flight Checks: See [Preflight checks](#c1-preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#c2-changelogs)
-2. Bump version numbers: See [Bumping version numbers](#c3- bumping-version-numbers)
+2. Bump version numbers: See [Bumping version numbers](#c3-bumping-version-numbers)
 3. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#c4-uploading-cabal-and-cabal-syntax-on-hackage)
 4. Publish artifacts: See [Publishing the artifacts](#c5-publishing-the-artifacts)
 5. Tweak things as needed, merge patches to fix regressions
