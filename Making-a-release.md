@@ -2,7 +2,7 @@ _☞ N.B: in the next major release (3.14) you will probably have an additional 
  
 ## Release checklist
 
-### 1 Making a minor or patch release
+### A Making a minor or patch release
 
 These releases should be mainly composed of bugfix backports from `master`. The API exposed by the libraries must not change in a breaking way for current consumers. The `cabal` file format (syntax & grammar) must not change at all.
 
@@ -21,7 +21,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 4. Move the tickets that haven't made it to the release to the next one.
 5. party :partying_face: 
 
-### 2 Making a major release
+### B Making a major release
 
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
 0. Pre-flight Checks: See [Preflight checks](#preflight-checks)
