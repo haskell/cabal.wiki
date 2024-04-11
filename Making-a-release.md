@@ -55,7 +55,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 ### C Common steps
 
-#### C.1 Preflight checks
+#### 1 Preflight checks
 
 1. Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range: We assure a period of 5 years. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
 
@@ -65,7 +65,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 4. Commit the changes to `master`, then backport them to the release branch. You may also want to backport to still-supported branches. (e.g. if we are releasing `3.12`, we will commit to `master`, backport to `3.12` *and* backport to `3.10`.)
 
-#### 3.2 CHANGELOGS:
+#### 3.2 CHANGELOGs  
+
   1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
   2. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
   3. Run: 
@@ -84,7 +85,7 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 
 Regardless if that's a pre-release or release, check out to the release branch and remove all the tiny changelog files from `changelog.d/` ( if it's a pre-release, its changelog is going to be included in the next major version's changelog, so the tiny changelogs are not needed); forward-port this PR to master branch so that the same files are removed on master branch
 
-#### C.3 Bumping version numbers
+#### 3 Bumping version numbers
 
 1. Create a PR that targets the branch you're releasing (not `master`)
 2. Change the `version` fields in:
@@ -107,7 +108,7 @@ Regardless if that's a pre-release or release, check out to the release branch a
 8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.project.release and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
 9. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
 
-#### C.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
+#### 4 Uploading `Cabal` and `Cabal-syntax` on Hackage
 
 1. cabal sdist
 1. upload candidate for Cabal-syntax and Cabal
@@ -116,7 +117,7 @@ Regardless if that's a pre-release or release, check out to the release branch a
 1. post the candidate to #hackage and get feedback
 1. verify that the link to release notes inside changelog on Hackage works
 
-#### C.5 Publishing the artifacts
+#### 5 Publishing the artifacts
 1. Make tags:
 
 ```bash
