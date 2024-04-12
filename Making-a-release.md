@@ -35,6 +35,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 1. Changelog generation: See [CHANGELOGS](#c2-changelogs)
 4. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional!
 2. Bump version numbers: See [Bumping version numbers](#c3-bumping-version-numbers)
+2. Bump the versions again, this time on `master`, to the next __odd__ version (`3.11` -> `3.13`).
 3. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch
 6. Update `Cabal-syntax/src/Language/Haskell/Extension.hs` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any) (on `master`, then backport)
 7. Update `setupMinCabalVersionConstraint` (in `cabal-install/src/Distribution/Client/ProjectPlanning.hs`) (on `master`, then backport)
@@ -47,7 +48,6 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 0. Re-run `make bootstrap-jsons` and submit a PR to `master`.
 1. Move the tickets that haven't made it to the release to the next one.
-2. Bump the versions again, this time on `master`, to the next __odd__ version (`3.11` -> `3.13`).
 3. prepare a list of contributors for the release, e.g., `git log --use-mailmap --pretty=format:%an Cabal-v3.6.1.0...Cabal-v3.8.1.0 | sort -u` and don't forget to mention "reviewers, QA testers, devops and others"
 4. advertise on discourse, haskell-cafe and cabal-devel (how to install using ghcup (ghcup install cabal --url https://downloads.haskell.org/~cabal/cabal-install-3.8.1.0-rc1/cabal-install-3.8.1.0-x86_64-linux-deb10.tar.xz 3.8.1.0), changelogs, how great our community is and how we love and cherish collaborators, known important bugs and that if anybody is keen to see a particular bug go before 3.8.1.0, the window is now very narrow but we will try to help the interested person squash the bug)
 5. ask kind souls to cross-post to Discord, cabal-devel mailing list, Twitter, Reddit, LinkedIn, copy the links to #hackage so that others can upvote
