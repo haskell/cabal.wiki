@@ -15,8 +15,9 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 2. Bump version numbers: See [Bumping version numbers](#c3-bumping-version-numbers)
 3. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#c4-uploading-cabal-and-cabal-syntax-on-hackage)
 4. Publish artifacts: See [Publishing the artifacts](#c5-publishing-the-artifacts)
-5. Tweak things as needed, merge patches to fix regressions
-6. Re-upload the candidates on Hackage based on the latest tag, and publish them
+5. Publish everything else: see [Publishing everything else](#c6-publishing-everything-else)
+6. Tweak things as needed, merge patches to fix regressions
+7. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
 #### A.2 After the release
 
@@ -41,8 +42,9 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 7. Update `setupMinCabalVersionConstraint` (in `cabal-install/src/Distribution/Client/ProjectPlanning.hs`) (on `master`, then backport)
 8. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#c4-uploading-cabal-and-cabal-syntax-on-hackage)
 9. Publish artifacts: See [Publishing the artifacts](#c5-publishing-the-artifacts)
-10. Tweak things as needed, merge patches to fix regressions
-11. Re-upload the candidates on Hackage based on the latest tag, and publish them
+10. Publish everything else: see [Publishing everything else](#c6-publishing-everything-else)
+11. Tweak things as needed, merge patches to fix regressions
+12. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
 ##### B.2 After the release
 
@@ -118,6 +120,9 @@ Regardless if that's a pre-release or release, check out to the release branch a
 1. verify that the link to release notes inside changelog on Hackage works
 
 #### C.5 Publishing the artifacts
+
+The goal is to tag the source, build binary artifacts from them and sign and publish both the artifacts and the tagged source code.
+
 1. Make tags:
 
 ```bash
@@ -138,6 +143,10 @@ git tag -s -u <your PGP key ID> cabal-install-solver-vxxxx
 1. prod the CDN via `curl -X PURGE http://downloads.haskell.org/~cabal/` (and/or check at https://downloads.haskell.org/~cabal/?foo) (TODO: both seem to have stopped working in some cases)
 1. If the tarballs have been mistakenly uploaded and you need to replace them, be sure to run PURGE on the exact paths.
 1. update the -latest symbolic links on the downloads site
+1. wait (sometimes hours) until CDN kicks in and verify at https://www.haskell.org/cabal/download.html that it looks fine and new links work
+
+#### C.6 Publishing everything else
+
 1. create a ghcup PR to include the new cabal release, such as https://github.com/haskell/ghcup-metadata/pull/28
 1. add a new version to https://readthedocs.org/dashboard/cabal/edit/, and add a hacky tag, such as 3.8.1+0, to update the `stable` version of docs (our normal tags are not legal for them)
 1. make a minimalist github release (not for pre-releases)
@@ -146,7 +155,7 @@ git tag -s -u <your PGP key ID> cabal-install-solver-vxxxx
 1. cd cabal
 1. put download.html
 1. exit
-1. wait (sometimes hours) until CDN kicks in and verify at https://www.haskell.org/cabal/download.html that it looks fine and new links work
+
 
 ---
 
