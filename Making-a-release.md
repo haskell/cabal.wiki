@@ -61,9 +61,9 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 1. Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range, which extends to 5 years back. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
 
-2. Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver`
+2. Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver` and fix as needed.
 
-3. Run `cabal outdated` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver`
+3. Run `cabal outdated` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver` and update as needed.
 
 4. Commit the changes to `master`, then backport them to the release branch. You may also want to backport to still-supported branches. (e.g. if we are releasing `3.12`, we will commit to `master`, backport to `3.12` *and* backport to `3.10`.)
 
