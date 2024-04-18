@@ -57,7 +57,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 #### C.1 Preflight checks
 
-The goal is to create or backport all needed PRs in this step so that the list of PRs is finalised before changelog generation and so no PRs are missed in the changelog. CI (github and gitlab) PRs are exempt, since they emerge from much later steps to do with binary builds, but it's fine, because they are not recorded in the changelog.
+The goal is to create or backport all needed PRs in this step so that the list of PRs is finalized before changelog generation and so no PRs are missed in the changelog. CI (github and gitlab) PRs are exempt since they emerge from much later steps to do with binary builds, but it's fine because they are not recorded in the changelog.
 
 1. Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range, which extends to 5 years back. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
 
@@ -69,7 +69,7 @@ The goal is to create or backport all needed PRs in this step so that the list o
 
 #### C.2 CHANGELOGs  
 
-One of the goals of manually editing the changelogs is to manage the duplication of entries between the Cabal and cabal-install packages. The intention is that changes that substantially affect both the library API and the behaviour of cabal-install shall be reported in both packages, e.g., because some users read only one of the changelogs. The decision whether to keep the duplication is left to the editor's best judgement in gray area cases, e.g., if the API change is minor or a bug fix or, OTOH, if the cabal-install behaviour is barely changed or only fixed in a minor way. 
+One challenge with changelogs is to manage the duplication of entries between the Cabal and cabal-install packages. Changes that substantially affect both the library API and the behavior of `cabal-install` shall be reported in both packages, e.g., because some users read only one of the changelogs. On the other hand, if the API change is minor (e.g., a bug fix) or if the cabal-install behavior is barely changed, then no duplication is necessary.
 
   1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
   1. Switch to the release branch.
@@ -88,7 +88,7 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
   1. Manually deduplicate entries in the files if needed
   1. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
 
-Regardless if that's a pre-release or release, check out to the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog is going to be included in the next major version's changelog, so the tiny changelogs are not needed any more. Forward-porting this PR to master branch ensures the same files are removed on master branch.
+Regardless if that's a pre-release or release, check out the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more. Forward-porting this PR to the `master` branch ensures the same files are removed on `master`.
 
 #### C.3 Bumping version numbers
 
