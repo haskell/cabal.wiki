@@ -59,6 +59,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 #### C.1 Preflight checks
 
+The goal is to create or backport all needed PRs in this step so that the list of PRs is finalised before changelog generation and so no PRs are missed in the changelog. CI (github and gitlab) PRs are exempt, since they emerge from much later steps to do with binary builds, but it's fine, because they are not recorded in the changelog.
+
 1. Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range, which extends to 5 years back. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
 
 2. Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver` and fix as needed.
@@ -70,8 +72,9 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 #### C.2 CHANGELOGs  
 
   1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
-  2. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
-  3. Run: 
+  1. Switch to the release branch.
+  1. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
+  1. Run: 
 ```bash
 # For now, put Cabal-syntax and cabal-install-solver PR changelogs items into Cabal and cabal-install changelogs:
 $ changelog-d --long --package Cabal --prlog 3.10.3.0.prlog >> Cabal.changes
@@ -82,8 +85,8 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
  (it seems the git log does not affect which PRs are included and is only used to generate warnings, which is why changelogs need to be generated on the release branch, where the tiny files in `changelog.d/` exactly match what's being released)
 
   5. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
-  6. Manually deduplicate entries in the files if needed
-  7. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
+  1. Manually deduplicate entries in the files if needed
+  1. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
 
 Regardless if that's a pre-release or release, check out to the release branch and remove all the tiny changelog files from `changelog.d/` ( if it's a pre-release, its changelog is going to be included in the next major version's changelog, so the tiny changelogs are not needed); forward-port this PR to master branch so that the same files are removed on master branch
 
