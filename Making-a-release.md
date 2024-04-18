@@ -30,19 +30,19 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 ##### B.1 Before the release
 
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
-0. Pre-flight Checks: See [Preflight checks](#c1-preflight-checks)
-1. Changelog generation: See [CHANGELOGS](#c2-changelogs)
-4. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional!
-2. Bump version numbers: See [Bumping version numbers](#c3-bumping-version-numbers)
-2. Bump the versions again, this time on `master`, to the next __odd__ version (`3.11` -> `3.13`).
-3. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch
-6. Update `Cabal-syntax/src/Language/Haskell/Extension.hs` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any) (on `master`, then backport)
-7. Update `setupMinCabalVersionConstraint` (in `cabal-install/src/Distribution/Client/ProjectPlanning.hs`) (on `master`, then backport)
-8. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#c4-uploading-cabal-and-cabal-syntax-on-hackage)
-9. Publish artifacts: See [Publishing the artifacts](#c5-publishing-the-artifacts)
-10. Publish everything else: See [Publishing everything else](#c6-publishing-everything-else)
-11. Tweak things as needed, merge patches to fix regressions
-12. Re-upload the candidates on Hackage based on the latest tag, and publish them
+1. Pre-flight Checks: See [Preflight checks](#c1-preflight-checks)
+2. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional!
+3. Changelog generation: See [CHANGELOGS](#c2-changelogs)
+4. Bump version numbers: See [Bumping version numbers](#c3-bumping-version-numbers)
+1. Bump the versions again, this time on `master`, to the next __odd__ version (`3.11` -> `3.13`).
+1. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch
+1. Update `Cabal-syntax/src/Language/Haskell/Extension.hs` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any) (on `master`, then backport)
+1. Update `setupMinCabalVersionConstraint` (in `cabal-install/src/Distribution/Client/ProjectPlanning.hs`) (on `master`, then backport)
+1. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#c4-uploading-cabal-and-cabal-syntax-on-hackage)
+1. Publish artifacts: See [Publishing the artifacts](#c5-publishing-the-artifacts)
+1. Publish everything else: See [Publishing everything else](#c6-publishing-everything-else)
+1. Tweak things as needed, merge patches to fix regressions
+1. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
 ##### B.2 After the release
 
