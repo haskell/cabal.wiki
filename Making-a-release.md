@@ -1,5 +1,3 @@
-_☞ N.B: in the next major release (3.14) you will probably have an additional “update licences” `changelog.d` file. This is due to me having merged new SPDX info on 3.12 and then forward ported to master. Ignore that specific changelog and then remove this warning. 2024/04/10 —FA_
- 
 ## Release checklist
 
 Pick one of section A or B below depending on what kind of release you're making. Either section will call out to section C for common steps. You don't need to go over section C separately.
