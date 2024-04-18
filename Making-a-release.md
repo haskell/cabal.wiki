@@ -69,7 +69,7 @@ The goal is to create or backport all needed PRs in this step so that the list o
 
 #### C.2 CHANGELOGs  
 
-One challenge with changelogs is to manage the duplication of entries between the Cabal and cabal-install packages. Changes that substantially affect both the library API and the behavior of `cabal-install` shall be reported in both packages, e.g., because some users read only one of the changelogs. On the other hand, if the API change is minor (e.g., a bug fix) or if the cabal-install behavior is barely changed, then no duplication is necessary. Use your best judgment.
+One challenge with changelogs is to manage the duplication of entries between the Cabal and cabal-install packages. Changes that substantially affect both the library API and the behavior of `cabal-install` shall be reported in both packages, e.g., because some users read only one of the changelogs. On the other hand, if the Cabal change is minor and doesn't alter the API or if the cabal-install behavior is barely changed, then no duplication is necessary. Use your best judgment.
 
   1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
   1. Switch to the release branch.
