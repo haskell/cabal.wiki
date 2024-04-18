@@ -69,6 +69,8 @@ The goal is to create or backport all needed PRs in this step so that the list o
 
 #### C.2 CHANGELOGs  
 
+One of the goals of manually editing the changelogs is to manage the duplication of entries between the Cabal and cabal-install packages. The intention is that changes that substantially affect both the library API and the behaviour of cabal-install shall be reported in both packages, e.g., because some users read only one of the changelogs. The decision whether to keep the duplication is left to the editor's best judgement in gray area cases, e.g., if the API change is minor or a bug fix or, OTOH, if the cabal-install behaviour is barely changed or only fixed in a minor way. 
+
   1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
   1. Switch to the release branch.
   1. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
