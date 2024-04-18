@@ -101,7 +101,7 @@ Regardless if that's a pre-release or release, check out the release branch and 
     * `doc/conf.py`
     * `Cabal/Makefile`
 3. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
-4. Update the list of GHC versions in `.github/workflows/validate.yml` (remember: five-year window support for GHC) and `.github/workflows/bootstrap.yml` (“a few last GHCs”, ask on IRC/Matrix if unsure).
+4. Update the lists of GHC versions in `.github/workflows/validate.yml` (remember: five-year support window for GHC) and `.github/workflows/bootstrap.yml` (a few last GHCs suffice, ask on IRC/Matrix if unsure).
 5. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`, if you haven't done already.
 6. Update the list of `BOOTSTRAP_GHC_VERSIONS` in `Makefile` (to match what is in `.github/workflows/bootstrap.yaml`).
 7. Deal with `hackage-security`. This is a five step process:
