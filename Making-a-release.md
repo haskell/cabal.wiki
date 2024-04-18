@@ -4,7 +4,7 @@ _☞ N.B: in the next major release (3.14) you will probably have an additional 
 
 Pick one of section A or B below depending on what kind of release you're making. Either section will call out to section C for common steps. You don't need to go over section C separately.
 
-### A Making a minor or patch release
+### A Making a minor or patch release (AKA major-not-forcing release)
 
 These releases should be mainly composed of bugfix backports from `master`. The API exposed by the libraries must not change in a breaking way for current consumers. The `cabal` file format (syntax & grammar) must not change at all.
 
@@ -27,7 +27,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 4. Move the tickets that haven't made it to the release to the next one.
 5. party :partying_face: 
 
-### B Making a major release
+### B Making a major release (AKA major-forcing release)
 
 ##### B.1 Before the release
 
