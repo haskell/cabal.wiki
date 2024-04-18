@@ -88,7 +88,7 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
   1. Manually deduplicate entries in the files if needed
   1. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
 
-Regardless if that's a pre-release or release, check out to the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog is going to be included in the next major version's changelog, so the tiny changelogs are not needed any more. Forward-port this PR to master branch so that the same files are removed on master branch.
+Regardless if that's a pre-release or release, check out to the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog is going to be included in the next major version's changelog, so the tiny changelogs are not needed any more. Forward-porting this PR to master branch ensures the same files are removed on master branch.
 
 #### C.3 Bumping version numbers
 
