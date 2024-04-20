@@ -186,22 +186,6 @@ All below this line is outdated, but should be scavenged for creating a new rele
 
 ---
 
-
-# The last content of https://github.com/haskell/cabal/blob/master/release-checklist.md
-
-## For major release
-
-- Add new SPDX License list data (warning: this is a breaking PVP change, so should be done on major versions only!)
-
-## For release for new GHC version:
-
-- Update GHC flags in `normaliseGhcArgs`, and add the GHC version to
-  `supportedGHCVersions` (`Distribution.Simple.Program.GHC`)
-- Update `Language.Haskell.Extension` list, if there are new GHC extensions (compare with `ghc --supported-languages` to determine if there are any)
-- Update `setupMinCabalVersionConstraint` (in `Distribution.Client.ProjectPlanning`)
-- Update `Cabal.Distribution.Simple.GHC` to include new GHC version
-
-
 # The last content of https://github.com/haskell/cabal/wiki/Making-a-release
 
 ## Pre-work
