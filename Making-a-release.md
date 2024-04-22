@@ -31,7 +31,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
 1. Pre-flight Checks: See [Preflight checks](#c1-preflight-checks)
-2. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional! (TODO: I forgot what we meant here: once a year should be enough, right? But "it's not optional" in the sense this must be done in a major release instead of a patch release, right? If that's correct, let's edit.) 
+2. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional! (It is constantly changing as new licenses are added, and if we don't keep up we will get bug reports for unsupported licenses.) 
 3. Changelog generation: See [CHANGELOGS](#c2-changelogs)
 4. Bump version numbers: See [Bumping version numbers](#c3-bumping-version-numbers)
 1. Bump the versions again, this time on `master`, to the next __odd__ version (`3.11` -> `3.13`).
