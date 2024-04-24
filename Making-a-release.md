@@ -116,7 +116,7 @@ Regardless if that's a pre-release or release, check out the release branch and 
 
 1. cabal sdist
 1. upload candidate for Cabal-syntax and Cabal
-1. verify that haddocks build for all the packages and that they look good; perhaps upload them to candidates for others to have a look
+1. verify that haddocks build for all the packages and that they look good; perhaps upload them to candidates for others to have a look (`cabal haddock --haddock-for-hackage …` and then `cabal upload --documentation …`)
 1. check the resulting Hackage page
 1. post the candidate to #hackage and get feedback
 1. verify that the link to release notes inside changelog on Hackage works
