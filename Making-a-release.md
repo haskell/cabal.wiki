@@ -127,14 +127,16 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 
 1. Make tags:
 
-```bash
-# --sign uses the default e-mail address’ key in your keyring.
-# Use --local-user=<key-id> if you want to pick another key. 
-git tag --sign Cabal-vxxxx
-git tag --sign Cabal-syntax-vxxxx
-git tag --sign cabal-install-vxxxx
-git tag --sign cabal-install-solver-vxxxx
-```
+    Switch to release branch and
+
+    ```bash
+    # --sign uses the default e-mail address’ key in your keyring.
+    # Use --local-user=<key-id> if you want to pick another key. 
+    git tag --sign Cabal-vxxxx
+    git tag --sign Cabal-syntax-vxxxx
+    git tag --sign cabal-install-vxxxx
+    git tag --sign cabal-install-solver-vxxxx
+    ```
 
 2. git push upstream --tags
 1. wait 30min for Gitlab to synchronise, and start the CI at https://gitlab.haskell.org/haskell/cabal/-/pipelines/new. Pick the appropriate branch, and then wait for the process to completee. For each job, go to their artifacts section, click Browse, then `out/`.
