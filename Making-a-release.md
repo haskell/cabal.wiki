@@ -128,10 +128,10 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 1. Make tags:
 
 ```bash
-git tag -s -u <your PGP key ID> Cabal-vxxxx
-git tag -s -u <your PGP key ID> Cabal-syntax-vxxxx
-git tag -s -u <your PGP key ID> cabal-install-vxxxx
-git tag -s -u <your PGP key ID> cabal-install-solver-vxxxx
+git tag --sign --local-user <your PGP key ID> Cabal-vxxxx
+git tag --sign --local-user <your PGP key ID> Cabal-syntax-vxxxx
+git tag --sign --local-user <your PGP key ID> cabal-install-vxxxx
+git tag --sign --local-user <your PGP key ID> cabal-install-solver-vxxxx
 ```
 
 2. git push upstream --tags
