@@ -159,7 +159,13 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 #### C.6 Publishing everything else
 
 1. create a ghcup PR to include the new cabal release, such as https://github.com/haskell/ghcup-metadata/pull/28
-1. add a new version to https://readthedocs.org/dashboard/cabal/edit/, and add a hacky tag, such as 3.8.1+0, to update the `stable` version of docs (our normal tags are not legal for them)
+1. add a new version to readthedocs
+
+    1. first [activate the relevant tag](https://readthedocs.org/projects/cabal/versions/)
+    2. and then [run the build](https://readthedocs.org/projects/cabal/)
+
+   (april 2024: there was this note in the previous “Making a release” document: “[…] and add a hacky tag, such as 3.8.1+0, to update the `stable` version of docs (our normal tags are not legal for them)”. I have no idea what it means —FA)
+
 1. make a minimalist github release (not for pre-releases)
 1. create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
 1. cd cabal-website; `sftp cabal-site@webhost.haskell.org`
