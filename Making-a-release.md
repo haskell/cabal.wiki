@@ -40,7 +40,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 1. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#c4-uploading-cabal-and-cabal-syntax-on-hackage)
 1. Publish artifacts: See [Publishing the artifacts](#c5-publishing-the-artifacts)
 1. Publish everything else: See [Publishing everything else](#c6-publishing-everything-else)
-1. Tweak things as needed, look for new issues labeled "regression in ...", merge patches that fix regressions
+1. Tweak things as needed, look for new issues labelled "regression in ...", merge patches that fix regressions
 1. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
 ##### B.2 After the release
