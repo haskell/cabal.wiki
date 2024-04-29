@@ -60,6 +60,9 @@ The goal is to create or backport all needed PRs in this step so that the list o
 
 1. Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range, which extends to 5 years back. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
 
+2. `cabal` has a five-year support window for GHC. Check the [GHC/base table](https://wiki.haskell.org/Base_package), bump `base` lower bound
+   accordingly in all packages, write a changelog file that states we drop support for `GHC x.y`.
+
 2. Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver` and fix as needed.
 
 3. Run `cabal outdated` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver` and update as needed.
@@ -87,7 +90,9 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
   1. Manually deduplicate entries in the files if needed
   1. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
 
-Regardless if that's a pre-release or release, check out the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more. Forward-porting this PR to the `master` branch ensures the same files are removed on `master`.
+Regardless if that's a pre-release or release, check out the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more.
+
+Forward-porting this PR to the `master` branch ensures the same files are removed on `master`.
 
 #### C.3 Bumping version numbers
 
