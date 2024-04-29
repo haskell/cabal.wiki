@@ -60,9 +60,6 @@ The goal is to create or backport all needed PRs in this step so that the list o
 
 1. Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range, which extends to 5 years back. Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago.
 
-2. `cabal` has a five-year support window for GHC. Check the [GHC/base table](https://wiki.haskell.org/Base_package), bump `base` lower bound
-   accordingly in all packages, write a changelog file that states we drop support for `GHC x.y`.
-
 2. Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver` and fix as needed.
 
 3. Run `cabal outdated` in `./Cabal`, `./cabal-install`, `./Cabal-syntax` and `./cabal-install-solver` and update as needed.
