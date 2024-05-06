@@ -45,7 +45,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 ##### B.2 After the release
 
-0. Re-run `make bootstrap-jsons` and submit a PR to `master`.
+0. Re-run `make bootstrap-jsons` and submit a PR to `master`, if the plans are not up to date (e.g., because package bounds have not been bumped soon enough or there were technical difficulties).
 1. Move the tickets that haven't made it to the release to the next one.
 3. prepare a list of contributors for the release, e.g., `git log --use-mailmap --pretty=format:%an Cabal-v3.6.1.0...Cabal-v3.8.1.0 | sort -u` and don't forget to mention "reviewers, QA testers, devops and others"
 4. advertise on discourse, haskell-cafe and cabal-devel (how to install using ghcup (ghcup install cabal --url https://downloads.haskell.org/~cabal/cabal-install-3.8.1.0-rc1/cabal-install-3.8.1.0-x86_64-linux-deb10.tar.xz 3.8.1.0), changelogs, how great our community is and how we love and cherish collaborators, known important bugs and that if anybody is keen to see a particular bug go before 3.8.1.0, the window is now very narrow but we will try to help the interested person squash the bug)
@@ -93,17 +93,18 @@ Forward-porting this PR to the `master` branch ensures the same files are remove
 
 #### C.3 Bumping version numbers
 
-1. Create a PR that targets the branch you're releasing (not `master`)
-2. Change the `version` fields in:
+In the points below, start by creating PRs that target the branch you're releasing (not `master`). A single PR can implement many points. Afterward, most of the same tasks need to be performed for the `master` branch, but usually the PRs can't be forward-ported from 3.12 to `master`, because version on master branch are different. In case of difficulties, some `master` tasks can be postponed, especially regenerating boostrap plans, because it's not critical for development on `master` branch, unlike proper version numbers.
+
+1. Change the `version` fields in:
     * `Cabal-syntax/Cabal-syntax.cabal`
     * `Cabal/Cabal.cabal` 
     * `cabal-install-solver/cabal-install-solver.cabal`
     * `cabal-install/cabal-install.cabal`
     * `doc/conf.py`
     * `Cabal/Makefile`
-3. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
-4. Update the lists of GHC versions in `.github/workflows/validate.yml` (remember: five-year support window for GHC) and `.github/workflows/bootstrap.yml` (a few last GHCs suffice, ask on IRC/Matrix if unsure).
-5. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`, if you haven't done already.
+1. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
+1. Update the lists of GHC versions in `.github/workflows/validate.yml` (remember: five-year support window for GHC) and `.github/workflows/bootstrap.yml` (a few last GHCs suffice, ask on IRC/Matrix if unsure).
+1. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`, if you haven't done already.
 6. Update the list of `BOOTSTRAP_GHC_VERSIONS` in `Makefile` (to match what is in `.github/workflows/bootstrap.yaml`).
 7. Deal with `hackage-security`. This is a five step process:
     1. Clone `hackage-security` repository.
@@ -111,7 +112,7 @@ Forward-porting this PR to the `master` branch ensures the same files are remove
     3. Test it locally by building `hackage-security` with the new Cabal-syntax (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive).
     4. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
     5. Wait for the release on Hackage and then update `index-state:` in `cabal.project.release`. 
-8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.project.release and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
+8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.project.release (and the relevant release branch) and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
 9. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
 
 #### C.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
