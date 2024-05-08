@@ -190,12 +190,13 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 
 #### For pre-releases 
 
-* Don't publish Hackage candidates nor make github releases, don't mention the release at the Cabal website, but advertise somewhere, with links to downloads
+* Don't publish Hackage candidates nor make both the github releases and a downloads site directory with artifacts (but only one of those, or none if the release is unofficial and short and the artifacts from gitlab are fine to expire)
+* Don't mention the release at the Cabal website, but advertise somewhere, with ghcup commandlines for the 3 major artifacts
 * If it's a pre-release of 3.8, make the version 3.8.0.date
-* On cabal downloads site, create directories with suffixes 3.8.1.0-rc1
+* On cabal downloads site or github release page, name the release 3.8.1.0-rc1
 * The full release is going to be 3.8.1.0
 * The pre-release changelog is going to be included in the full release changelog
-* Wait 1 month for the full release or another rc as needed
+* Wait 1 month for the full release or another rc as needed, unless there's a reason to hurry up (in which case an unofficial pre-release makes more sense)
 
 ---
 
