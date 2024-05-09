@@ -190,13 +190,30 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 
 #### For pre-releases 
 
-* Don't publish Hackage candidates nor make both the github releases and a downloads site directory with artifacts (but only one of those, or none if the release is unofficial and short and the artifacts from gitlab are fine to expire, but always at least create an explicit tag)
-* Don't mention the release at the Cabal website, but advertise somewhere, with ghcup commandlines for the 3 major artifacts
+Cabal has two modes of pre-releases: official and unofficial ones. When you announce a prerelease, make sure to point out which kind of prerelease you're announcing.
+
+* Always create a Git tag for the prerelease.
+
+* Don't publish Hackage candidates. 
+
+* Official pre-release requires a GitHub release, and unofficial doesn't.
+
+* Binary artifacts:
+
+  * Official pre-releases require an entry on the haskell.org/cabal/downloads site directory for posterity.
+
+  * Unofficial pre-release artifacts are hosted by Gitlab alone and will disappear at some point.
+
+* Don't mention the release on the Cabal website, but advertise somewhere.
+
+  * For unofficial pre-release, include the ghcup commands for the 3 major artifacts (hosted on Gitlab).
+  * For official ones, submit a patch for the ghcup metadata channel ([example](https://github.com/haskell/ghcup-metadata/commit/2c562f8eecdf3046bf124d27243c1303c002c3c4))
+
 * If it's a pre-release of 3.8, make the version 3.8.0.date
-* On cabal downloads site or github release page, name the release 3.8.1.0-rc1
-* The full release is going to be 3.8.1.0
-* The pre-release changelog is going to be included in the full release changelog
-* Wait 1 month for the full release or another rc as needed, unless there's a reason to hurry up (in which case an unofficial pre-release makes more sense)
+  * On the Cabal downloads site or GitHub release page, name the release 3.8.1.0-rc1
+  * The full release is going to be 3.8.1.0
+  * The pre-release changelog is going to be included in the full-release changelog
+  * Wait 1 month for the full release or another rc as needed, unless there's a reason to hurry up (in which case an unofficial pre-release makes more sense)
 
 ---
 
