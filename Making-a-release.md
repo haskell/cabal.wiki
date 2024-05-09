@@ -190,13 +190,11 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 
 #### For pre-releases 
 
-Cabal has two modes of pre-releases: official and unofficial ones. When you announce a prerelease, make sure to point out which kind of prerelease you're announcing.
+Cabal has two kinds of pre-releases: official and unofficial ones. When you announce a prerelease, make sure to point out which kind of prerelease you're announcing.
 
 * Always create a Git tag for the prerelease.
 
-* Don't publish Hackage candidates. 
-
-* Official pre-release requires a GitHub release, and unofficial doesn't.
+* Don't publish Hackage candidates.
 
 * Binary artifacts:
 
@@ -207,7 +205,7 @@ Cabal has two modes of pre-releases: official and unofficial ones. When you anno
 * Don't mention the release on the Cabal website, but advertise somewhere.
 
   * For unofficial pre-release, include the ghcup commands for the 3 major artifacts (hosted on Gitlab).
-  * For official ones, submit a patch for the ghcup metadata channel ([example](https://github.com/haskell/ghcup-metadata/commit/2c562f8eecdf3046bf124d27243c1303c002c3c4))
+  * For official ones, submit a patch for the ghcup metadata channel ([example](https://github.com/haskell/ghcup-metadata/commit/2c562f8eecdf3046bf124d27243c1303c002c3c4)). In the announcement, remind people how to get the prerelease channel set up for ghcup.
 
 * If it's a pre-release of 3.8, make the version 3.8.0.date
   * On the Cabal downloads site or GitHub release page, name the release 3.8.1.0-rc1
