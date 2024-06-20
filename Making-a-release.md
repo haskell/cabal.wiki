@@ -68,7 +68,7 @@ The goal is to create or backport all needed PRs in this step so that the list o
 
 #### C.2 CHANGELOGs  
 
-One challenge with changelogs is to manage the duplication of entries between the Cabal and cabal-install packages. Changes that substantially affect both the library API and the behavior of `cabal-install` shall be reported in both packages, e.g., because some users read only one of the changelogs. On the other hand, if the Cabal change is minor and doesn't alter the API or if the cabal-install behavior is barely changed, then no duplication is necessary. Use your best judgment.
+One challenge with changelogs is to manage the duplication of entries between the `Cabal` and `cabal-install` packages. Changes that substantially affect both the library API and the behavior of `cabal-install` shall be reported in both packages, e.g., because some users read only one of the changelogs. On the other hand, if the Cabal change is minor and doesn't alter the API or if the cabal-install behavior is barely changed, then no duplication is necessary. Use your best judgment.
 
   1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
   1. Switch to the release branch.
@@ -83,9 +83,12 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 ```
  (it seems the git log does not affect which PRs are included and is only used to generate warnings, which is why changelogs need to be generated on the release branch, where the tiny files in `changelog.d/` exactly match what's being released)
 
-  5. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
-  1. Manually deduplicate entries in the files if needed
-  1. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
+  1. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
+  2. Manually deduplicate entries in the files if needed.
+  3. Add an “Unresolved” section. In this section, put issues that are marked as “regression” in the issue tracker and we did not manage to fix in time for the release, so that users are warned.
+      - Between minor releases: all regressions that bubbled up between (minor) releases should be mentioned.
+      - Between major releases: use your judgement and mention only regressions which are important. You don’t need to paste the whole list of regressions by default. 
+  4. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
 
 Regardless if that's a pre-release or release, check out the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more.
 
