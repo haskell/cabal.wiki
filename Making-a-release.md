@@ -90,7 +90,7 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
       - Between major releases: use your judgement and mention only regressions which are important. You don’t need to paste the whole list of regressions by default. 
   4. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
 
-Regardless if that's a pre-release or release, check out the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more.
+Regardless if that's a pre-release or release, check out the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more. (Beware: there is a file `config` which must not be removed.)
 
 Forward-porting this PR to the `master` branch ensures the same files are removed on `master`.
 
@@ -106,6 +106,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     * `doc/conf.py`
     * `Cabal/Makefile`
 1. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
+    * Don't update the `custom-setup` section of `cabal-testsuite/cabal-testsuite.cabal` beyond the version of `cabal-install` used by CI.
 1. Update the lists of GHC versions in `.github/workflows/validate.yml` (remember: five-year support window for GHC) and `.github/workflows/bootstrap.yml` (a few last GHCs suffice, ask on IRC/Matrix if unsure).
 1. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`, if you haven't done already.
 6. Update the list of `BOOTSTRAP_GHC_VERSIONS` in `Makefile` (to match what is in `.github/workflows/bootstrap.yaml`).
