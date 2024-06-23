@@ -85,10 +85,11 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
 
   1. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
   2. Manually deduplicate entries in the files if needed.
-  3. Add an “Unresolved” section. In this section, put issues that are marked as “regression” in the issue tracker and we did not manage to fix in time for the release, so that users are warned.
+  3. Add sections for the release to `Cabal/ChangeLog.md` and `cabal-install-solver/ChangeLog.md`. These should point to the respective changelog files on `master`.
+  4. Add an “Unresolved” section. In this section, put issues that are marked as “regression” in the issue tracker and we did not manage to fix in time for the release, so that users are warned.
       - Between minor releases: all regressions that bubbled up between (minor) releases should be mentioned.
       - Between major releases: use your judgement and mention only regressions which are important. You don’t need to paste the whole list of regressions by default. 
-  4. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
+  5. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
 
 Regardless if that's a pre-release or release, check out the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more. (Beware: there is a file `config` which must not be removed.)
 
