@@ -123,7 +123,7 @@ In the points below, start by creating PRs that target the branch you're releasi
 #### C.4 Uploading `Cabal`, `Cabal-syntax`, `cabal-install` and `cabal-install-solver` on Hackage
 
 1. cabal sdist
-1. upload candidate for `Cabal-syntax` and `Cabal`
+1. upload candidate for `Cabal-syntax`, `Cabal`, `cabal-install`, and `cabal-install-solver`
 1. verify that haddocks build for all the packages and that they look good; perhaps upload them to candidates for others to have a look (`cabal haddock --haddock-for-hackage …` and then `cabal upload --documentation …`)
 1. check the resulting Hackage page
 1. post the candidate to #hackage and get feedback
