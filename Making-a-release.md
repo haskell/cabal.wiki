@@ -11,7 +11,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 0. Pre-flight Checks: See [Preflight checks](#c1-preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#c2-changelogs)
 2. Bump version numbers: See [Bumping version numbers](#c3-bumping-version-numbers)
-3. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#c4-uploading-cabal-and-cabal-syntax-on-hackage)
+3. Upload release candidates: See [Uploading `Cabal`, `Cabal-syntax`, `cabal-install` and `cabal-install-solver` on Hackage](#c4-uploading-cabal-and-cabal-syntax-on-hackage)
 4. Publish artifacts: See [Publishing the artifacts](#c5-publishing-the-artifacts)
 5. Publish everything else: See [Publishing everything else](#c6-publishing-everything-else)
 6. Tweak things as needed, merge patches to fix regressions
@@ -37,7 +37,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 1. Bump the versions again, this time on `master`, to the next __odd__ version (`3.11` -> `3.13`).
 1. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch
 1. Check the corresponding `Release checklist for GHC X.X` ticket (e.g., https://github.com/haskell/cabal/issues/9729), if there is one, perform the actions, tick the boxes and make sure nothing is missing that should be done before the packages are published on Hackage.
-1. Upload release candidates: See [Uploading `Cabal` and `Cabal-syntax` on Hackage](#c4-uploading-cabal-and-cabal-syntax-on-hackage)
+1. Upload release candidates: See [Uploading `Cabal`, `Cabal-syntax`, `cabal-install` and `cabal-install-solver` on Hackage](#c4-uploading-cabal-and-cabal-syntax-on-hackage)
 1. Publish artifacts: See [Publishing the artifacts](#c5-publishing-the-artifacts)
 1. Publish everything else: See [Publishing everything else](#c6-publishing-everything-else)
 1. Tweak things as needed, look for new issues labelled "regression in ...", merge patches that fix regressions
@@ -120,14 +120,16 @@ In the points below, start by creating PRs that target the branch you're releasi
 8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.project.release (and the relevant release branch) and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
 9. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
 
-#### C.4 Uploading `Cabal` and `Cabal-syntax` on Hackage
+#### C.4 Uploading `Cabal`, `Cabal-syntax`, `cabal-install` and `cabal-install-solver` on Hackage
 
 1. cabal sdist
-1. upload candidate for Cabal-syntax and Cabal
+1. upload candidate for `Cabal-syntax` and `Cabal`
 1. verify that haddocks build for all the packages and that they look good; perhaps upload them to candidates for others to have a look (`cabal haddock --haddock-for-hackage …` and then `cabal upload --documentation …`)
 1. check the resulting Hackage page
 1. post the candidate to #hackage and get feedback
 1. verify that the link to release notes inside changelog on Hackage works
+
+If you are releasing `cabal-install` and `cabal-install-solver`, just make the `sdist` and then upload the candidates to Hackage.
 
 #### C.5 Publishing the artifacts
 
