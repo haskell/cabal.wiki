@@ -89,7 +89,7 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
   4. Add an “Unresolved” section. In this section, put issues that are marked as “regression” in the issue tracker and we did not manage to fix in time for the release, so that users are warned.
       - Between minor releases: all regressions that bubbled up between (minor) releases should be mentioned.
       - Between major releases: use your judgement and mention only regressions which are important. You don’t need to paste the whole list of regressions by default. 
-  5. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it.
+  5. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it. Note that this should be merged before the actual release so it's already in place.
 
 Regardless if that's a pre-release or release, check out the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more. (Beware: there is a file `config` which must not be removed.)
 
@@ -108,7 +108,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     * `Cabal/Makefile`
 1. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
     * Don't update the `custom-setup` section of `cabal-testsuite/cabal-testsuite.cabal` beyond the version of `cabal-install` used by CI.
-1. Update the lists of GHC versions in `.github/workflows/validate.yml` (remember: five-year support window for GHC) and `.github/workflows/bootstrap.yml` (a few last GHCs suffice, ask on IRC/Matrix if unsure).
+1. Update the lists of GHC versions in `.github/workflows/validate.yml` (remember: five-year support window for GHC) and `.github/workflows/bootstrap.yml` (a few of the most recent GHCs suffice, ask on IRC/Matrix if unsure).
 1. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`, if you haven't done already.
 6. Update the list of `BOOTSTRAP_GHC_VERSIONS` in `Makefile` (to match what is in `.github/workflows/bootstrap.yaml`).
 7. Deal with `hackage-security`. This is a five step process:
@@ -137,7 +137,7 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 
 1. Make tags:
 
-    Switch to release branch and
+    Switch to the release branch and
 
     ```bash
     # --sign uses the default e-mail address’ key in your keyring.
