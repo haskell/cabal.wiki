@@ -154,7 +154,7 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
    git push origin Cabal-syntax-vxxxx Cabal-vxxxx …
    ```
 
-1. wait 30min for Gitlab to synchronise, and start the CI at https://gitlab.haskell.org/haskell/cabal/-/pipelines/new. Pick the appropriate branch, and then wait for the process to complete. For each job, go to their artifacts section, click Browse, then `out/`.
+1. wait 30min for Gitlab to synchronise, and start the CI at https://gitlab.haskell.org/haskell/cabal/-/pipelines/new. Pick the appropriate branch, and then wait for the process to complete. For each job, go to their artifacts section, click Browse, then `out/`. **NOTE: the next page shows a link with a filename. _This is not the actual artifact!_ You must click on the file name, then save or save-as the link on the `Download` button.**
 1. manually copy the artifacts to a newly created local directory `release/`
 1. then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files)
 1. create and sign checksums using something like `sha256sum * > SHA256SUMS; gpg --detach-sign SHA256SUMS`. Midstream distributors rely on them.
