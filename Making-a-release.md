@@ -133,7 +133,7 @@ If you are releasing `cabal-install` and `cabal-install-solver`, just make the `
 
 #### C.5 Publishing the artifacts
 
-The goal is to tag the source, build binary artifacts from them and sign and publish both the artifacts and the tagged source code.
+The goal is to tag the source, build binary artifacts from them and sign and publish both the artifacts and the tagged source code. Check “PGP handbook for cabal developers” if you need help with PGP steps.
 
 1. Make tags:
 
@@ -158,7 +158,7 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 1. manually copy the artifacts to a newly created local directory `release/`
 1. then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files)
 1. create and sign checksums using something like `sha256sum * > SHA256SUMS; gpg --detach-sign SHA256SUMS`. Midstream distributors rely on them.
-1. Check with `gpg --verify SHA256SUMS.sig`
+1. Check with `gpg --verify SHA256SUMS.sig` 
 1. Be sure that your public key has been uploaded to a few well-known public keyservers (we recommend https://keyserver.ubuntu.com/)
 1. copy all files from `release/` to the downloads site using `sftp cabal@downloads-origin.haskell.org`, creating the remote release directory first
 1. prod the CDN via `curl -X PURGE http://downloads.haskell.org/~cabal/` in order to get the tarballs to show at https://downloads.haskell.org/~cabal (doesn't seem to work any more) or peek at the new CDN content at https://downloads.haskell.org/~cabal/?foo<release_number>, e.g., https://downloads.haskell.org/~cabal/?foo3.12.1.0
@@ -183,6 +183,26 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 1. put download.html
 1. exit
 
+### PGP handbook for cabal developers
+
+- download another key from the internet: `gpg --keyserver keyserver.ubuntu.com --search-key <dev-name-or-email-or-keyid>`
+- list a key ID: `gpg --list-key <email-or-name>` (30 hex digits)
+- list a key fingerprint: `gpg --fingerprint <email-or-name-or-keyd>`
+- verify the `SHASUM`s signature
+    1. `gpg --verify SHA256SUMS.sig`
+    2. if `gpg` complains about a missing key, download it
+- sign another dev public key
+    1. make sure it is them (this usually involves a phone-call and a question only they can answer)
+    2. download each other public key
+    3. read aloud the fingerprints and double check them
+    4. `gpg --sign-key <their-key-id>`
+    5. `gpg --armor --export <their-key-id> > signed-key.asc.gpg`
+    6. send the file to them via email
+    7. wait for their email
+    8. `gpg --import <file>` this imports the new signature to your key
+    9. `gpg --send-keys --keyserver keyserver.ubuntu.com <your-key-id>`
+    10. check the signature is there on https://keyserver.ubuntu.com
+ 
 
 ---
 
