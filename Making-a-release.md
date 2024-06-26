@@ -168,6 +168,7 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 
 #### C.6 Publishing everything else
 
+1. someone has been making release artifacts for platforms we don't build for, e.g. freebsd. I don't know what happens if they disappear.
 1. create a ghcup PR to include the new cabal release, such as https://github.com/haskell/ghcup-metadata/pull/28
 1. add a new version to readthedocs (requires [edit access](https://readthedocs.org/dashboard/cabal/edit/))
 
