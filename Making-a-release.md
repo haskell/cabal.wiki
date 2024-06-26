@@ -133,7 +133,7 @@ If you are releasing `cabal-install` and `cabal-install-solver`, just make the `
 
 #### C.5 Publishing the artifacts
 
-The goal is to tag the source, build binary artifacts from them and sign and publish both the artifacts and the tagged source code. Check “PGP handbook for cabal developers” if you need help with PGP steps.
+The goal is to tag the source, build binary artifacts from them and sign and publish both the artifacts and the tagged source code. Check [PGP handbook for cabal developers](https://github.com/haskell/cabal/wiki/Making-a-release#pgp-handbook-for-cabal-developers) if you need help with PGP steps.
 
 1. Make tags:
 
