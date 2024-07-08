@@ -161,9 +161,9 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 1. Check with `gpg --verify SHA256SUMS.sig` 
 1. Be sure that your public key has been uploaded to a few well-known public keyservers (we recommend https://keyserver.ubuntu.com/)
 1. copy all files from `release/` to the downloads site using `sftp cabal@downloads-origin.haskell.org`, creating the remote release directory first
-1. prod the CDN via `curl -X PURGE http://downloads.haskell.org/~cabal/` in order to get the tarballs to show at https://downloads.haskell.org/~cabal (doesn't seem to work any more) or peek at the new CDN content at https://downloads.haskell.org/~cabal/?foo<release_number>, e.g., https://downloads.haskell.org/~cabal/?foo3.12.1.0
+1. prod the CDN via `curl -X PURGE http://downloads.haskell.org/cabal/` in order to get the tarballs to show at https://downloads.haskell.org/cabal or peek at the new CDN content at https://downloads.haskell.org/cabal/?foo<release_number>, e.g., https://downloads.haskell.org/cabal/?foo3.12.1.0
 1. If the tarballs have been mistakenly uploaded and you need to replace them, be sure to run PURGE on the exact paths.
-1. update the -latest symbolic links via the same `sftp` tool on https://downloads.haskell.org/~cabal
+1. update the `-latest` symbolic links via the same `sftp` tool on https://downloads.haskell.org/cabal
 1. wait (sometimes hours) until CDN kicks in and verify at https://www.haskell.org/cabal/download.html that it looks fine and new links work
 
 #### C.6 Publishing everything else
@@ -227,7 +227,7 @@ Cabal has two kinds of pre-releases: official and unofficial ones. When you anno
 
 * Binary artifacts:
 
-  * Official pre-releases require an entry on the haskell.org/cabal/downloads site directory for posterity.
+  * Official pre-releases require an entry on the `haskell.org/cabal/downloads` site directory for posterity.
 
   * Unofficial pre-release artifacts are hosted by Gitlab alone and will disappear at some point.
 
@@ -260,7 +260,6 @@ You will need to to
 Also ensure that you have the following setup:
   * A GPG key - for signing the release tags. Check with `gpg --list-keys`
   * GHC and the profiling libraries installed
-    * Under Ubuntu you can install these from this PPA https://launchpad.net/~hvr/+archive/ubuntu/ghc `apt-get install ghc-7.8.4 ghc-7.8.4-prof`
 
 ```sh
 # Check out the major branch you're making a release based on (you might need -b if it doesn't exist).
