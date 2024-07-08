@@ -184,25 +184,42 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 1. put download.html
 1. exit
 
-### PGP handbook for cabal developers
+### SHA256SUMS and PGP handbook for cabal developers
 
-- download another key from the internet: `gpg --keyserver keyserver.ubuntu.com --search-key <dev-name-or-email-or-keyid>`
-- list a key ID: `gpg --list-key <email-or-name>` (30 hex digits)
-- list a key fingerprint: `gpg --fingerprint <email-or-name-or-keyd>`
-- verify the `SHASUM`s signature
-    1. `gpg --verify SHA256SUMS.sig`
-    2. if `gpg` complains about a missing key, download it
-- sign another dev public key
-    1. make sure it is them (this usually involves a phone-call and a question only they can answer)
-    2. download each other public key
-    3. read aloud the fingerprints and double check them
-    4. `gpg --sign-key <their-key-id>`
-    5. `gpg --armor --export <their-key-id> > signed-key.asc.gpg`
-    6. send the file to them via email
-    7. wait for their email
-    8. `gpg --import <file>` this imports the new signature to your key
-    9. `gpg --send-keys --keyserver keyserver.ubuntu.com <your-key-id>`
-    10. check the signature is there on https://keyserver.ubuntu.com
+We publish SHA256-checksums for every file that is a part of a release. And we sign the file with the checksums. So, to do sanity-checking around this, you need to, first, check the sums and, second, verify the signature. The first step is this:
+```
+sha256sum --check SHA256SUMS
+```
+Note that you need to download the `SHA256SUMS` file along with every binary that you want to check. 
+
+Second, check the signature:
+
+1. Obtain the key of the signatory:
+    ```
+    gpg --keyserver keyserver.ubuntu.com --search-key <dev-name-or-email-or-keyid>
+    ```
+    To verify it worked, you can list the ID of the key: `gpg --list-key <email-or-name>` (30 hex digits) or list the fingerprint: `gpg --fingerprint <email-or-name-or-keyd>`.
+
+2. Verify the the signature of `SHA256SUMS`. You only need the two files: `SHA256SUMS` and `SHA256SUMS.sig`.
+    ```
+    gpg --verify SHA256SUMS.sig
+    ```
+    Note: if `gpg` complains about a missing key, you failed the previous step.
+
+**Ideally, the key ID should be a part of the release announcement.**
+
+To expand our network of trust, you can sign a key of another Cabal dev:
+
+1. make sure it is them (this usually involves a phone-call and a question only they can answer)
+2. download each other public key
+3. read aloud the fingerprints and double check them
+4. `gpg --sign-key <their-key-id>`
+5. `gpg --armor --export <their-key-id> > signed-key.asc.gpg`
+6. send the file to them via email
+7. wait for their email
+8. `gpg --import <file>` this imports the new signature to your key
+9. `gpg --send-keys --keyserver keyserver.ubuntu.com <your-key-id>`
+10. check the signature is there on https://keyserver.ubuntu.com
  
 
 ---
