@@ -133,7 +133,7 @@ If you are releasing `cabal-install` and `cabal-install-solver`, just make the `
 
 #### C.5 Publishing the artifacts
 
-The goal is to tag the source, build binary artifacts from them and sign and publish both the artifacts and the tagged source code. Check [PGP handbook for cabal developers](https://github.com/haskell/cabal/wiki/Making-a-release#pgp-handbook-for-cabal-developers) if you need help with PGP steps.
+The goal is to tag the source, build binary artifacts from them and sign and publish both the artifacts and the tagged source code. Check [SHA256SUMS and PGP handbook for cabal developers](https://github.com/haskell/cabal/wiki/Making-a-release/_edit#sha256sums-and-pgp-handbook-for-cabal-developers) if you need help with PGP steps.
 
 1. Make tags:
 
@@ -195,20 +195,23 @@ Note that you need to download the `SHA256SUMS` file along with every binary tha
 Second, check the signature:
 
 1. Obtain the key of the signatory:
-    ```
-    gpg --keyserver keyserver.ubuntu.com --search-key <dev-name-or-email-or-keyid>
-    ```
-    To verify it worked, you can list the ID of the key: `gpg --list-key <email-or-name>` (30 hex digits) or list the fingerprint: `gpg --fingerprint <email-or-name-or-keyd>`.
+
+   ```
+   gpg --keyserver keyserver.ubuntu.com --search-key <dev-name-or-email-or-keyid>
+   ```
+   To verify it worked, you can list the ID of the key: `gpg --list-key <email-or-name>` (30 hex digits) or list the fingerprint: `gpg --fingerprint <email-or-name-or-keyd>`.
 
 2. Verify the the signature of `SHA256SUMS`. You only need the two files: `SHA256SUMS` and `SHA256SUMS.sig`.
-    ```
-    gpg --verify SHA256SUMS.sig
-    ```
-    Note: if `gpg` complains about a missing key, you failed the previous step.
+   
+   ```
+   gpg --verify SHA256SUMS.sig
+   ```
+   
+   Note: if `gpg` complains about a missing key, you failed the previous step.
 
-**Ideally, the key ID should be a part of the release announcement.**
+Important: the key ID should be a part of the release announcement.
 
-To expand our network of trust, you can sign a key of another Cabal dev:
+When there is a new signatory, we *need* to sign the key, to expand our network of trust of Cabal devs. Simple steps for mutual key verifications:
 
 1. make sure it is them (this usually involves a phone-call and a question only they can answer)
 2. download each other public key
