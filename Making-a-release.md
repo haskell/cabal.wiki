@@ -89,9 +89,10 @@ $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> ca
   4. Add an “Unresolved” section. In this section, put issues that are marked as “regression” in the issue tracker and we did not manage to fix in time for the release, so that users are warned.
       - Between minor releases: all regressions that bubbled up between (minor) releases should be mentioned.
       - Between major releases: use your judgement and mention only regressions which are important. You don’t need to paste the whole list of regressions by default. 
-  5. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it. Note that this should be merged before the actual release so it's already in place.
+  5. Make a PR with the new changelogs. It will need to be manually committed until #10135 lands.
+  6. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it. Note that this should be merged before the actual release so it's already in place.
 
-Regardless if that's a pre-release or release, check out the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more. (Beware: there is a file `config` which must not be removed.)
+Regardless if that's a pre-release or release, check out the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more. (Beware: there is a file `config` which must not be removed.) Again, create a PR containing this removal; and again, it will need to be manually committed.
 
 Forward-porting this PR to the `master` branch ensures the same files are removed on `master`.
 
@@ -115,7 +116,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     1. Clone `hackage-security` repository.
     2. Bump `Cabal-syntax` (and `Cabal`, if needed) dependency constraints in `hackage-security`'s cabal files.
     3. Test it locally by building `hackage-security` with the new Cabal-syntax (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive).
-    4. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
+    4. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs, and again note that it must be merged manually.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
     5. Wait for the release on Hackage and then update `index-state:` in `cabal.project.release`. 
 8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.project.release (and the relevant release branch) and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
 9. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
