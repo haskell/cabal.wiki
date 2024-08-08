@@ -171,7 +171,7 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 
 1. someone has been making release artifacts for platforms we don't build for, e.g. freebsd. I don't know what happens if they disappear.
 1. create a ghcup PR to include the new cabal release, such as https://github.com/haskell/ghcup-metadata/pull/28
-  - summer 2024 update: ghcup now only accepts updates to the `vanilla` channel, while the main channel is managed solely by ghcup maintainers, it seems.
+   - summer 2024 update: ghcup now only accepts updates to the `vanilla` channel, while the main channel is managed solely by ghcup maintainers, it seems.
 1. add a new version to readthedocs (requires [edit access](https://readthedocs.org/dashboard/cabal/edit/))
 
     1. first [activate the relevant tag](https://readthedocs.org/projects/cabal/versions/)
