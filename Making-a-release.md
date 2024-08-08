@@ -178,7 +178,7 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
     2. and then [run the build](https://readthedocs.org/projects/cabal/)
     3. create a tag like 3.12.0+0 (our tags are not legal for readthedocs); check that ``stable`` points to the same revision (you can get that from the bottom of the page) as the release docs.
 
-1. make a minimalist github release (not for pre-releases)
+1. make a minimalist github release (not for pre-releases) **Note: make sure you do this _before_ GHA updates its images!**
 1. create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
 1. cd cabal-website; `sftp cabal-site@webhost.haskell.org`
 1. cd cabal
