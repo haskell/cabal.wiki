@@ -75,7 +75,7 @@ One challenge with changelogs is to manage the duplication of entries between th
   1. Switch to the release branch.
   1. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
   1. Run: 
-```bash
+```console
 # For now, put Cabal-syntax and cabal-install-solver PR changelogs items into Cabal and cabal-install changelogs:
 $ changelog-d --long --package Cabal --prlog 3.10.3.0.prlog >> Cabal.changes
 $ changelog-d --long --package Cabal-syntax --prlog 3.10.3.0.prlog >> Cabal.changes
@@ -141,7 +141,7 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 
     Switch to the release branch and
 
-    ```bash
+    ```sh
     # --sign uses the default e-mail address’ key in your keyring.
     # Use --local-user=<key-id> if you want to pick another key. 
     git tag --sign Cabal-vxxxx
@@ -151,7 +151,7 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
     ```
 
 2. Push tags to upstream, e.g.
-   ```
+   ```sh
    # Change `origin` with the appropriate name 
    git push origin Cabal-syntax-vxxxx Cabal-vxxxx …
    ```
@@ -189,7 +189,7 @@ The goal is to tag the source, build binary artifacts from them and sign and pub
 ### SHA256SUMS and PGP handbook for cabal developers
 
 We publish SHA256-checksums for every file that is a part of a release. And we sign the file with the checksums. So, to do sanity-checking around this, you need to, first, check the sums and, second, verify the signature. The first step is this:
-```
+```sh
 sha256sum --check SHA256SUMS
 ```
 Note that you need to download the `SHA256SUMS` file along with every binary that you want to check. 
@@ -198,14 +198,14 @@ Second, check the signature:
 
 1. Obtain the key of the signatory:
 
-   ```
+   ```sh
    gpg --keyserver keyserver.ubuntu.com --search-key <dev-name-or-email-or-keyid>
    ```
    To verify it worked, you can list the ID of the key: `gpg --list-key <email-or-name>` (30 hex digits) or list the fingerprint: `gpg --fingerprint <email-or-name-or-keyd>`.
 
 2. Verify the the signature of `SHA256SUMS`. You only need the two files: `SHA256SUMS` and `SHA256SUMS.sig`.
    
-   ```
+   ```sh
    gpg --verify SHA256SUMS.sig
    ```
    
