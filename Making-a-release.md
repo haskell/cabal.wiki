@@ -71,27 +71,29 @@ The goal is to create or backport all needed PRs in this step so that the list o
 
 One challenge with changelogs is to manage the duplication of entries between the `Cabal` and `cabal-install` packages. Changes that substantially affect both the library API and the behavior of `cabal-install` shall be reported in both packages, e.g., because some users read only one of the changelogs. On the other hand, if the Cabal change is minor and doesn't alter the API or if the cabal-install behavior is barely changed, then no duplication is necessary. Use your best judgment.
 
-  1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
-  1. Switch to the release branch.
-  1. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
-  1. Run: 
-```console
-# For now, put Cabal-syntax and cabal-install-solver PR changelogs items into Cabal and cabal-install changelogs:
-$ changelog-d --long --package Cabal --prlog 3.10.3.0.prlog >> Cabal.changes
-$ changelog-d --long --package Cabal-syntax --prlog 3.10.3.0.prlog >> Cabal.changes
-$ changelog-d --long --package cabal-install --prlog 3.10.3.0.prlog >> cabal-install.changes
-$ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> cabal-install.changes
-```
- (it seems the git log does not affect which PRs are included and is only used to generate warnings, which is why changelogs need to be generated on the release branch, where the tiny files in `changelog.d/` exactly match what's being released)
+1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
+1. Switch to the release branch.
+1. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
+1. Run:
 
-  1. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
-  2. Manually deduplicate entries in the files if needed.
-  3. Add sections for the release to `Cabal/ChangeLog.md`, `Cabal-syntax/ChangeLog.md`, `cabal-install/changelog`, and `cabal-install-solver/ChangeLog.md`. These should point to the respective changelog files on `master`.
-  4. Add an “Unresolved” section. In this section, put issues that are marked as “regression” in the issue tracker and we did not manage to fix in time for the release, so that users are warned.
-      - Between minor releases: all regressions that bubbled up between (minor) releases should be mentioned.
-      - Between major releases: use your judgement and mention only regressions which are important. You don’t need to paste the whole list of regressions by default. 
-  5. Make a PR with the new changelogs. It will need to be manually committed until #10135 lands.
-  6. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it. Note that this should be merged before the actual release so it's already in place.
+    ```
+    # For now, put Cabal-syntax and cabal-install-solver PR changelogs items into Cabal and cabal-install changelogs:
+    $ changelog-d --long --package Cabal --prlog 3.10.3.0.prlog >> Cabal.changes
+    $ changelog-d --long --package Cabal-syntax --prlog 3.10.3.0.prlog >> Cabal.changes
+    $ changelog-d --long --package cabal-install --prlog 3.10.3.0.prlog >> cabal-install.changes
+    $ changelog-d --long --package cabal-install-solver --prlog 3.10.3.0.prlog >> cabal-install.changes
+    ```
+
+    (it seems the git log does not affect which PRs are included and is only used to generate warnings, which is why changelogs need to be generated on the release branch, where the tiny files in `changelog.d/` exactly match what's being released)
+
+1. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
+2. Manually deduplicate entries in the files if needed.
+3. Add sections for the release to `Cabal/ChangeLog.md`, `Cabal-syntax/ChangeLog.md`, `cabal-install/changelog`, and `cabal-install-solver/ChangeLog.md`. These should point to the respective changelog files on `master`.
+4. Add an “Unresolved” section. In this section, put issues that are marked as “regression” in the issue tracker and we did not manage to fix in time for the release, so that users are warned.
+    - Between minor releases: all regressions that bubbled up between (minor) releases should be mentioned.
+    - Between major releases: use your judgement and mention only regressions which are important. You don’t need to paste the whole list of regressions by default. 
+5. Make a PR with the new changelogs. It will need to be manually committed until #10135 lands.
+6. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it. Note that this should be merged before the actual release so it's already in place.
 
 Regardless if that's a pre-release or release, check out the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more. (Beware: there is a file `config` which must not be removed.) Again, create a PR containing this removal; and again, it will need to be manually committed.
 
