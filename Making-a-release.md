@@ -49,6 +49,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 1. Tweak things as needed, look for new issues labelled "regression in ...", merge patches that fix regressions
 1. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
+**WARNING:** avoid naming your working branches for PRs with names _starting with_ the branch name, as they will be matched by [our](https://github.com/haskell/cabal/settings/branches) [branch protection rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) and you will run into restrictions as a result.
+
 ##### B.2 After the release
 
 0. Re-run `make bootstrap-jsons` and submit a PR to `master`, if the plans are not up to date (e.g., because package bounds have not been bumped soon enough or there were technical difficulties).
