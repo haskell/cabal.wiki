@@ -94,17 +94,15 @@ One challenge with changelogs is to manage the duplication of entries between th
     (it seems the git log does not affect which PRs are included and is only used to generate warnings, which is why changelogs need to be generated on the release branch, where the tiny files in `changelog.d/` exactly match what's being released)
 
 1. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
-2. Manually deduplicate entries in the files if needed.
+2. Manually deduplicate entries inside individual files if needed. (Different files can contain duplicate entries if a change touches both the library and the tool.)
 3. Add sections for the release to `Cabal/ChangeLog.md`, `Cabal-syntax/ChangeLog.md`, `cabal-install/changelog`, and `cabal-install-solver/ChangeLog.md`. These should point to the respective changelog files on `master`.
 4. Add an “Unresolved” section. In this section, put issues that are marked as “regression” in the issue tracker and we did not manage to fix in time for the release, so that users are warned.
     - Between minor releases: all regressions that bubbled up between (minor) releases should be mentioned.
     - Between major releases: use your judgement and mention only regressions which are important. You don’t need to paste the whole list of regressions by default. 
-5. Make a PR with the new changelogs. It will need to be manually committed until #10135 lands.
+5. Make a PR that adds the new changelogs and cleans up the `changelog-d` directory (except `changelog-d/config`).
 6. Forward-port the changelogs PR to the `master` branch because it is the authoritative branch for changelogs. All links in changelogs point to it. Note that this should be merged before the actual release so it's already in place.
 
-Regardless if that's a pre-release or release, check out the release branch and remove all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more. (Beware: there is a file `config` which must not be removed.) Again, create a PR containing this removal; and again, it will need to be manually committed.
-
-Forward-porting this PR to the `master` branch ensures the same files are removed on `master`.
+**Note on contents of `changelog-d/` directory.** Regardless if that's a pre-release or release, all the tiny changelog files from `changelog.d/`. If it's a pre-release, its changelog will be included in the next major version's changelog, so the tiny changelogs are not needed any more. (Beware: there is a file `config` which must not be removed.) Again, create a PR containing this removal; and again, it will need to be manually committed.
 
 #### C.3 Bumping version numbers
 
