@@ -78,6 +78,8 @@ The goal is to create or backport all needed PRs in this step so that the list o
 
 One challenge with changelogs is to manage the duplication of entries between the `Cabal` and `cabal-install` packages. Changes that substantially affect both the library API and the behavior of `cabal-install` shall be reported in both packages, e.g., because some users read only one of the changelogs. On the other hand, if the Cabal change is minor and doesn't alter the API or if the cabal-install behavior is barely changed, then no duplication is necessary. Use your best judgment.
 
+You should wait before all backports are merged (including SPDX licenses) before starting with changelogs. This way you ensure you can sweep all changelogs file in one go.
+
 1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
 1. Switch to the release branch.
 1. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
