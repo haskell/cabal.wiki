@@ -56,8 +56,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 0. Re-run `make bootstrap-jsons` and submit a PR to `master`, if the plans are not up to date (e.g., because package bounds have not been bumped soon enough or there were technical difficulties).
 1. Move the tickets that haven't made it to the release to the next one.
 3. prepare a list of contributors for the release, e.g., `git log --use-mailmap --pretty=format:%an Cabal-v3.6.1.0...Cabal-v3.8.1.0 | sort -u` and don't forget to mention "reviewers, QA testers, devops and others"
-4. advertise on discourse, haskell-cafe and cabal-devel (how to install using ghcup (ghcup install cabal --url https://downloads.haskell.org/~cabal/cabal-install-3.8.1.0-rc1/cabal-install-3.8.1.0-x86_64-linux-deb10.tar.xz 3.8.1.0), changelogs, how great our community is and how we love and cherish collaborators, known important bugs and that if anybody is keen to see a particular bug go before 3.8.1.0, the window is now very narrow but we will try to help the interested person squash the bug)
-5. ask kind souls to cross-post to Discord, cabal-devel mailing list, Twitter, Reddit. Copy the links to #hackage so that others can upvote
+4. advertise on blog.haskell.org (how to install using ghcup (ghcup install cabal --url https://downloads.haskell.org/~cabal/cabal-install-3.8.1.0-rc1/cabal-install-3.8.1.0-x86_64-linux-deb10.tar.xz 3.8.1.0), changelogs, how great our community is and how we love and cherish collaborators, known important bugs and that if anybody is keen to see a particular bug go before 3.8.1.0, the window is now very narrow but we will try to help the interested person squash the bug)
+5. ask kind souls to cross-post to haskell-cafe cabal-devel, Discourse, Discord, cabal-devel mailing list, Twitter, Reddit. Copy the links to #hackage so that others can upvote
 6. party :partying_face: 
 
 ### C Common steps
