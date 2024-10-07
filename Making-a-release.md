@@ -150,9 +150,10 @@ To upload these packages, proceed as follows:
 
 1. Upload candidates for all the packages you are going to release, using e.g. `cabal sdist`, `cabal haddock --haddock-for-hackage …` and then `cabal upload --documentation …` for each package.
 1. Check that the resulting package candidates on Hackage look good:
-  - check the main package pages, including version number, exported modules etc,
-  - verify that the link to the release notes inside the changelog on Hackage works,
-  - check that cross-package references work correctly.
+
+   - check the main package pages, including version number, exported modules etc,
+   - verify that the link to the release notes inside the changelog on Hackage works,
+   - check that cross-package references work correctly.
 1. Post the candidates to the #hackage IRC channel to get further feedback.
 
 #### C.5 Publishing the artifacts
