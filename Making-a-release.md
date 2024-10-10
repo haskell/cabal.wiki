@@ -152,6 +152,7 @@ In the points below, start by creating PRs that target the branch you're releasi
    # Change `origin` with the appropriate name 
    git push origin Cabal-syntax-vxxxx Cabal-vxxxx …
    ```
+**NOTE:** The branch is FROZEN once the tags have been pushed. If it becomes necessary for some reason to add additional commits, the tags must be redone and force-pushed!
 
 #### C.5 Uploading package release candidates to Hackage
 
