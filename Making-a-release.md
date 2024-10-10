@@ -82,7 +82,7 @@ You should wait before all backports are merged (including SPDX licenses) before
 
 1. Prerequisite: Install  https://codeberg.org/fgaz/changelog-d
 1. Switch to the release branch.
-1. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
+1. Create a PR log for the release you are targeting `git log --pretty=oneline --no-color --decorate-refs='*' <package>-v<source>..<destination> > <destination>.prlog`. For instance: `git log --pretty=oneline --no-color --decorate-refs='*' cabal-install-v3.10.2.1..HEAD > 3.10.3.0.prlog`
 1. Run:
 
     ```
