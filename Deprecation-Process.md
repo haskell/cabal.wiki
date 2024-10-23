@@ -6,12 +6,28 @@ It all starts with why. The _accountable_ person clearly states why we need to m
 ## RACI - Put together a team
 The _accountable_ person decides who should be _responsible_ and do most of the ground work. These can be the same person if the work is done by a single individual, but in the case of a multiple-persons effort, one person needs to remain clearly accountable. The _responsible_ person in turn will need support to perform the tasks, thus the _consulted_ parties are identified, as well as who should be _informed_.
 
-| RACI        | People                               |   |
-|-------------|--------------------------------------|---|
-| Responsible | Alice, Bob, Radek, Imane             |   |
-| Accountable | Alice                                |   |
-| Consulted   | Security Response Team, GHC Team     |   |
-| Informed    | Release engineering, QA, H.org comms |   |
+| RACI        | People                               |
+|-------------|--------------------------------------|
+| Responsible | Alice, Bob, Radek, Imane             |
+| Accountable | Alice                                |
+| Consulted   | Security Response Team, GHC Team     |
+| Informed    | Release engineering, QA, H.org comms |
+
+## Scope
+
+It is important to understand the impact. An initial communication to the community should be made in order to have some limited understand of the potential impact. It is useful to contact people using cabal in both typical and extreme settings (Agda, GHC, industrial users).
+It is primordial that the deprecation scope is well-understood by both the RACI team and the end-users.
+
+## Communication
+
+Most of the groundwork is already done if the steps above have been followed. Since the reason for the change is defined, along with its effect on the end-users and what they need to do and when, this simply needs to be put together into one _clear_ and _empathic_ message.
+
+Remember that we serve a majority of the Haskell population out there.
+
+The _responsible_ people collaborates with the _informed_ parties to create a draft that is sent through our communication channels.
+
+As we do not deprecate a feature from one release to the next, each release until the final one needs to have a changelog entry to remind the end-users of the currently active deprecation processes.
+
 
 ## Timeline
 
