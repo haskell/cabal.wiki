@@ -6,9 +6,9 @@ It all starts with why. The _accountable_ person clearly states why we need to m
 ## RACI - Put together a team
 The _accountable_ person decides who should be _responsible_ and do most of the ground work. These can be the same person if the work is done by a single individual, but in the case of a multiple-persons effort, one person needs to remain clearly accountable. The _responsible_ person in turn will need support to perform the tasks, thus the _consulted_ parties are identified, as well as who should be _informed_.
 
-
-| Responsible | Alice, Bob, Radek, Imane             |   |
+| RACI        | People                               |   |
 |-------------|--------------------------------------|---|
+| Responsible | Alice, Bob, Radek, Imane             |   |
 | Accountable | Alice                                |   |
 | Consulted   | Security Response Team, GHC Team     |   |
 | Informed    | Release engineering, QA, H.org comms |   |
