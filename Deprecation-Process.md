@@ -1,5 +1,11 @@
 Deprecating features or interfaces is a delicate process, and must be handled with care and empathy for end-user. This page lists the steps to take in order to manage a successful deprecation.
 
+## TL;DR
+
+1. Define the problem at hand and create a wiki page for the process
+2. Identify the team
+3. Follow the timeline
+
 ## Problem formulation - Why and what?
 It all starts with why. The _accountable_ person clearly states why we need to make this change. This is indispensable for creating alignment with other stakeholders and for crafting the end-user communication. This will create an understanding of how much effort is needed by the end-users to adapt to the change, and how much supporting material needs to be produced.
 
