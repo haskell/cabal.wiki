@@ -16,7 +16,7 @@ The _accountable_ person decides who should be _responsible_ and do most of the 
 ## Scope
 
 It is important to understand the impact. An initial communication to the community should be made in order to have some limited understand of the potential impact. It is useful to contact people using cabal in both typical and extreme settings (Agda, GHC, industrial users).
-It is primordial that the deprecation scope is well-understood by both the RACI team and the end-users.
+It is fundamental that the deprecation scope is well-understood by both the RACI team and the end-users.
 
 ## Communication
 
