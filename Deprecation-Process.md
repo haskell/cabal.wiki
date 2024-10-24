@@ -31,7 +31,7 @@ As we do not deprecate a feature from one release to the next, each release unti
 
 ## Timeline
 
-To this effect, we follow a timeline of 4 releases, during which we gradually roll out the deprecated feature.
+To this effect, we follow a timeline of 4 releases, during which we gradually withdraw the deprecated feature.
 
  ```mermaid
 flowchart TD
