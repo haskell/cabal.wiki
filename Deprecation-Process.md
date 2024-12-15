@@ -1,4 +1,4 @@
-Deprecating features or interfaces is a delicate process, and must be handled with care and empathy for end-user. This page lists the steps to take in order to manage a successful deprecation.
+Deprecating features or interfaces is a delicate process, and must be handled with care and empathy for end-users. This page lists the steps to take in order to manage a successful deprecation.
 
 ## TL;DR
 
