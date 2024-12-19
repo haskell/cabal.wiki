@@ -121,7 +121,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     * `Cabal/Makefile`
 1. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
     * Don't update the `custom-setup` section of `cabal-testsuite/cabal-testsuite.cabal` beyond the version of `cabal-install` used by CI.
-1. Update the lists of GHC versions in `.github/workflows/validate.yml` (remember: five-year support window for GHC) and `.github/workflows/bootstrap.yml` (a few of the most recent GHCs suffice, ask on IRC/Matrix if unsure).
+1. Update the lists of GHC versions in `.github/workflows/validate.yml` and `.github/workflows/check-sdist.yml` (remember: five-year support window for GHC) and `.github/workflows/bootstrap.yml` (a few of the most recent GHCs suffice, ask on IRC/Matrix if unsure).
 1. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`, if you haven't done already.
 6. Update the list of `BOOTSTRAP_GHC_VERSIONS` in `Makefile` (to match what is in `.github/workflows/bootstrap.yaml`).
 7. Deal with `hackage-security`. This is a five step process:
