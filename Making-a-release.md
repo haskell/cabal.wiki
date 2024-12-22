@@ -132,7 +132,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     5. Wait for the release on Hackage and then update `index-state:` in `cabal.release.project`. 
 8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.release.project (and the relevant release branch) and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
 9. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
-1. Update the maximum supported ghc version, if necessary. See https://github.com/haskell/cabal/pull/10656 for an example.
+1. Update the maximum supported ghc version, if necessary. See https://github.com/haskell/cabal/pull/10656 for an example. If it was done as part of adding support for a new ghc version (see for example https://github.com/haskell/cabal/pull/10468), now is a good time to make sure that has been backported or otherwise included in the release branch.
 
 #### C.4 Tagging the release
 
