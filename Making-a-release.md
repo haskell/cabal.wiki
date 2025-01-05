@@ -36,7 +36,7 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 - -1. Consider upgrading `fourmolu` and reformating the codebase with the new version of it. We want to do it at least every two major releases of GHC/Cabal. Important to do it before the cut (the next step) so that backports don't bump into formatting conflicts.
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
-  - As a side effect, a readthedocs version will be created according to [this rule](https://github.com/haskell/cabal/issues/10712#issuecomment-2571577316)
+    - As a side effect, a readthedocs version will be created according to [this rule](https://github.com/haskell/cabal/issues/10712#issuecomment-2571577316)
 0. If this release corresponds to a new GHC release, make a release checklist issue (for example https://github.com/haskell/cabal/issues/9729). This issue will be used not only for tracking on our end, but for synchronization with the GHC Team one of whom will be a liaison via the issue.
 1. Pre-flight Checks: See [Preflight checks](#c1-preflight-checks)
 2. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional! (It is constantly changing as new licenses are added, and if we don't keep up we will get bug reports for unsupported licenses.) 
