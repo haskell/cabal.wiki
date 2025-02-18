@@ -140,7 +140,7 @@ In the points below, start by creating PRs that target the branch you're releasi
 
 1. Make tags:
 
-    Switch to the release branch and
+    Switch to the release branch and (`xxxx` below stands for the version, e.g. `3.14.1.1`)
 
     ```sh
     # --sign uses the default e-mail address’ key in your keyring.
@@ -150,6 +150,14 @@ In the points below, start by creating PRs that target the branch you're releasi
     git tag --sign cabal-install-vxxxx
     git tag --sign cabal-install-solver-vxxxx
     ```
+
+   For ReadTheDocs to properly recognize the release, you also have to create another tag:
+
+    ```sh
+    git tag xxxx
+    ```
+
+   (the leading `v` is optional, and, by precedent, we don't put it in).
 
 2. Push tags to upstream, e.g.
    ```sh
