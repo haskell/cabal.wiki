@@ -151,14 +151,6 @@ In the points below, start by creating PRs that target the branch you're releasi
     git tag --sign cabal-install-solver-vxxxx
     ```
 
-   For ReadTheDocs to properly recognize the release, you also have to create another tag:
-
-    ```sh
-    git tag xxxx
-    ```
-
-   (the leading `v` is optional, and, by precedent, we don't put it in).
-
 2. Push tags to upstream, e.g.
    ```sh
    # Change `origin` with the appropriate name 
