@@ -34,6 +34,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 ##### B.1 Before the release
 
+NOTE:  In case of difficulties, some `master` tasks can be postponed, especially regenerating boostrap plans, because it's not critical for development on `master` branch, unlike proper version numbers.
+
 - -1. Consider upgrading `fourmolu` and reformating the codebase with the new version of it. We want to do it at least every two major releases of GHC/Cabal. Important to do it before the cut (the next step) so that backports don't bump into formatting conflicts.
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
     - As a side effect, a readthedocs version will be created according to [this rule](https://github.com/haskell/cabal/issues/10712#issuecomment-2571577316)
@@ -41,8 +43,8 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 1. Pre-flight Checks: See [Preflight checks](#c1-preflight-checks)
 2. [Add the new SPDX License List data](https://github.com/haskell/cabal/wiki/Updating-the-license-list) (warning: this is a breaking PVP change, so should be done on major versions only!) This is **not** optional! (It is constantly changing as new licenses are added, and if we don't keep up we will get bug reports for unsupported licenses.) 
 3. Changelog generation: See [CHANGELOGS](#c2-changelogs)
-4. Bump version numbers: See [Bumping version numbers](#c3-bumping-version-numbers)
-1. Bump the versions again, this time on `master`, to the next __odd__ version (`3.11` -> `3.13`).
+4. Bump version numbers on the release branch to the release: See [Bumping version numbers](#c3-bumping-version-numbers)
+1. Bump the versions again, this time on `master`, to the next __odd__ version (e.g. `3.11` -> `3.13`) in all the same places as in the previous step.
 1. Bump copyright years everywhere on branch master so that it doesn't have to be repeated on each branch and backport the PR to your release branch
 1. Check the corresponding `Release checklist for GHC X.X` ticket (e.g., https://github.com/haskell/cabal/issues/9729), if there is one, perform the actions, tick the boxes and make sure nothing is missing that should be done before the packages are published on Hackage.
 1. Upload release candidates: See [Uploading package release candidates to Hackage](#c4-uploading-package-release-candidates-to-hackage)
@@ -111,9 +113,9 @@ You should wait before all backports are merged (including SPDX licenses) before
 
 #### C.3 Bumping version numbers
 
-In the points below, start by creating PRs that target the branch you're releasing (not `master`). A single PR can implement many points. Afterward, most of the same tasks need to be performed for the `master` branch, but usually the PRs can't be forward-ported from 3.12 to `master`, because version on master branch are different. In case of difficulties, some `master` tasks can be postponed, especially regenerating boostrap plans, because it's not critical for development on `master` branch, unlike proper version numbers.
+In the points below, start by creating PRs that target the branch you're releasing (not `master`). A single PR can implement many points. Afterward, most of the same tasks need to be performed for the `master` branch (see B.1, for instance), but usually the PRs can't be forward-ported from the release branch to `master`, because the versions on `master` differ.
 
-1. Change the `version` fields to the release version (e.g. `3.14.1.1` instead of `3.13.0.0`) in the following places:
+1. Update the `version` fields in the following places:
     * `Cabal-syntax/Cabal-syntax.cabal`
     * `Cabal/Cabal.cabal` 
     * `cabal-install-solver/cabal-install-solver.cabal`
