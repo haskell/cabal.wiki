@@ -113,7 +113,7 @@ You should wait before all backports are merged (including SPDX licenses) before
 
 In the points below, start by creating PRs that target the branch you're releasing (not `master`). A single PR can implement many points. Afterward, most of the same tasks need to be performed for the `master` branch, but usually the PRs can't be forward-ported from 3.12 to `master`, because version on master branch are different. In case of difficulties, some `master` tasks can be postponed, especially regenerating boostrap plans, because it's not critical for development on `master` branch, unlike proper version numbers.
 
-1. Change the `version` fields in:
+1. Change the `version` fields to the release version (e.g. `3.14.1.1` instead of `3.13.0.0`) in the following places:
     * `Cabal-syntax/Cabal-syntax.cabal`
     * `Cabal/Cabal.cabal` 
     * `cabal-install-solver/cabal-install-solver.cabal`
