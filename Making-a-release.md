@@ -11,9 +11,9 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 0. Pre-flight Checks: See [Preflight checks](#c1-preflight-checks)
 1. Changelog generation: See [CHANGELOGS](#c2-changelogs)
 2. Bump version numbers: See [Bumping version numbers](#c3-bumping-version-numbers)
-3. Upload release candidates: See [Uploading package release candidates to Hackage](#c4-uploading-package-release-candidates-to-hackage)
-4. Publish artifacts: See [Publishing the artifacts](#c5-publishing-the-artifacts)
-5. Publish everything else: See [Publishing everything else](#c6-publishing-everything-else)
+3. Upload release candidates: See [Uploading package release candidates to Hackage](#c5-uploading-package-release-candidates-to-hackage)
+4. Publish artifacts: See [Publishing the artifacts](#c6-publishing-the-artifacts)
+5. Publish everything else: See [Publishing everything else](#c7-publishing-everything-else)
 6. Tweak things as needed, merge patches to fix regressions
 7. Re-upload the candidates on Hackage based on the latest tag, and publish them
 
