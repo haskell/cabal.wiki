@@ -102,7 +102,7 @@ You should wait before all backports are merged (including SPDX licenses) before
     **Note: sanity checking.** The git log does not affect which PRs are included in the release notes and is only used to generate warnings, which is why changelogs need to be generated on the release branch, where the tiny files in `changelog.d/` exactly match what's being released. The warnings about "missing PRs" are not very useful at present (Sep 2024) because `changelog-d` doesn't understand backports.
 
 1. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
-2. Manually deduplicate entries inside individual files if needed. (Different files can contain duplicate entries if a change touches both the library and the tool.)
+2. Manually deduplicate entries inside individual files if needed. (Different files are permitted to contain duplicate entries if a change touches both the library and the tool.)
 3. Add sections for the release to `Cabal/ChangeLog.md`, `Cabal-syntax/ChangeLog.md`, `cabal-install/changelog`, and `cabal-install-solver/ChangeLog.md`. These should point to the respective changelog files on `master`.
 4. Add an “Unresolved” section. In this section, put issues that are marked as “regression” in the issue tracker and we did not manage to fix in time for the release, so that users are warned.
     - Between minor releases: all regressions that bubbled up between (minor) releases should be mentioned.
