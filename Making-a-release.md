@@ -189,7 +189,7 @@ We start by first uploading release candidates of all the packages, so that we c
 
 #### C.6 Publishing the artifacts
 
-The goal is to build binary artifacts from the tags created earlier, and sign and publish both the artifacts and the tagged source code. Check [SHA256SUMS and PGP handbook for cabal developers](https://github.com/haskell/cabal/wiki/Making-a-release/_edit#sha256sums-and-pgp-handbook-for-cabal-developers) if you need help with PGP steps.
+The goal is to build binary artifacts from the tags created earlier, and sign and publish both the artifacts and the tagged source code. Check [SHA256SUMS and PGP handbook for cabal developers](https://github.com/haskell/cabal/wiki/Making-a-release/#sha256sums-and-pgp-handbook-for-cabal-developers) if you need help with PGP steps.
 
 1. Wait 30min for Gitlab to synchronise, and start the CI at https://gitlab.haskell.org/haskell/cabal/-/pipelines/new. Pick the appropriate branch, and then wait for the process to complete. For each job, go to their artifacts section, click Browse, then `out/`. **NOTE: the next page shows a link with a filename. _This is not the actual artifact!_ You must click on the file name, then save or save-as the link on the `Download` button.**
 1. manually copy the artifacts to a newly created local directory `release/`
