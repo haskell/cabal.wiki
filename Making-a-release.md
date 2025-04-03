@@ -4,7 +4,7 @@ Pick one of section A or B below depending on what kind of release you're making
 
 ### A Making a minor or patch release (AKA major-not-forcing release)
 
-These releases should be mainly composed of bugfix backports from `master`. The API exposed by the libraries must not change in a breaking way for current consumers. The `cabal` file format (syntax & grammar) must not change at all. Normally the release name is x.y.<the next available integer>.0.
+These releases should be mainly composed of bugfix backports from `master`. The API exposed by the libraries must not change in a breaking way for current consumers. The `cabal` file format (syntax & grammar) must not change at all. Normally the release name is x.y.\<the next available integer\>.0.
 
 #### A.1 Before the release
 
