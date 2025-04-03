@@ -121,7 +121,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     * `Cabal/Cabal.cabal` 
     * `cabal-install-solver/cabal-install-solver.cabal`
     * `cabal-install/cabal-install.cabal`
-    * `Cabal-hooks/Cabal-hooks.cabal`
+    * `Cabal-hooks/Cabal-hooks.cabal` (only at major release or API change)
     * `doc/conf.py`
     * `Cabal/Makefile`
 1. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
