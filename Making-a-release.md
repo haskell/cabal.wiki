@@ -215,11 +215,6 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
     3. create a tag like 3.12.0+0 (our tags are not legal for readthedocs); check that ``stable`` points to the same revision (you can get that from the bottom of the page) as the release docs.
 
 1. make a minimalist github release (not for pre-releases) **Note: make sure you do this _before_ GHA updates its images!**
-1. create, review and merge an update PR at https://github.com/haskell/cabal-website, possibly touching only download.html
-1. cd cabal-website; `sftp cabal-site@webhost.haskell.org`
-1. cd cabal
-1. put download.html
-1. exit
 
 ### SHA256SUMS and PGP handbook for cabal developers
 
@@ -288,7 +283,7 @@ Cabal has two kinds of pre-releases: official and unofficial ones. When you anno
 
   * Unofficial pre-release artifacts are hosted by Gitlab alone and will disappear at some point.
 
-* Don't mention the release on the Cabal website, but advertise somewhere.
+* Don't mention the release using, e.g., the github release mechanism, so that it doesn't obscure the last normal release mentioned there, but advertise somewhere.
 
   * For unofficial pre-release, include the ghcup commands for the 3 major artifacts (hosted on Gitlab).
   * For official ones, submit a patch for the ghcup metadata channel ([example](https://github.com/haskell/ghcup-metadata/commit/2c562f8eecdf3046bf124d27243c1303c002c3c4)). In the announcement, remind people how to get the prerelease channel set up for ghcup.
