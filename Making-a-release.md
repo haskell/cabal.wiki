@@ -121,9 +121,9 @@ In the points below, start by creating PRs that target the branch you're releasi
     * `Cabal/Cabal.cabal` 
     * `cabal-install-solver/cabal-install-solver.cabal`
     * `cabal-install/cabal-install.cabal`
-    * `Cabal-hooks/Cabal-hooks.cabal` (only at major release or API change)
+    * `Cabal-hooks/Cabal-hooks.cabal` (on both branches but only at major release or API change)
     * `doc/conf.py`
-    * `Cabal/Makefile`
+    * `Cabal/Makefile` (only at major release on master branch)
 1. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
     * Don't update the `custom-setup` section of `cabal-testsuite/cabal-testsuite.cabal` beyond the version of `cabal-install` used by CI.
 1. Update the lists of GHC versions in `.github/workflows/validate.yml` and `.github/workflows/check-sdist.yml` (remember: five-year support window for GHC) and `.github/workflows/bootstrap.yml` (a few of the most recent GHCs suffice, ask on IRC/Matrix if unsure).
