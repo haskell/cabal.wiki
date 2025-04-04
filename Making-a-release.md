@@ -179,7 +179,7 @@ The following packages need to be uploaded to Hackage:
 
 We start by first uploading release candidates of all the packages, so that we can check everything is OK before proceeding.
 
-1. Upload candidates for all the packages using `cabal sdist`, `cabal haddock --haddock-for-hackage …` and then `cabal upload --documentation …` for each package.
+1. Upload candidates for all the packages using (in directory `cabal/`) `cabal sdist Cabal-syntax Cabal cabal-install cabal-install-solver` (or with a subset of the packages), `cabal haddock --haddock-for-hackage Cabal-syntax Cabal cabal-install cabal-install-solver' and then `cabal upload ...' for each package and this manual `curl` invocation for each package: https://github.com/haskell/cabal/issues/10252#issuecomment-2778699193.
 1. Check that the resulting package candidates on Hackage look good:
 
    - check the main package pages, including version number, exported modules etc,
