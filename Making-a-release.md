@@ -201,7 +201,6 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
 1. prod the CDN via `curl -X PURGE http://downloads.haskell.org/cabal/` in order to get the tarballs to show at https://downloads.haskell.org/cabal or peek at the new CDN content at https://downloads.haskell.org/cabal/?foo<release_number>, e.g., https://downloads.haskell.org/cabal/?foo3.12.1.0
 1. If the tarballs have been mistakenly uploaded and you need to replace them, be sure to run PURGE on the exact paths.
 1. update the `-latest` symbolic links via the same `sftp` tool on https://downloads.haskell.org/cabal
-1. wait (sometimes hours) until CDN kicks in and verify at https://www.haskell.org/cabal/download.html that it looks fine and new links work
 
 #### C.7 Publishing everything else
 
