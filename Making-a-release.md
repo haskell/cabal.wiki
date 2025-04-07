@@ -199,6 +199,7 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
 1. Be sure that your public key has been uploaded to a few well-known public keyservers (we recommend https://keyserver.ubuntu.com/)
 1. copy all files from `release/` to the downloads site using `sftp cabal@downloads-origin.haskell.org` and then `cd ...; put *`, creating the remote release directory first
 1. update the `-latest` symbolic links via the same `sftp` tool on https://downloads.haskell.org/cabal
+1. the trick to peek at CDN before it refreshes is https://downloads.haskell.org/cabal/?foo<release_number>, e.g., https://downloads.haskell.org/cabal/?foo3.12.1.0
 
 #### C.7 Publishing everything else
 
