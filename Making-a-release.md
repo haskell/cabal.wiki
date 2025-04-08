@@ -203,9 +203,11 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
 
 #### C.7 Publishing everything else
 
-1. someone has been making release artifacts for platforms we don't build for, e.g. freebsd. I don't know what happens if they disappear.
-1. create a ghcup PR to include the new cabal release, such as https://github.com/haskell/ghcup-metadata/pull/28
-   - summer 2024 update: ghcup now only accepts updates to the `vanilla` channel, while the main channel is managed solely by ghcup maintainers, it seems.
+1. ask for volunteers to compile the freebsd binary and any other extra binaries the GHC pipeline (that we use) doesn't build by default
+1. create a ghcup PR to include the new cabal release, such as https://github.com/haskell/ghcup-metadata/pull/299
+   * use https://github.com/haskell/cabal/blob/master/scripts/release/create-release-metadata-for-ghcup.sh that contains enough instructions inside
+   * this is not a mandatory task, because it only affects users stuck on the non-default `vanilla` channel, but it helps us test our artifacts, in particular in the ghcup context; later on, ghcup is likely to publish cabal on the main channel, using their own binaries, but we don't have to wait for that
+   * in the PR, move the `Recommended` task somewhere, e.g., a safe default is the latest minor release of the previous major release; the `vanilla` channel is likely only used by power-users, so they don't care about our recommendations, but any adventurous newcomer may be better server with something tested and is not likely to need the newest features and support for newest GHC versions
 1. add a new version to readthedocs (requires [edit access](https://readthedocs.org/dashboard/cabal/edit/))
 
     1. first [activate the relevant tag](https://readthedocs.org/projects/cabal/versions/)
