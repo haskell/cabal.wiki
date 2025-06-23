@@ -36,9 +36,8 @@ Edit: [Contributing.md](https://github.com/haskell/cabal/blob/master/CONTRIBUTIN
 
 For asking questions:
 
+* A matrix channel (see the README) and the `#hackage` IRC channel on libera.chat. Many Cabal developers also hang out in `#ghc`.
 * The development [mailing list](http://www.haskell.org/mailman/listinfo/cabal-devel).
-* The `#hackage` IRC channel on libera.chat. Many Cabal developers also hang out in `#ghc`.
-* We have a [Slack team](https://haskell-cabal.slack.com/), which is primarily used to get build notifications for pull requests. To get issued an invite, fill in your email at [this sign up page](https://haskell-cabal.herokuapp.com). Contact @ezyang if you have any problems with these.
 
 ## This wiki
 
