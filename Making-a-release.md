@@ -133,6 +133,7 @@ In the points below, start by creating PRs that target the branch you're releasi
 1. (**only for major releases**) Update the list of `SPDX_LICENSE_VERSIONS` in `Makefile`, if you haven't done already.
     1. Download the new licenses and exceptions files from `https://github.com/spdx/license-list-data/tree/main/json`. Note that you must click on each file and use the `Download raw` icon to get the JSON, otherwise you will get a web page. Rename the files to include the SPDX version (first entry in each file, or get it from the HTML version of the list).
     1. Edit `cabal-dev-scripts/src/GenSPDX.hs`, `cabal-dev-scripts/src/GenSPDXExc.hs`, and `cabal-dev-scripts/src/GenUtils.hs` to include the new SPDX version
+    1. Update `templates/SPDX.LicenseId.template.hs` and `templates/SPDX.LicenseExceptionId.template.hs` to reflect the new SPDX version.
     2. Update the `Makefile` as above
     3. Run `make spdx`
 6. Update the list of `BOOTSTRAP_GHC_VERSIONS` in `Makefile` (to match what is in `.github/workflows/bootstrap.yaml`).
