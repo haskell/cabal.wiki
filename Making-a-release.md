@@ -142,7 +142,8 @@ In the points below, start by creating PRs that target the branch you're releasi
 7. Deal with `hackage-security`. This is a five step process:
     1. Clone `hackage-security` repository.
     2. Bump `Cabal-syntax` (and `Cabal`, if needed) dependency constraints in `hackage-security`'s cabal files.
-    3. Test it locally by building `hackage-security` with the new Cabal-syntax (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive).
+    3. Test it locally by building `hackage-security` with the new `Cabal-syntax` (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive). Note that `Cabal-syntax` depends on `Cabal`.
+        * (Brandon) I created a `cabal.project.local` instead of editing the upstream `cabal.project`
     4. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs, and again note that it must be merged manually.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
     5. Wait for the release on Hackage and then update `index-state:` in `cabal.release.project`. 
 8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.release.project (and the relevant release branch) and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
