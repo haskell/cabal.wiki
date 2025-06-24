@@ -137,6 +137,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     1. Add the constructor for the new license list to `Cabal-syntax/src/Distribution/SPDX/LicenseListVersion.hs`.
     2. Update the `Makefile` as above
     3. Run `make spdx`
+    4. The usual suspects, plus `LicenseInfo`, will cause structure hash checksum failures. You will need to update `Cabal-tests/tests/UnitTests/Distribution/Utils/Structured.hs` to match the new checksums. If you prefer to do this before sending it up to CI, you must do a full validate locally.
 6. Update the list of `BOOTSTRAP_GHC_VERSIONS` in `Makefile` (to match what is in `.github/workflows/bootstrap.yaml`).
 7. Deal with `hackage-security`. This is a five step process:
     1. Clone `hackage-security` repository.
