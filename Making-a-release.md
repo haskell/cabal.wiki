@@ -145,9 +145,9 @@ In the points below, start by creating PRs that target the branch you're releasi
     3. Test it locally by building `hackage-security` with the new `Cabal-syntax` (`hackage-security` repo has a `cabal.project` file, you can add `Cabal-syntax/` and `Cabal/` via `packages:` directive). Note that `Cabal-syntax` depends on `Cabal`.
         * (Brandon) I created a `cabal.project.local` instead of editing the upstream `cabal.project`
     4. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs, and again note that it must be merged manually.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
-    5. Wait for the release on Hackage and then update `index-state:` in `cabal.release.project`. 
+    5. Wait for the release on Hackage and then update `index-state:` in `cabal.release.project` and `cabal.bootstrap.project`. 
 9. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
-8. Open a PR bumping the index state in https://github.com/haskell/cabal/blob/master/cabal.release.project (and the relevant release branch) and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
+8. Open a PR with the new JSONS and updated index states (and the relevant release branch) and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
 1. Update the maximum supported ghc version, if necessary. See https://github.com/haskell/cabal/pull/11016 for an example. If it was done as part of adding support for a new ghc version (see for example https://github.com/haskell/cabal/pull/10468), now is a good time to make sure that has been backported or otherwise included in the release branch.
 
 #### C.4 Tagging the release
