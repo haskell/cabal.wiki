@@ -180,7 +180,7 @@ The following packages need to be uploaded to Hackage:
   - For a `Cabal` library release:
     - `Cabal-syntax`
     - `Cabal`
-    - `Cabal-hooks` (note that this package is usually versioned by **major** Cabal version, so uploading it usually only required for major `Cabal` releases —untrue as of 3.16.0.0, it seems (Brandon))
+    - `Cabal-hooks` (note that this package is usually versioned by **major** Cabal version, so uploading it usually only required for major `Cabal` releases)
 
   - For a `cabal-install` release:
     - The libraries listed above (if not done already)
