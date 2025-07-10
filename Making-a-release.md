@@ -189,7 +189,7 @@ The following packages need to be uploaded to Hackage:
 
 We start by first uploading release candidates of all the packages, so that we can check everything is OK before proceeding.
 
-1. Upload candidates for all the packages using (in directory `cabal/`) `cabal sdist Cabal-syntax Cabal cabal-install cabal-install-solver` (or with a subset of the packages), `cabal haddock --haddock-for-hackage Cabal-syntax Cabal cabal-install cabal-install-solver` and then `cabal upload ...` for each package and this manual `curl` invocation for each package: https://github.com/haskell/cabal/issues/10252#issuecomment-2778699193. TODO: investigate if `--haddock-hyperlink-source` is also needed to get source hyperlinks. Hackage missed them when generating docs for https://hackage.haskell.org/package/Cabal-hooks-3.14, apparently, but maybe it was fixed later on, because Cabal 3.14.2 looks fine.
+1. Upload candidates for all the packages using (in directory `cabal/`) `cabal sdist Cabal-syntax Cabal Cabal-hooks cabal-install cabal-install-solver` (or with a subset of the packages), `cabal haddock --haddock-for-hackage Cabal-syntax Cabal Cabal-hooks cabal-install cabal-install-solver` and then `cabal upload ...` for each package and this manual `curl` invocation for each package: https://github.com/haskell/cabal/issues/10252#issuecomment-2778699193. TODO: investigate if `--haddock-hyperlink-source` is also needed to get source hyperlinks. Hackage missed them when generating docs for https://hackage.haskell.org/package/Cabal-hooks-3.14, apparently, but maybe it was fixed later on, because Cabal 3.14.2 looks fine.
 1. Check that the resulting package candidates on Hackage look good:
 
    - check the main package pages, including version number, exported modules etc,
