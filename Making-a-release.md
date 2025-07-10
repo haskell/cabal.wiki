@@ -161,6 +161,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     # Use --local-user=<key-id> if you want to pick another key. 
     git tag --sign Cabal-vxxxx
     git tag --sign Cabal-syntax-vxxxx
+    git tag --sign Cabal-hooks-vxxxx
     git tag --sign cabal-install-vxxxx
     git tag --sign cabal-install-solver-vxxxx
     ```
@@ -179,7 +180,7 @@ The following packages need to be uploaded to Hackage:
   - For a `Cabal` library release:
     - `Cabal-syntax`
     - `Cabal`
-    - `Cabal-hooks` (note that this package is usually versioned by **major** Cabal version, so uploading it usually only required for major `Cabal` releases)
+    - `Cabal-hooks` (note that this package is usually versioned by **major** Cabal version, so uploading it usually only required for major `Cabal` releases —untrue as of 3.16.0.0, it seems (Brandon))
 
   - For a `cabal-install` release:
     - The libraries listed above (if not done already)
