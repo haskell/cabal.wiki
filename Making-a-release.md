@@ -204,11 +204,11 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
 1. Wait 30min for Gitlab to synchronise, and start the CI at https://gitlab.haskell.org/haskell/cabal/-/pipelines. Pick the appropriate branch, and then wait for the process to complete. For each job, go to their artifacts section, click Browse, then `out/`. **NOTE: the next page shows a link with a filename. _This is not the actual artifact!_ You must click on the file name, then save or save-as the link on the `Download` button.**
 1. manually copy the artifacts to a newly created local directory `release/`
 1. then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files) (Do this as necessary for `Cabal`, `Cabal-syntax`, `Cabal-hooks`, `cabal-install`, `cabal-install-solver`.)
-1. create and sign checksums using something like `sha256sum * > SHA256SUMS && gpg --detach-sign SHA256SUMS`. Midstream distributors rely on them.
+1. create and sign checksums using something like `sha256sum * > SHA256SUMS && gpg --detach-sign SHA256SUMS`. Midstream distributors rely on them
 1. Check with `gpg --verify SHA256SUMS.sig` 
 1. Be sure that your public key has been uploaded to a few well-known public keyservers (we recommend https://keyserver.ubuntu.com/)
-1. copy all files from `release/` to the downloads site using `sftp cabal@downloads-origin.haskell.org` and then `cd ...; put *`, creating the remote release directory first
-1. update the `-latest` symbolic links via the same `sftp` tool on https://downloads.haskell.org/cabal
+1. copy all files from `release/` to the downloads site using `sftp -P 2222 cabal@downloads-origin.haskell.org`, then `cd cabal`, then create the remote release directory `cabal-install-????`, then `cd cabal-install-????`, then `put *`
+1. update the `cabal-install-latest` symbolic link using `sftp -P 2222 cabal@downloads-origin.haskell.org`, then `cd cabal`, then `rm cabal-install-latest`, then `ln -s cabal-install-???? cabal-install-latest`
 1. the trick to peek at CDN before it refreshes is https://downloads.haskell.org/cabal/?foo<release_number>, e.g., https://downloads.haskell.org/cabal/?foo3.12.1.0
 
 #### C.7 Publishing everything else
