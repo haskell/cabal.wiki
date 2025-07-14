@@ -214,17 +214,19 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
 #### C.7 Publishing everything else
 
 1. ask for volunteers to compile the freebsd binary and any other extra binaries the GHC pipeline (that we use) doesn't build by default
+   * Artem: in a ghcup world, this doesn't seem necessary any more
 1. create a ghcup PR to include the new cabal release, such as https://github.com/haskell/ghcup-metadata/pull/299
    * use https://github.com/haskell/cabal/blob/master/scripts/release/create-release-metadata-for-ghcup.sh that contains enough instructions inside
    * this is not a mandatory task, because it only affects users stuck on the non-default `vanilla` channel, but it helps us test our artifacts, in particular in the ghcup context; later on, ghcup is likely to publish cabal on the main channel, using their own binaries, but we don't have to wait for that
+      * Brandon: not true, it tells Julian what we have and are prepared to support, I think?
    * in the PR, move the `Recommended` task somewhere, e.g., a safe default is the latest minor release of the previous major release; the `vanilla` channel is likely only used by power-users, so they don't care about our recommendations, but any adventurous newcomer may be better server with something tested and is not likely to need the newest features and support for newest GHC versions
 1. add a new version to readthedocs (requires [edit access](https://readthedocs.org/dashboard/cabal/edit/))
 
     1. first [activate the relevant tag](https://readthedocs.org/projects/cabal/versions/)
-    2. and then [run the build](https://readthedocs.org/projects/cabal/)
-    3. create a tag like 3.12.0+0 (our tags are not legal for readthedocs); check that ``stable`` points to the same revision (you can get that from the bottom of the page) as the release docs.
+    2. create a tag like 3.12.0+0 (our tags are not legal for readthedocs); check that ``stable`` points to the same revision (you can get that from the bottom of the page) as the release docs. RTD should run the build as soon as it refreshes our Git repo.
 
 1. make a minimalist github release (not for pre-releases) **Note: make sure you do this _before_ GHA updates its images!**
+    * This is normally only done for releases that include `cabal-install`
 
 ### SHA256SUMS and PGP handbook for cabal developers
 
