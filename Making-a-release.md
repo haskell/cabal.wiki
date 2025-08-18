@@ -71,7 +71,7 @@ NOTE:  In case of difficulties, some `master` tasks can be postponed, especially
 
 #### C.1 Preflight checks
 
-The goal is to create or backport all needed PRs in this step so that the list of PRs is finalized before changelog generation and so no PRs are missed in the changelog. CI (github and gitlab) PRs are exempt since they emerge from much later steps to do with binary builds, but it's fine because they are not recorded in the changelog.
+The goal is to create or backport all needed PRs in this step so that the list of PRs is finalized before changelog generation and so no PRs are missed in the changelog. CI PRs are exempt since they emerge from much later steps to do with binary builds, but it's fine because they are not recorded in the changelog.
 
 1. Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range, which extends to 5 years back (bump, to give a good example to cabal users, only during a major release, never minor). Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago (the SPDX License List version gives away the date).
 
@@ -201,25 +201,19 @@ We start by first uploading release candidates of all the packages, so that we c
 
 The goal is to build binary artifacts from the tags created earlier, and sign and publish both the artifacts and the tagged source code. Check [SHA256SUMS and PGP handbook for cabal developers](https://github.com/haskell/cabal/wiki/Making-a-release/#sha256sums-and-pgp-handbook-for-cabal-developers) if you need help with PGP steps.
 
-1. Wait 30min for Gitlab to synchronise, and start the CI at https://gitlab.haskell.org/haskell/cabal/-/pipelines. Pick the appropriate branch, and then wait for the process to complete. For each job, go to their artifacts section, click Browse, then `out/`. **NOTE: the next page shows a link with a filename. _This is not the actual artifact!_ You must click on the file name, then save or save-as the link on the `Download` button.**
-1. manually copy the artifacts to a newly created local directory `release/`
-1. then copy the `cabal sdist` tarballs as the source tarballs (not the whole source trees, e.g., no bootstrap files) (Do this as necessary for `Cabal`, `Cabal-syntax`, `Cabal-hooks`, `cabal-install`, `cabal-install-solver`.)
-1. create and sign checksums using something like `sha256sum * > SHA256SUMS && gpg --detach-sign SHA256SUMS`. Midstream distributors rely on them
-1. Check with `gpg --verify SHA256SUMS.sig` 
-1. Be sure that your public key has been uploaded to a few well-known public keyservers (we recommend https://keyserver.ubuntu.com/)
-1. copy all files from `release/` to the downloads site using `sftp -P 2222 cabal@downloads-origin.haskell.org`, then `cd cabal`, then create the remote release directory `cabal-install-????`, then `cd cabal-install-????`, then `put *`
-1. update the `cabal-install-latest` symbolic link using `sftp -P 2222 cabal@downloads-origin.haskell.org`, then `cd cabal`, then `rm cabal-install-latest`, then `ln -s cabal-install-???? cabal-install-latest`
-1. the trick to peek at CDN before it refreshes is https://downloads.haskell.org/cabal/?foo<release_number>, e.g., https://downloads.haskell.org/cabal/?foo3.12.1.0
+1. Wait for the release CI to finish: https://github.com/haskell/cabal/actions/workflows/release.yaml
+1. Download the release artifacts: `sh scripts/release/download-gh-artifacts.sh cabal-install-v<version> <your-email>`
+1. Afterwards, run the following to finalize the GitHub artifacts: `( cd gh-release-artifacts/cabal-<version> && gh release upload cabal-install-v<version> cabal-<version>-src.tar.gz SHA256SUMS SHA256SUMS.sig )`
+1. Upload the artifacts to downloads.haskell.org as well: `sh ./scripts/release/upload-artifacts.sh cabal-install-v<version>"`
+1. Publish the GitHub release at `https://github.com/stable-haskell/cabal/releases/tag/cabal-install-v<version>`
 
 #### C.7 Publishing everything else
 
-1. ask for volunteers to compile the freebsd binary and any other extra binaries the GHC pipeline (that we use) doesn't build by default
-   * Artem: in a ghcup world, this doesn't seem necessary any more
 1. create a ghcup PR to include the new cabal release, such as https://github.com/haskell/ghcup-metadata/pull/299
-   * use https://github.com/haskell/cabal/blob/master/scripts/release/create-release-metadata-for-ghcup.sh that contains enough instructions inside
-   * this is not a mandatory task, because it only affects users stuck on the non-default `vanilla` channel, but it helps us test our artifacts, in particular in the ghcup context; later on, ghcup is likely to publish cabal on the main channel, using their own binaries, but we don't have to wait for that
-      * Brandon: not true, it tells Julian what we have and are prepared to support, I think?
-   * in the PR, move the `Recommended` task somewhere, e.g., a safe default is the latest minor release of the previous major release; the `vanilla` channel is likely only used by power-users, so they don't care about our recommendations, but any adventurous newcomer may be better server with something tested and is not likely to need the newest features and support for newest GHC versions
+   * Run `./scripts/release/create-yaml-snippet.sh cabal-install-v<version>`
+   * The output is a snippet that must be added to [ghcup-metadata's `ghcup-vanilla-x.y.z.yaml`](https://github.com/haskell/ghcup-metadata/blob/develop/ghcup-vanilla-0.0.9.yaml)
+   * Also check the [contribution section of the README](https://github.com/haskell/ghcup-metadata?tab=readme-ov-file#contributions)
+
 1. add a new version to readthedocs (requires [edit access](https://readthedocs.org/dashboard/cabal/edit/))
 
     1. first [activate the relevant tag](https://readthedocs.org/projects/cabal/versions/)
