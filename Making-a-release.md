@@ -166,7 +166,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     git tag --sign cabal-install-solver-vxxxx
     ```
 
-    **Note: if no package is released for a particular tag** (e.g., the hooks tag), add a description explaining the situation, e.g., like in this example tag: https://github.com/haskell/cabal/releases/tag/Cabal-hooks-v3.16.1.0. If no sane explanation can justify creating a tag or if the tags should advertise a special release (e.g., in an exclusive Cabal and Cabal-syntax release without cabal-install), don't create the tags, but for ordinary releases rather err on the side of consistency and always have as many tags as sensible for each release so that developers know which commits go together and don't have to worry and check out different commits for different packages if not necessary.
+    **Note: if no package is released for a particular tag** (e.g., the hooks tag), add a description explaining the situation, e.g., like in this example tag: https://github.com/haskell/cabal/releases/tag/Cabal-hooks-v3.16.1.0. If no sane explanation can justify creating a tag or if the tags should advertise a special release (e.g., an exclusive Cabal and Cabal-syntax release without cabal-install), don't create the tags, but for ordinary releases rather err on the side of consistency and have the complete set of tags so that developers know which commits go together and don't have to worry and check out different commits for different packages if not necessary.
 
 2. Push tags to upstream, e.g.
    ```sh
