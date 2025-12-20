@@ -217,7 +217,7 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
    * Run the download binaries script for the version you are releasing, e.g. `./scripts/release/download-cabal-install-release-binaries.sh 3.16.1.0`
 
    * Then the snippet script for your release, e.g. `./scripts/release/create-release-metadata-for-ghcup.sh 3.16.1.0`
-   * The output is a snippet that must be added to [ghcup-metadata's `ghcup-vanilla-x.y.z.yaml`](https://github.com/haskell/ghcup-metadata/blob/develop/ghcup-vanilla-0.0.9.yaml)
+   * The output is a snippet that must be added to [ghcup-metadata's `ghcup-vanilla-x.y.z.yaml`](https://github.com/haskell/ghcup-metadata/blob/develop/ghcup-vanilla-0.0.9.yaml) (use `yamllint` to see validate the file).
    * Also check the [contribution section of the README](https://github.com/haskell/ghcup-metadata?tab=readme-ov-file#contributions)
 
 1. add a new version to readthedocs (requires [edit access](https://readthedocs.org/dashboard/cabal/edit/))
