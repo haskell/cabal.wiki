@@ -118,6 +118,7 @@ You should wait before all backports are merged (including SPDX licenses) before
 
 In the points below, start by creating PRs that target the branch you're releasing (not `master`). A single PR can implement many points. Afterward, most of the same tasks need to be performed for the `master` branch (see B.1, for instance), but usually the PRs can't be forward-ported from the release branch to `master`, because the versions on `master` differ.
 
+1. If necessary, make sure dependencies on `base` have been updated. (This may happen during apparent minor releases if a major release was done in support of a new GHC release!)
 1. Update the `version` fields in the following places:
     * `Cabal-syntax/Cabal-syntax.cabal`
     * `Cabal/Cabal.cabal` 
