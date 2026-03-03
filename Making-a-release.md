@@ -61,6 +61,7 @@ NOTE:  In case of difficulties, some `master` tasks can be postponed, especially
 ##### B.2 After the release
 
 0. Re-run `make bootstrap-jsons` and submit a PR to `master`, if the plans are not up to date (e.g., because package bounds have not been bumped soon enough or there were technical difficulties).
+0. Update the cache keys in `bootstrap.yml` to the date the updated JSONs get committed, if needed.
 1. Move the tickets that haven't made it to the release to the next one.
 3. prepare a list of contributors for the release, e.g., `git log --use-mailmap --pretty=format:%an Cabal-v3.6.1.0...Cabal-v3.8.1.0 | sort -u` and don't forget to mention "reviewers, QA testers, devops and others"
 4. advertise on blog.haskell.org (how to install using ghcup (ghcup install cabal --url https://downloads.haskell.org/~cabal/cabal-install-3.8.1.0-rc1/cabal-install-3.8.1.0-x86_64-linux-deb10.tar.xz 3.8.1.0), changelogs, how great our community is and how we love and cherish collaborators, known important bugs and that if anybody is keen to see a particular bug go before 3.8.1.0, the window is now very narrow but we will try to help the interested person squash the bug)
@@ -148,6 +149,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     4. Open a PR with the relevant changes; this can be merged in a speedy fashion (ask devs, and again note that it must be merged manually.) and released ([example PR](https://github.com/haskell/hackage-security/pull/309)).
     5. Wait for the release on Hackage and then update `index-state:` in `cabal.release.project` and `cabal.bootstrap.project`. 
 9. Re-generate the bootstrap build plans (json files) by running `make bootstrap-jsons`. If the program errors because it did not find your global configuration file, export an environment variable (e.g. `export CABAL_CONFIG=~/.config/cabal/config`) to fix the error.
+0. Update the cache keys in `bootstrap.yml` to the current date.
 8. Open a PR with the new JSONS and updated index states (and the relevant release branch) and any other files that fix the index state and ask for volunteers to handle the fallout, if any. (needed to permit the new `hackage-security` and also any upstream fixes emerging due to testing with the new GHC)
 1. Update the maximum supported ghc version, if necessary. See https://github.com/haskell/cabal/pull/11016 for an example. If it was done as part of adding support for a new ghc version (see for example https://github.com/haskell/cabal/pull/10468), now is a good time to make sure that has been backported or otherwise included in the release branch.
 
