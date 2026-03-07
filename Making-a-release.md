@@ -70,6 +70,13 @@ NOTE:  In case of difficulties, some `master` tasks can be postponed, especially
 
 ### C Common steps
 
+#### C.0 Special minor release checks
+
+Sometimes we make a major release of `cabal-install` along with the `Cabal` release done before a GHC major release (`Cabal` is a boot library, so must be released _before_ a GHC major release). If we do this, we usually need to do a minor release after the GHC release to bring it into alignment with the released GHC.
+
+* Make sure the newly released GHC is listed as a supported version in `Cabal`, making a PR updating the supported versions if needed.
+* Any other adjustments needed for the new GHC that were missed as part of the major release, possibly due to late GHC merge requests.
+
 #### C.1 Preflight checks
 
 The goal is to create or backport all needed PRs in this step so that the list of PRs is finalized before changelog generation and so no PRs are missed in the changelog. CI PRs are exempt since they emerge from much later steps to do with binary builds, but it's fine because they are not recorded in the changelog.
