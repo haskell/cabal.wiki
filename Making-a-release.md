@@ -83,11 +83,13 @@ The goal is to create or backport all needed PRs in this step so that the list o
 
 1. Make sure `cabal-version` of Cabal and Cabal-syntax is *not* the latest cabal file format version and that it is within the backwards compat range, which extends to 5 years back (bump, to give a good example to cabal users, only during a major release, never minor). Look at the [file format changelog](https://cabal.readthedocs.io/en/stable/file-format-changelog.html) to see which `cabal-version` was released five years ago (the SPDX License List version gives away the date).
 
-2. Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax`,  `./Cabal-hooks` and `./cabal-install-solver` and fix as needed.
+2. Check that language extensions are registered for the latest GHC version with `which ghc-x.y.z | xargs cabal run ghc-supported-extensions`.
 
-3. Run `cabal outdated` in `./Cabal`, `./cabal-install`, `./Cabal-syntax`, `/Cabal-hooks` and `./cabal-install-solver` and update as needed.
+3. Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax`,  `./Cabal-hooks` and `./cabal-install-solver` and fix as needed.
 
-4. Commit the changes to `master`, then backport them to the release branch. You may also want to backport to still-supported branches. (e.g. if we are releasing `3.12`, we will commit to `master`, backport to `3.12` *and* backport to `3.10`.)
+4. Run `cabal outdated` in `./Cabal`, `./cabal-install`, `./Cabal-syntax`, `/Cabal-hooks` and `./cabal-install-solver` and update as needed.
+
+5. Commit the changes to `master`, then backport them to the release branch. You may also want to backport to still-supported branches. (e.g. if we are releasing `3.12`, we will commit to `master`, backport to `3.12` *and* backport to `3.10`.)
 
 #### C.2 CHANGELOGs  
 
