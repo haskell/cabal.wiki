@@ -87,9 +87,9 @@ The goal is to create or backport all needed PRs in this step so that the list o
 
 3. Check for new `ghc` options: `comm -13 <(ghc-oldver --show-options | sort) <(ghc-newver --show-options | sort) | grep '^-f'`. Note that these can pop up in `ghc` minor versions! Options that take parameters or which don't change generated artifacts (most of them do, so cabal assumes the worst) need to be recorded in `Cabal/src/Distribution/Simple/Program/GHC.hs`.
 
-3. Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax`,  `./Cabal-hooks` and `./cabal-install-solver` and fix as needed.
+3. Run `cabal check` in `./Cabal`, `./cabal-install`, `./Cabal-syntax`,  `./Cabal-hooks`, `./hooks-exe` and `./cabal-install-solver` and fix as needed.
 
-4. Run `cabal outdated` in `./Cabal`, `./cabal-install`, `./Cabal-syntax`, `/Cabal-hooks` and `./cabal-install-solver` and update as needed.
+4. Run `cabal outdated` in `./Cabal`, `./cabal-install`, `./Cabal-syntax`, `/Cabal-hooks`, `./hooks-exe` and `./cabal-install-solver` and update as needed.
 
 5. Commit the changes to `master`, then backport them to the release branch. You may also want to backport to still-supported branches. (e.g. if we are releasing `3.12`, we will commit to `master`, backport to `3.12` *and* backport to `3.10`.)
 
@@ -117,7 +117,7 @@ You should wait before all backports are merged (including SPDX licenses) before
 
 1. Manually integrate the content of these `.changes` files into the changelog files of the Cabal and cabal-install packages.
 2. Manually deduplicate entries inside individual files if needed. (Different files are permitted to contain duplicate entries if a change touches both the library and the tool.)
-3. Add sections for the release to `Cabal/ChangeLog.md`, `Cabal-syntax/ChangeLog.md`, `cabal-install/changelog`, `cabal-install-solver/ChangeLog.md` and `Cabal-hooks/CHANGELOG.md`. These should point to the respective changelog files on `master`.
+3. Add sections for the release to `Cabal/ChangeLog.md`, `Cabal-syntax/ChangeLog.md`, `cabal-install/changelog`, `cabal-install-solver/ChangeLog.md`, `Cabal-hooks/CHANGELOG.md` and `hooks-exe/CHANGELOG.md`. These should point to the respective changelog files on `master`.
 4. Add an “Unresolved” section. In this section, put issues that are marked as “regression” in the issue tracker and we did not manage to fix in time for the release, so that users are warned.
     - Between minor releases: all regressions that bubbled up between (minor) releases should be mentioned.
     - Between major releases: use your judgement and mention only regressions which are important. You don’t need to paste the whole list of regressions by default. 
@@ -137,6 +137,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     * `cabal-install-solver/cabal-install-solver.cabal`
     * `cabal-install/cabal-install.cabal`
     * `Cabal-hooks/Cabal-hooks.cabal` (on both branches but only at major release or API change)
+    * `hooks-exe/hooks-exe.cabal`
     * `doc/conf.py`
     * `Cabal/Makefile` (only at major release on master branch)
 1. Change the dependency constraints on `Cabal-syntax` and `Cabal` to the new version where they are needed in the repo (apart from the main four packages, it's things like `cabal-testsuite/cabal-testsuite.cabal` and `bootstrap/cabal-bootstrap-gen.cabal`).
@@ -176,6 +177,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     git tag --sign Cabal-vxxxx
     git tag --sign Cabal-syntax-vxxxx
     git tag --sign Cabal-hooks-vxxxx
+    git tag --sign hooks-exe-vxxxx
     git tag --sign cabal-install-vxxxx
     git tag --sign cabal-install-solver-vxxxx
     ```
@@ -202,12 +204,13 @@ The following packages need to be uploaded to Hackage:
     - The libraries listed above (if not done already)
     - `cabal-install-solver`
     - `cabal-install`
+    - `hooks-exe`
 
 You need to build the tagerts with `--enable-documentation` (or just place `documentation: True` in your cabal config file).
 
 We start by first uploading release candidates of all the packages, so that we can check everything is OK before proceeding.
 
-1. Upload candidates for all the packages using (in directory `cabal/`) `cabal sdist Cabal-syntax Cabal Cabal-hooks cabal-install cabal-install-solver` (or with a subset of the packages), `cabal haddock --haddock-for-hackage Cabal-syntax Cabal Cabal-hooks cabal-install cabal-install-solver` and then `cabal upload ...` for each package and this manual `curl` invocation for each package: https://github.com/haskell/cabal/issues/10252#issuecomment-2778699193.
+1. Upload candidates for all the packages using (in directory `cabal/`) `cabal sdist Cabal-syntax Cabal Cabal-hooks hooks-exe cabal-install cabal-install-solver` (or with a subset of the packages), `cabal haddock --haddock-for-hackage Cabal-syntax Cabal Cabal-hooks hooks-exe cabal-install cabal-install-solver` and then `cabal upload ...` for each package and this manual `curl` invocation for each package: https://github.com/haskell/cabal/issues/10252#issuecomment-2778699193.
 1. Check that the resulting package candidates on Hackage look good:
 
    - check the main package pages, including version number, exported modules etc,
