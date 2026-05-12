@@ -148,7 +148,7 @@ In the points below, start by creating PRs that target the branch you're releasi
     1. Download the new licenses and exceptions files from `https://github.com/spdx/license-list-data/tree/main/json`. Note that you must click on each file and use the `Download raw` icon to get the JSON, otherwise you will get a web page. Rename the files to include the SPDX version (first entry in each file, or get it from the HTML version of the list).
     1. Edit `cabal-dev-scripts/src/GenSPDX.hs`, `cabal-dev-scripts/src/GenSPDXExc.hs`, and `cabal-dev-scripts/src/GenUtils.hs` to include the new SPDX version
     1. Update `templates/SPDX.LicenseId.template.hs` and `templates/SPDX.LicenseExceptionId.template.hs` to reflect the new SPDX version.
-    1. Add the constructor for the new license list to `Cabal-syntax/src/Distribution/SPDX/LicenseListVersion.hs`.
+    1. Add the constructor for the new license list to `Cabal-syntax/src/Distribution/SPDX/LicenseListVersion.hs` with a `@since` annotation.
     2. Update the `Makefile` as above
     3. Run `make spdx`
     4. The usual suspects, plus `LicenseInfo`, will cause structure hash checksum failures. You will need to update `Cabal-tests/tests/UnitTests/Distribution/Utils/Structured.hs` to match the new checksums. If you prefer to do this before sending it up to CI, you must do a full validate locally.
