@@ -475,3 +475,70 @@ put cabal-install-$(VERSION).tar.gz
 # Update the GitHub releases page
 
 ```
+
+## Release checklist issue template
+
+```
+Release manager: TODO. Previous checklist: TODO The [Wiki page](https://github.com/haskell/cabal/wiki/Making-a-release).
+
+# Regressions
+
+List all open regressions (in `master` and `3.16`)
+
+- **TODO**
+
+# PRs of interest
+
+- **TODO**
+
+# Backports
+
+- **TODO**
+
+# GHC concerns
+
+- [ ] Ask GHC devs what the name of the new release is, and if they plan to further add extensions or flags 
+
+- [ ] Is there anything else we need to sync with GHC? This is probably the last explicit ticket asking such a question for a release, so going quickly through each tickbox there may be worth the time: https://github.com/haskell/cabal/issues/9729
+
+# Release checklist
+
+- [x] Create a release checklist ticket @ulysses4ever
+
+## A.1 Before the release
+
+- [ ] Pre-flight Checks: See [Preflight checks](https://github.com/haskell/cabal/wiki/Making-a-release#c1-preflight-checks)
+- [ ] Changelog generation: See [CHANGELOGS](https://github.com/haskell/cabal/wiki/Making-a-release#c2-changelogs)
+  - [ ] Backport changelogs to master
+  - [ ]  Bump release date
+- [ ] Bump version numbers: See [Bumping version numbers](https://github.com/haskell/cabal/wiki/Making-a-release#c3-bumping-version-numbers)
+  - [ ] SPDX
+  - [ ] `hackage-security` update
+  - [ ] re-pin index state and re-test with new `hackage-security`
+  - [ ] bump copyrights
+- [ ] Add latest ghc to validate and bootstrap if applicable
+- [ ] Tag the release: See [Tagging the release](https://github.com/haskell/cabal/wiki/Making-a-release#c4-tagging-the-release)
+- [ ] Upload release candidates: See [Uploading package release candidates to Hackage](https://github.com/haskell/cabal/wiki/Making-a-release#c5-uploading-package-release-candidates-to-hackage) 
+- [ ] Publish artifacts: See [Publishing the artifacts](https://github.com/haskell/cabal/wiki/Making-a-release#c6-publishing-the-artifacts) 
+- [ ] Publish everything else: See [Publishing everything else](https://github.com/haskell/cabal/wiki/Making-a-release#c7-publishing-everything-else)
+  - [ ] GHCup metadata
+  - [ ] Add new version to readthedocs
+  - [ ] make a minimalist github release
+- [ ] Tweak things as needed, merge patches to fix regressions
+- [ ] Re-upload the candidates on Hackage based on the latest tag, and publish them
+
+## A.2 After the release
+
+- [ ] prepare a list of contributors for the release, e.g., git log --use-mailmap --pretty=format:%an Cabal-v3.6.1.0...Cabal-v3.8.1.0 | sort -u and don't forget to mention "reviewers, QA testers, devops and others"
+- [ ] advertise on discourse, haskell-cafe and cabal-devel and in particular, mention:
+  - How to install using ghcup
+  - Changelogs
+  - Fixed regression compared to the previous version
+  - Regressions still unfixed
+  - How great our community is and how we love and cherish collaborators
+- [ ] ask kind souls to cross-post to Mastodon, Matrix (#haskell-tooling and #haskell-language-server), Discord, Twitter, Reddit. Copy the links to #hackage so that others can upvote
+- [ ] Move the tickets that haven't made it to the release to the next one.
+- [ ] party 🥳
+- [ ] post-mortem 💀
+
+```
