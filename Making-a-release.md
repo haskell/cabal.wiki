@@ -39,7 +39,7 @@ Normally the release name is EPOCH.MAJOR.1.0.
 
 NOTE:  In case of difficulties, some `master` tasks can be postponed, especially regenerating boostrap plans, because it's not critical for development on `master` branch, unlike proper version numbers.
 
-- -1. Consider upgrading `fourmolu` and reformating the codebase with the new version of it. We want to do it at least every two major releases of GHC/Cabal. Important to do it before the cut (the next step) so that backports don't bump into formatting conflicts.
+1. Consider upgrading `fourmolu` and reformating the codebase with the new version of it. We want to do it at least every two major releases of GHC/Cabal. Important to do it before the cut (the next step) so that backports don't bump into formatting conflicts.
 0. Cut a new branch for the new major release named `EPOCH.MAJOR` (like `3.10` or `3.12`).
     - As a side effect, a readthedocs version will be created according to [this rule](https://github.com/haskell/cabal/issues/10712#issuecomment-2571577316)
 0. If this release corresponds to a new GHC release, make a release checklist issue (for example https://github.com/haskell/cabal/issues/9729). This issue will be used not only for tracking on our end, but for synchronization with the GHC Team one of whom will be a liaison via the issue.
