@@ -9,7 +9,7 @@ Here is the procedure to follow when updating the list:
 1. Change the version in the Haddocks of the `LicenseId` and `LicenseExceptionId` in the files `
 ./templates/SPDX.LicenseId.template.hs` and `./templates/SPDX.LicenseExceptionId.template.hs`.
     * Bump `instance Structured License(Exception)Id` (in both files).
-    * Update the `mkLicense(Exception)Id` and `stringLookup_x_x` functions in both files.
+    * Update the `mkLicense(Exception)Id`, `license(Exception)IdList` and `stringLookup_x_x` functions in both files.
 1. Add the new version to the `SPDX_LICENSE_VERSIONS` rule in the Makefile.
 1. In ./cabal-dev-scripts/src/GenUtils.hs`
     * Add the new version to the `SPDXLicenseListVersion` ADT, and its `Representable` instance
