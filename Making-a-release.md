@@ -209,7 +209,7 @@ We start by first uploading release candidates of all the packages, so that we c
    - check the main package pages, including version number, exported modules etc,
    - verify that the link to the release notes inside the changelog on Hackage works,
    - check that cross-package references work correctly.
-1. Post the candidates to the #hackage IRC channel to get further feedback.
+1. Post the candidates to the Cabal Matrix channel to get further feedback.
 
 #### C.6 Publishing the artifacts
 
