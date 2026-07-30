@@ -219,6 +219,7 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
 2. Download the release artifacts: `sh scripts/release/download-gh-artifacts.sh cabal-install-v<version> <your-email>`
 3. Afterwards, run the following to finalize the GitHub artifacts: `( cd gh-release-artifacts/cabal-<version> && gh release upload cabal-install-v<version> cabal-<version>-src.tar.gz SHA256SUMS SHA256SUMS.sig )`
 4. Upload the artifacts to downloads.haskell.org as well: `sh ./scripts/release/upload-artifacts.sh cabal-install-v<version>"`
+5. Check that the GitHub release at `https://github.com/stable-haskell/cabal/releases/tag/cabal-install-v<version>` is fine
 
 #### C.7 Publishing everything else
 
