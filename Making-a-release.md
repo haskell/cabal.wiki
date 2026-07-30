@@ -216,10 +216,9 @@ We start by first uploading release candidates of all the packages, so that we c
 The goal is to build binary artifacts from the tags created earlier, and sign and publish both the artifacts and the tagged source code. Check [SHA256SUMS and PGP handbook for cabal developers](https://github.com/haskell/cabal/wiki/Making-a-release/#sha256sums-and-pgp-handbook-for-cabal-developers) if you need help with PGP steps.
 
 1. Wait for the release CI to finish: https://github.com/haskell/cabal/actions/workflows/release.yaml
-1. Download the release artifacts: `sh scripts/release/download-gh-artifacts.sh cabal-install-v<version> <your-email>`
-1. Afterwards, run the following to finalize the GitHub artifacts: `( cd gh-release-artifacts/cabal-<version> && gh release upload cabal-install-v<version> cabal-<version>-src.tar.gz SHA256SUMS SHA256SUMS.sig )`
-1. Upload the artifacts to downloads.haskell.org as well: `sh ./scripts/release/upload-artifacts.sh cabal-install-v<version>"`
-1. Publish the GitHub release at `https://github.com/stable-haskell/cabal/releases/tag/cabal-install-v<version>`
+2. Download the release artifacts: `sh scripts/release/download-gh-artifacts.sh cabal-install-v<version> <your-email>`
+3. Afterwards, run the following to finalize the GitHub artifacts: `( cd gh-release-artifacts/cabal-<version> && gh release upload cabal-install-v<version> cabal-<version>-src.tar.gz SHA256SUMS SHA256SUMS.sig )`
+4. Upload the artifacts to downloads.haskell.org as well: `sh ./scripts/release/upload-artifacts.sh cabal-install-v<version>"`
 
 #### C.7 Publishing everything else
 
