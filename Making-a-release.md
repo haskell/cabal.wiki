@@ -20,7 +20,14 @@ These releases should be mainly composed of bugfix backports from `master`. The 
 
 #### A.2 After the release
 
-1. prepare a list of contributors for the release, e.g., `git log --use-mailmap --pretty=format:%an Cabal-v3.6.1.0...Cabal-v3.8.1.0 | sort -u` and don't forget to mention "reviewers, QA testers, devops and others"
+1. prepare a list of contributors for the release, e.g., (one-line, comma-separated list)
+
+    ```
+    git shortlog -s Cabal-v3.16.1.0..Cabal-v3.18.1.0 |
+      awk -F'\t' '{printf "%s%s", sep, $2; sep=", "} END {print ""}'
+    ```
+
+    Don't forget to mention "reviewers, QA testers, devops and others"
 2. advertise on discourse, haskell-cafe and cabal-devel and in particular, mention: 
     * How to install using ghcup
     * Changelogs
