@@ -231,6 +231,7 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
 #### C.7 Publishing everything else
 
 1. create a ghcup PR to include the new cabal release, such as https://codeberg.org/haskell/ghcup-metadata/pulls/127
+   * Note 2026/09/06: GHCup moved to codeberg, but for now they still accept patches on their [GitHub repo](https://github.com/haskell/ghcup-metadata/).
    * Run the download binaries script for the version you are releasing (see above).
    * Then the snippet script for your release, e.g. `./scripts/release/create-release-metadata-for-ghcup.sh 3.16.1.0`.
    * The output is a snippet that must be added to ghcup-metadata's `ghcup-vanilla-x.y.z.yaml` (e.g. [this](https://codeberg.org/haskell/ghcup-metadata/src/branch/develop/ghcup-vanilla-0.0.9.yaml)) (use `yamllint` to validate the file).
