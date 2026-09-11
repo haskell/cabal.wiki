@@ -119,7 +119,7 @@ You should wait before all backports are merged (including SPDX licenses) before
 
 1. Manually integrate the content of these `.changes` files into the changelog files/release notes of the Cabal and cabal-install packages.
 2. Manually deduplicate entries inside individual files if needed. (Different files are permitted to contain duplicate entries if a change touches both the library and the tool.)
-3. Add sections for the release to `Cabal/ChangeLog.md`, `Cabal-syntax/ChangeLog.md`, `cabal-install/changelog`, `cabal-install-solver/ChangeLog.md`, `Cabal-hooks/CHANGELOG.md` and `hooks-exe/CHANGELOG.md`. These should point to the respective changelog files on `master`.
+3. Add sections for the release to `Cabal/ChangeLog.md`, `Cabal-syntax/ChangeLog.md`, `cabal-install/ChangeLog.md`, `cabal-install-solver/ChangeLog.md`, `Cabal-hooks/CHANGELOG.md` and `hooks-exe/changelog.md`. These should point to the respective changelog files on `master`.
 4. Add an “Unresolved” section. In this section, put issues that are marked as “regression” in the issue tracker and we did not manage to fix in time for the release, so that users are warned.
     - Between minor releases: all regressions that bubbled up between (minor) releases should be mentioned.
     - Between major releases: use your judgement and mention only regressions which are important. You don’t need to paste the whole list of regressions by default. 
