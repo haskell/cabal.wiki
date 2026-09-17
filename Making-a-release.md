@@ -169,17 +169,22 @@ In the points below, start by creating PRs that target the branch you're releasi
 
 1. Make tags:
 
-    Switch to the release branch and (`xxxx` below stands for the version, e.g. `3.14.1.1`)
+    Switch to the release branch and (`x.x.x.x` below stands for the version, e.g. `3.14.1.1`)
 
     ```sh
     # --sign uses the default e-mail address’ key in your keyring.
     # Use --local-user=<key-id> if you want to pick another key. 
-    git tag --sign Cabal-vxxxx
-    git tag --sign Cabal-syntax-vxxxx
-    git tag --sign Cabal-hooks-vxxxx
-    git tag --sign hooks-exe-vxxxx
-    git tag --sign cabal-install-vxxxx
-    git tag --sign cabal-install-solver-vxxxx
+    git tag --sign Cabal-vx.x.x.x
+    git tag --sign Cabal-syntax-vx.x.x.x
+    git tag --sign cabal-install-vx.x.x.x
+    git tag --sign cabal-install-solver-vx.x.x.x
+    ```
+
+    and only for major releases (`x.x` below stands for the major version, e.g. `3.14`)
+
+    ```sh 
+    git tag --sign Cabal-hooks-vx.x
+    git tag --sign hooks-exe-vx.x
     ```
 
     **Note: if no package is released for a particular tag** (e.g., the hooks tag), add a description explaining the situation, e.g., like in this example tag: https://github.com/haskell/cabal/releases/tag/Cabal-hooks-v3.16.1.0. If no sane explanation can justify creating a tag or if the tags should advertise a special release (e.g., an exclusive Cabal and Cabal-syntax release without cabal-install), don't create the no-package tags, but for ordinary releases rather err on the side of consistency and have the complete set of tags so that developers know which commits go together and don't have to worry and check out different commits for different packages if not necessary.
