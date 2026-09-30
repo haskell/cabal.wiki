@@ -247,9 +247,6 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
     1. first [activate the relevant tag](https://readthedocs.org/projects/cabal/versions/)
     2. create a tag like 3.12.0+0 (our tags are not legal for readthedocs); check that ``stable`` points to the same revision (you can get that from the bottom of the page) as the release docs. RTD should run the build as soon as it refreshes our Git repo.
 
-1. make a minimalist github release (not for pre-releases) **Note: make sure you do this _before_ GHA updates its images!**
-    * This is normally only done for releases that include `cabal-install`
-
 ### SHA256SUMS and PGP handbook for cabal developers
 
 We publish SHA256-checksums for every file that is a part of a release. And we sign the file with the checksums. So, to do sanity-checking around this, you need to, first, check the sums and, second, verify the signature. The first step is this:
