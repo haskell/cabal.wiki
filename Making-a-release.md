@@ -215,7 +215,7 @@ You need to build the tagerts with `--enable-documentation` (or just place `docu
 
 We start by first uploading release candidates of all the packages, so that we can check everything is OK before proceeding.
 
-1. Upload candidates for all the packages using (in directory `cabal/`) `cabal sdist Cabal-syntax Cabal Cabal-hooks hooks-exe cabal-install cabal-install-solver` (or with a subset of the packages), `cabal haddock --haddock-for-hackage Cabal-syntax Cabal Cabal-hooks hooks-exe cabal-install cabal-install-solver` and then `cabal upload ...` for each package.
+1. Upload candidates for all the packages using (in directory `cabal/`) `cabal sdist Cabal-syntax Cabal Cabal-hooks hooks-exe cabal-install cabal-install-solver` (or with a subset of the packages), `cabal haddock --haddock-for-hackage Cabal-syntax Cabal Cabal-hooks hooks-exe cabal-install cabal-install-solver` and then `cabal upload ...` and `cabal upload --documentation ...` for each package.
 1. Check that the resulting package candidates on Hackage look good:
 
    - check the main package pages, including version number, exported modules etc,
