@@ -233,6 +233,8 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
 4. Upload the artifacts to downloads.haskell.org as well: `sh ./scripts/release/upload-artifacts.sh cabal-install-v<version>"`
 5. Check that the GitHub release at `https://github.com/haskell/cabal/releases/tag/cabal-install-v<version>` is fine
 
+If you need to retag and you published a GitHub release, you have to remove the release first.
+
 #### C.7 Publishing everything else
 
 1. create a ghcup PR to include the new cabal release, such as https://codeberg.org/haskell/ghcup-metadata/pulls/127
