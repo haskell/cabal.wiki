@@ -215,13 +215,13 @@ You need to build the tagerts with `--enable-documentation` (or just place `docu
 
 We start by first uploading release candidates of all the packages, so that we can check everything is OK before proceeding.
 
-1. Upload candidates for all the packages using (in directory `cabal/`) `cabal sdist Cabal-syntax Cabal Cabal-hooks hooks-exe cabal-install cabal-install-solver` (or with a subset of the packages), `cabal haddock --haddock-for-hackage Cabal-syntax Cabal Cabal-hooks hooks-exe cabal-install cabal-install-solver` and then `cabal upload ...` for each package and this manual `curl` invocation for each package: https://github.com/haskell/cabal/issues/10252#issuecomment-2778699193.
+1. Upload candidates for all the packages using (in directory `cabal/`) `cabal sdist Cabal-syntax Cabal Cabal-hooks hooks-exe cabal-install cabal-install-solver` (or with a subset of the packages), `cabal haddock --haddock-for-hackage Cabal-syntax Cabal Cabal-hooks hooks-exe cabal-install cabal-install-solver` and then `cabal upload ...` for each package.
 1. Check that the resulting package candidates on Hackage look good:
 
    - check the main package pages, including version number, exported modules etc,
    - verify that the link to the release notes inside the changelog on Hackage works,
    - check that cross-package references work correctly.
-1. Post the candidates to the Cabal Matrix channel to get further feedback.
+2. Post the candidates to the Cabal Matrix channel to get further feedback.
 
 #### C.6 Publishing the artifacts
 
