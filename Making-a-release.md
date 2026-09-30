@@ -194,7 +194,7 @@ In the points below, start by creating PRs that target the branch you're releasi
    # Change `origin` with the appropriate name 
    git push origin Cabal-syntax-vxxxx Cabal-vxxxx …
    ```
-**NOTE:** The branch is FROZEN once the tags have been pushed. If it becomes necessary for some reason to add additional commits, the tags must be redone and force-pushed and _all_ subsequent steps must be repeated if necessary!
+**NOTE:** The branch is FROZEN once the tags have been pushed. If it becomes necessary for some reason to add additional commits, the tags must be redone (erase the GitHub release if you have already published it). Then the tags have to be force-pushed and _all_ subsequent steps must be repeated if necessary!
 
 #### C.5 Uploading package release candidates to Hackage
 
@@ -232,8 +232,6 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
 3. Afterwards, run the following to finalize the GitHub artifacts: `( cd gh-release-artifacts/cabal-<version> && gh release upload cabal-install-v<version> cabal-<version>-src.tar.gz SHA256SUMS SHA256SUMS.sig )`
 4. Upload the artifacts to downloads.haskell.org as well: `sh ./scripts/release/upload-artifacts.sh cabal-install-v<version>"`
 5. Check that the GitHub release at `https://github.com/haskell/cabal/releases/tag/cabal-install-v<version>` is fine
-
-If you need to retag and you published a GitHub release, you have to remove the release first.
 
 #### C.7 Publishing everything else
 
