@@ -230,7 +230,7 @@ The goal is to build binary artifacts from the tags created earlier, and sign an
 1. Wait for the release CI to finish: https://github.com/haskell/cabal/actions/workflows/release.yaml (this might have to be triggered manually: go to Action; then “Build and release/release.yaml”; “Run workflow” for the appropriate tag; wait for it to finish; then go to “Releases” and publish it).
 2. Download the release artifacts: `sh scripts/release/download-gh-artifacts.sh cabal-install-v<version> <your-email>`
 3. Afterwards, run the following to finalize the GitHub artifacts: `( cd gh-release-artifacts/cabal-<version> && gh release upload cabal-install-v<version> cabal-<version>-src.tar.gz SHA256SUMS SHA256SUMS.sig )`
-4. Upload the artifacts to downloads.haskell.org as well: `sh ./scripts/release/upload-artifacts.sh cabal-install-v<version>"`
+4. Upload the artifacts to downloads.haskell.org as well: `sh ./scripts/release/upload-artifacts.sh "cabal-install-v<version>"`
 5. Check that the GitHub release at `https://github.com/haskell/cabal/releases/tag/cabal-install-v<version>` is fine
 
 #### C.7 Publishing everything else
